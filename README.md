@@ -1,0 +1,51 @@
+# Mixed wafer defects and selective review
+
+**ECE 8803-AI4 · AI for Semiconductors · Fahd Aly**
+
+Which completed wafer maps should an inspection engineer refer for review? The study compares a spatial engineering rule with learned multi-label classifiers, estimates the cost of a fixed review workload, and measures failure when a defect mixture is missing from training.
+
+On the reserved 7,378 maps, the 102-feature forest correctly predicts the entire label set for 5,874 maps (79.6%). At 20% review, calibrated ranking leaves 63.3 accepted maps with a missed pattern per 1,000 inputs, compared with 67.0 for raw confidence. Under the four-pattern holdout, the forest correctly labels 4 of 800 mixtures. The matched-size control that sees those mixtures during training correctly labels 642.
+
+| Deliverable | Location |
+|---|---|
+| Executed Jupyter walkthrough | [Wafer_Review.ipynb](Wafer_Review.ipynb) |
+| Frozen protocol and partitions | [PROTOCOL.md](protocol/PROTOCOL.md) |
+| Data origin, units, label order and exclusions | [DATA.md](DATA.md) |
+| Written findings | [Report](deliverables/Report.pdf) |
+| Presentation with speaker notes | [Presentation](deliverables/Presentation.pptx) |
+| Gradio interface | [app.py](app.py) |
+| Reference results and predictions | [results](results/) |
+| Test suite | [tests](tests/) |
+
+## Reproduce the study
+
+Use Python 3.11 in a fresh environment from the repository root.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-study.txt
+python -m wafer_review.data
+python -m wafer_review.study
+python -m wafer_review.figures
+python -m wafer_review.validate
+python -m pytest -q
+```
+
+To reuse an existing archive, set `WAFER_DATA` to its full path before running the commands. The loader validates its hash. Running all cells of `Wafer_Review.ipynb` in the project environment performs the data audit, retrains the frozen comparators, reproduces figures, reloads the saved model, and independently verifies the final predictions. The exact authoring environment is recorded in `requirements.lock`.
+
+## Run the demo
+
+```bash
+python app.py
+```
+
+Open the local address printed by Gradio. Choose an illustrative map or upload a 52 × 52 CSV or numeric NPY file. [Example CSV](data/example-ring.csv)
+
+The displayed estimate concerns correctness of the entire eight-label prediction. The application refers a map when that estimate falls below 0.5852. This threshold was set on 3,000 policy maps. It referred 19.1% of the final test. The separate matched-workload experiment reviews exactly 1,476 of 7,378 maps. Its retained accuracy is 87.0%.
+
+## Evidence and scope
+
+The data audit identifies exact rotational/reflection duplicates before splitting. Training, calibration, threshold setting and final evaluation use distinct groups. The model comparison includes the spatial library, logistic regression, a 38-feature forest, and the proposed 102-feature forest. A second experiment withholds all four-defect mixtures and controls training-set size. We quantify missed patterns and unnecessary referrals on the benchmark. Lot-level reliability and actual fab savings require operational measurements.
+
+The trained model is bundled for immediate inference. Only load the model distributed with its verified manifest. The source archive is obtained separately from the dataset authors. Codex assisted with implementation, experiment execution, drafting and validation.

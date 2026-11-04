@@ -1,0 +1,16 @@
+{
+  "sha256": "181134c7e0f471e51b3b440dd9361c667074b3bffa81fe320ec1d4fba952d500",
+  "format_version": 1,
+  "classes": [
+    "Center",
+    "Donut",
+    "Edge-Loc",
+    "Edge-Ring",
+    "Loc",
+    "Near-full",
+    "Scratch",
+    "Random"
+  ],
+  "review_threshold": 0.5851882850690684,
+  "scikit_learn": "1.9.1"
+}
