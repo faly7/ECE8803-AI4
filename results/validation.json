@@ -47,5 +47,8 @@
     "deliverables/Presentation.pptx": "ef97d8839842cbf7a9bc55524c76720248dadefdee4fa70c3df6deafced02a17",
     "results/predictions.npz": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
     "results/metrics.json": "d50a72732a5a4529d659930d759f26497ebe851ae94fc1989002a202e343728d"
-  }
+  },
+  "fresh_public_download_sha256_verified": true,
+  "repository_integrity_check": "git fsck --full passed",
+  "temporary_authoring_and_test_files": "cleared; active demo uses its dedicated runtime cache"
 }
