@@ -15,3 +15,7 @@ Reuse the documented development comparison's training and assessment row identi
 Use the publicly released course WM-811K development subset, with no fitting or threshold selection on it. It is a different source and was previously used in course homework. Keep the supplied die states and resample the 64 × 64 maps to 52 × 52 by nearest-neighbor center sampling. Remove matches to MixedWM38 training inputs and group exact rotation/reflection duplicates after resizing. Exclude conflicting reference labels. Link lots that share duplicates for paired cluster-bootstrap uncertainty. Report agreement with the single annotated pattern, top-ranked pattern on annotated defective wafers, recall of the annotated pattern and the fraction of normal maps flagged. Single-pattern annotations limit interpretation of additional predictions.
 
 Report all four methods, all four withheld mixtures and both datasets. Keep the deployed model tied to the original held-out study. Follow-up findings can motivate a future prospective validation.
+
+## Supplemental capacity control
+
+The initial four-way comparison suggested a gain for separate detectors. Before fitting a supplementary control, fix 25 trees per independent label, giving 200 trees in total, the same count as the joint baseline. Reuse its 102 features, training rows, seed and decision threshold. Report the same two benchmarks. This diagnostic addresses total tree count. Training objectives and split costs still differ. It is an exploratory addition made after inspecting the four-way comparison.
