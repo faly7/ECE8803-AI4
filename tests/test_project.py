@@ -76,3 +76,30 @@ def test_demo_inference_and_loaded_scope():
 
 def test_saved_final_study_and_model():
     assert validate()["model_reload_rows"]==7378
+
+
+def test_paired_intervals_against_independent_count_resampling():
+    metrics=json.loads((ROOT/"results/metrics.json").read_text())
+    with np.load(ROOT/"results/predictions.npz",allow_pickle=False) as a:
+        truth,pred=a["truth"],a["forest_102"]
+        keep={}
+        for policy in ("raw","calibrated"):
+            order=np.argsort(-a[policy],kind="stable")
+            keep[policy]=np.zeros(len(truth),dtype=int)
+            keep[policy][order[:len(truth)-round(.2*len(truth))]]=1
+    events={"misses_per_1000":((truth==1)&(pred==0)).any(1),
+            "residual_per_1000":(truth!=pred).any(1)}
+    for key,event in events.items():
+        delta=event*(keep["raw"]-keep["calibrated"])
+        rng=np.random.default_rng(8820)
+        draws=[1000*delta[rng.integers(len(delta),size=len(delta))].sum()/len(delta) for _ in range(2000)]
+        np.testing.assert_allclose(np.percentile(draws,[2.5,97.5]),metrics["bootstrap"][key]["interval_95"])
+        assert np.isclose(1000*delta.mean(),metrics["bootstrap"][key]["estimate"])
+
+
+def test_normal_and_invalid_examples_do_not_fabricate_labels():
+    from wafer_review.model import bits
+    assert not bits(np.full((1,8),.5)).any()
+    assert bits(np.array([[.51]+[.49]*7])).tolist()==[[1,0,0,0,0,0,0,0]]
+    with pytest.raises(ValueError):
+        illustrative_map("unknown")

@@ -1,0 +1,51 @@
+{
+  "dataset_integrity": "passed",
+  "group_audit": "passed",
+  "partition_identity": "passed",
+  "model_reload_rows": 7378,
+  "baseline_metrics_recomputed": 4,
+  "matched_quota_comparisons_recomputed": 15,
+  "stress_controls_recomputed": 2,
+  "training_warnings": [],
+  "protocol_sha256": "ba7af40e316ab76f390b37d6b0ebdc37372d6407c8cc4bb1fa399b62e78656dc",
+  "prediction_digest": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
+  "fresh_kernel_code_cells": 7,
+  "reproduced_prediction_arrays": 19,
+  "pytest_cases_passed": 15,
+  "dependency_check": "passed",
+  "live_app_checks": [
+    "loopback HTTP page",
+    "Gradio preset prediction",
+    "uploaded CSV matches preset",
+    "returned preview 260 \u00d7 260",
+    "desktop browser classification",
+    "390-pixel viewport without horizontal overflow"
+  ],
+  "pdf_pages_rendered_and_inspected": 5,
+  "slides_rendered_and_inspected": 9,
+  "slides_with_speaker_notes": 9,
+  "pptx_finalizer": [
+    "package integrity",
+    "layout",
+    "first-party import",
+    "editable chart and embedded workbook",
+    "native tables",
+    "font selection"
+  ],
+  "existing_pilot_artifacts_hash_verified": 17,
+  "protected_source_files_hash_verified": 5,
+  "prior_workspace_files_checked": 44419,
+  "existing_files_changed": [],
+  "python_comments_added": 0,
+  "protocol_commit": "54f521b",
+  "method_commit_before_test": "26242ed",
+  "scope": "Local project, notebook, model, app, report, and presentation. Remote publication tracked separately.",
+  "artifact_sha256": {
+    "Wafer_Review.ipynb": "5d4edd35993133ef34159804d045af9c78e7ba5655ce8fd30cb70bf78ba51ad7",
+    "model/review.joblib": "181134c7e0f471e51b3b440dd9361c667074b3bffa81fe320ec1d4fba952d500",
+    "deliverables/Report.pdf": "cbda1a876101c6b58341441187c060f0ba09082a20a69327c7e4aa7aa7b13c8a",
+    "deliverables/Presentation.pptx": "ef97d8839842cbf7a9bc55524c76720248dadefdee4fa70c3df6deafced02a17",
+    "results/predictions.npz": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
+    "results/metrics.json": "d50a72732a5a4529d659930d759f26497ebe851ae94fc1989002a202e343728d"
+  }
+}

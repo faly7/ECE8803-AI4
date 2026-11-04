@@ -42,6 +42,8 @@ python app.py
 
 Open the local address printed by Gradio. Choose an illustrative map or upload a 52 × 52 CSV or numeric NPY file. [Example CSV](data/example-ring.csv)
 
+The hosting manifest and launch instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 The displayed estimate concerns correctness of the entire eight-label prediction. The application refers a map when that estimate falls below 0.5852. This threshold was set on 3,000 policy maps. It referred 19.1% of the final test. The separate matched-workload experiment reviews exactly 1,476 of 7,378 maps. Its retained accuracy is 87.0%.
 
 ## Evidence and scope

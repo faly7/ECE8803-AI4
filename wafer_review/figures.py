@@ -34,7 +34,7 @@ def figures(output=None, data=None):
             ax.plot([r["review_fraction"]*100 for r in curve], [r[key]*scale for r in curve], marker="o", label=label, color=color)
             ax.set_xlabel("Maps referred (%)")
     axes[0].set_ylabel("Correct retained label sets (%)")
-    axes[1].set_ylabel("Retained maps with a missed pattern / 1,000")
+    axes[1].set_ylabel("Missed-pattern maps per 1,000 inputs")
     axes[0].legend(frameon=False,fontsize=8)
     fig.savefig(target / "review.png",dpi=180)
     plt.close(fig)
@@ -53,7 +53,7 @@ def figures(output=None, data=None):
     fig, axes=plt.subplots(1,len(examples),figsize=(7.1,2.7),layout="constrained")
     for ax, image, e in zip(np.atleast_1d(axes),data,examples):
         ax.imshow(image,cmap=ListedColormap(["#f8f7f3","#82a3ad","#a94124"]),vmin=0,vmax=2,interpolation="nearest")
-        ax.set_title(f"Row {e['row_id']}\nConfidence {e['correctness_estimate']:.0%}",fontsize=10)
+        ax.set_title(f"Row {e['row_id']}\nConfidence {e['correctness_estimate']:.1%}",fontsize=10)
         ax.axis("off")
     fig.savefig(target/"errors.png",dpi=180)
     plt.close(fig)
