@@ -92,10 +92,10 @@ def draw_target(pools,count,rng):
     return np.r_[normal,defective]
 
 
-def fit(arm,seed,data,configuration):
-    directory=ROOT/"results/expanded"
+def fit(arm,seed,data,configuration,device="cpu",study="expanded"):
+    directory=ROOT/"results"/study
     directory.mkdir(exist_ok=True)
-    checkpoint=ROOT/f"model/expanded_{arm}_{seed}.npz"
+    checkpoint=ROOT/f"model/{study}_{arm}_{seed}.npz"
     record=directory/f"{arm}_{seed}.json"
     if record.exists():
         previous=json.loads(record.read_text())
@@ -103,7 +103,7 @@ def fit(arm,seed,data,configuration):
             return previous
         raise ValueError("Existing run has a different configuration or checkpoint.")
     torch.manual_seed(seed)
-    model=WaferCNN(True)
+    model=WaferCNN(True).to(device)
     optimizer=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.0001)
     order_rng=torch.Generator().manual_seed(seed)
     target_rng=np.random.default_rng(seed+31000)
