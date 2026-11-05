@@ -26,7 +26,7 @@ Nearest-neighbor center sampling aligns the external maps to 52 × 52. After res
 
 ## Figure sources
 
-The probe-station diagram is Figure 6 of Shantong Yin, Yangkun Zhang, Rui Wang and Pavlos Lazaridis, *Contrastive Learning with Global and Local Representation for Mixed-Type Wafer Defect Recognition*, Sensors 25, 1272 (2025). © 2025 the authors. The slide and report reproduce the publisher’s image unchanged under CC BY 4.0. [Article](https://doi.org/10.3390/s25041272) · [Figure](https://mdpi-res.com/d_attachment/sensors/sensors-25-01272/article_deploy/html/images/sensors-25-01272-g006.png) · [License](https://creativecommons.org/licenses/by/4.0/)
+The probe-station diagram is Figure 6 of Shantong Yin, Yangkun Zhang and Rui Wang, *Contrastive Learning with Global and Local Representation for Mixed-Type Wafer Defect Recognition*, Sensors 25, 1272 (2025). © 2025 the authors. The slide and report reproduce the publisher’s image unchanged under CC BY 4.0. [Article](https://doi.org/10.3390/s25041272) · [Figure](https://mdpi-res.com/d_attachment/sensors/sensors-25-01272/article_deploy/html/images/sensors-25-01272-g006.png) · [License](https://creativecommons.org/licenses/by/4.0/)
 
 The remaining experimental plots use project data. The row IDs, donor transforms, regional counts, classifier decision path and example-selection rules make it possible to trace the figures back to the archived inputs and saved predictions. Individual MixedWM38 rows lack measured-versus-generated provenance. [Case and donor records](results/plate_sources.json) · [Feature, tree and prediction records](results/talk_figure_sources.json)
 

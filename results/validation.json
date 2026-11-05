@@ -43,8 +43,8 @@
   "artifact_sha256": {
     "Wafer_Review.ipynb": "c389f35b9eb13222b7e504a4a9f8dc8d9918d68c77e15d238ec017a5bfc83c2e",
     "data/adapted_examples.npz": "ca1270ac3c5d1bf417e8b9d0bbdc6f8b1483e3e3a2834606748c6c41f2bb06bf",
-    "deliverables/Presentation.pptx": "f41302c777d6cdd562e3249cb9df8c8a0a8c2c185cb4603a1acd0f07efbc2d57",
-    "deliverables/Report.pdf": "04061c08b2818e59e61fb3c41cff2a2542d4af501ff1dd8a60d51ed95bdbd8b6",
+    "deliverables/Presentation.pptx": "a694a8924983400c4beaab6df3c1d9f516691b8bf63f6d71fde5a7d1210f2520",
+    "deliverables/Report.pdf": "95ad0b75b3aa29be9d98f1791eda3f1e725e8419f53270a27c7e66c0a8385f3f",
     "model/adaptation_observed50_8811.npz": "b1041094860508f591c6a82acbf6b1e4253c629f6c43d380b1c8ad538198f9ed",
     "model/adaptation_observed50_8812.npz": "94036d42d262ff869f446c43a6a2022dd4f3ddff947d9fd09518ef94530c3f91",
     "model/adaptation_observed50_8813.npz": "e7de85e5cb5862ad3f20eb5cfe6d9e2d940667486e0b647fab7ec61a158e0dab",
@@ -350,7 +350,7 @@
     "AI4_Semiconductor_Project_Tutorial.pptx": "e67f82f2b3e10c37f14a111eb1de6b3e19d8c5c897f970999ea166c5dd6a506e",
     "Yin 2025 Figure 6": "1d6eb51d9578e3617175f4aa64c7becb06f29a457670930b1fb3bcdf333a849a"
   },
-  "finalizer_sha256": "f41302c777d6cdd562e3249cb9df8c8a0a8c2c185cb4603a1acd0f07efbc2d57",
+  "finalizer_sha256": "a694a8924983400c4beaab6df3c1d9f516691b8bf63f6d71fde5a7d1210f2520",
   "embedded_experimental_or_source_figures_checked": 30,
   "gt_handoff": {
     "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
@@ -2083,5 +2083,33 @@
     }
   ],
   "system_settings_changed_by_assistant": [],
-  "remote_publication": "Deferred by user; no remote repository or hosting was created."
+  "remote_publication": "Deferred by user; no remote repository or hosting was created.",
+  "citation_correction": {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/40006501/",
+    "authors": [
+      "Shantong Yin",
+      "Yangkun Zhang",
+      "Rui Wang"
+    ],
+    "correction": "Removed the academic editor from the article author list.",
+    "source_files": [
+      "DATA.md",
+      "scripts/build_report.py",
+      "scripts/build_presentation.mjs"
+    ],
+    "pdf_pages_visually_reviewed": [
+      12,
+      13,
+      16
+    ],
+    "other_pdf_pages_pixel_identical": 13,
+    "presentation_notes_corrected": [
+      3,
+      27
+    ],
+    "all_40_slide_images_pixel_identical": true,
+    "experimental_artifacts_and_notebook_unchanged": true,
+    "code_comments_changed": false,
+    "baseline_commit": "a7e2960"
+  }
 }
