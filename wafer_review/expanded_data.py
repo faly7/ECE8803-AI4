@@ -1,4 +1,7 @@
 import json
+import shutil
+import urllib.request
+import zipfile
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -10,6 +13,28 @@ from .legacy_wafer import LegacyArray, read_legacy
 RAW_SHA="1d04fccb3dd3176b276878b926b20fead7e077c5751e4d353ea9741a5e7b5c65"
 ARCHIVE_SHA="389b5325a040d6e6ce0b36dadd37420b0b26e523d3dddf2ea6ba892aaddd1599"
 ARCHIVE_URL="https://media.githubusercontent.com/media/Ad1thh/semiconductor-defect-classification/64ce378d02f9d779b0095c072cf995b4ae9bc2c2/LSWMD.pkl.zip"
+
+
+def fetch_raw():
+    folder=ROOT/"data"
+    folder.mkdir(exist_ok=True)
+    archive=folder/"wm811k_source.zip"
+    raw=folder/"LSWMD.pkl"
+    if raw.exists() and file_hash(raw)==RAW_SHA:
+        return raw
+    if not archive.exists():
+        with urllib.request.urlopen(ARCHIVE_URL,timeout=60) as response,archive.open("wb") as output:
+            shutil.copyfileobj(response,output,1024*1024)
+    if file_hash(archive)!=ARCHIVE_SHA:
+        raise ValueError("The source archive failed its published digest check.")
+    with zipfile.ZipFile(archive) as source:
+        if source.getinfo("LSWMD.pkl").file_size!=2095505977:
+            raise ValueError("Unexpected source archive contents.")
+        with source.open("LSWMD.pkl") as member,raw.open("wb") as output:
+            shutil.copyfileobj(member,output,1024*1024)
+    if file_hash(raw)!=RAW_SHA:
+        raise ValueError("The unpacked data failed its published digest check.")
+    return raw
 
 
 def columns(frame):
@@ -110,4 +135,6 @@ def prepare(raw_path,course_path):
 
 if __name__=="__main__":
     import sys
-    prepare(Path(sys.argv[1]),Path(sys.argv[2]))
+    raw=Path(sys.argv[1]) if len(sys.argv)>1 else fetch_raw()
+    course=Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/"data/wm811k_dev.npz"
+    prepare(raw,course)
