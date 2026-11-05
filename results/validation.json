@@ -128,5 +128,26 @@
     "Yin 2025 Figure 6": "1d6eb51d9578e3617175f4aa64c7becb06f29a457670930b1fb3bcdf333a849a"
   },
   "finalizer_sha256": "91c7054273e0ba3b833693b5612e6bc9ee2e3742d68ea4bca0f7a0ca16a9ab6a",
-  "embedded_experimental_or_source_figures_checked": 17
+  "embedded_experimental_or_source_figures_checked": 17,
+  "gt_handoff": {
+    "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
+    "tracked_files_hash_matched": 100,
+    "data_archives_sha256_checked": 2,
+    "pytest_passed": 24,
+    "clean_working_tree": true,
+    "local_page_and_csv_upload": "passed",
+    "source_commit": "a3c2e38"
+  },
+  "repeated_live_app_check": "Workspace and GT localhost pages plus CSV prediction API passed after the final changes.",
+  "pptx_quantitative_objects": {
+    "native_charts": 2,
+    "native_table_slides": [
+      6,
+      7,
+      10,
+      24
+    ],
+    "all_26_slides_rendered": true
+  },
+  "authoring_scratch": "Temporary renders and validation receipts are isolated in the approved pilot .install-tmp/conference folder, outside the GT delivery."
 }
