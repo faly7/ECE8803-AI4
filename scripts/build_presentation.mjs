@@ -2,140 +2,245 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {fileURLToPath,pathToFileURL} from "node:url";
-
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const require=createRequire(import.meta.url);
-const entry=require.resolve("@oai/artifact-tool",{paths:[process.env.RUNTIME_NODE_MODULES||root]});
+const entry=createRequire(import.meta.url).resolve("@oai/artifact-tool",{paths:[process.env.RUNTIME_NODE_MODULES||root]});
 const {Presentation,PresentationFile}=await import(pathToFileURL(entry).href);
-const m=JSON.parse(await fs.readFile(path.join(root,"results/metrics.json"),"utf8"));
-const f=JSON.parse(await fs.readFile(path.join(root,"results/followup.json"),"utf8"));
-const sum=JSON.parse(await fs.readFile(path.join(root,"results/research_summary.json"),"utf8"));
+const read=async name=>JSON.parse(await fs.readFile(path.join(root,"results",name),"utf8"));
+const m=await read("metrics.json"),f=await read("followup.json"),c=await read("composition.json"),g=await read("talk_figure_sources.json");
 const pres=Presentation.create({slideSize:{width:1280,height:720}});
-const N="#051E39",G="#B39051",D="#735A2F",P="#F9F6E5",W="#FFFFFF",S="#445562",L="#D9E0E3";
-const body="Arial",display="Georgia";
-const mixed="Wang et al. (2020), https://doi.org/10.1109/TSM.2020.3020985; https://github.com/Junliangwangdhu/WaferMap.";
-const external="Wu et al. (2015), https://doi.org/10.1109/TSM.2014.2364237; course subset at https://github.com/aikhan123/khan-lab-website/tree/main/AI4Semi/notebooks/Module%203%20Defect%20Classification.";
-const study="Source: protocol/PROTOCOL.md, results/metrics.json and results/predictions.npz.";
-const follow="Source: protocol/FOLLOWUP.md, results/followup.json and results/followup_predictions.npz.";
-const fmt=(v)=>String((v*100).toFixed(1))+"%";
-function box(s,c,x,y,w,h){
-  return s.shapes.add({name:"Color field",geometry:"rect",position:{left:x,top:y,width:w,height:h},fill:c,line:{fill:"none",width:0}});
+const N="#051E39",G="#B39051",D="#725C34",P="#F9F6E5",W="#FFFFFF",S="#43525F",L="#D8DFE1";
+const font="Arial", face="Georgia";
+const source="MixedWM38: Wang et al., IEEE TSM (2020), https://doi.org/10.1109/TSM.2020.3020985 and https://github.com/Junliangwangdhu/WaferMap.";
+const primary="Frozen protocol and results: protocol/PROTOCOL.md and results/metrics.json.";
+const follow="Development and transfer: protocol/FOLLOWUP.md and results/followup.json.";
+const extension="Augmentation: protocol/COMPOSITION.md and results/composition.json. Donor IDs, transforms and predictions: results/composition_predictions.npz.";
+const wm="WM-811K: Wu et al., IEEE TSM (2015), https://doi.org/10.1109/TSM.2014.2364237. Course WM-811K subset: https://github.com/aikhan123/khan-lab-website/tree/main/AI4Semi/notebooks/Module%203%20Defect%20Classification.";
+function rect(s,color,x,y,w,h){return s.shapes.add({geometry:"rect",position:{left:x,top:y,width:w,height:h},fill:color,line:{fill:"none",width:0}});}
+function txt(s,str,x,y,w,h,size=27,color=N,bold=false,typeface=font){
+ const z=s.shapes.add({name:String(str).slice(0,60),geometry:"textbox",position:{left:x,top:y,width:w,height:h},fill:"none",line:{fill:"none",width:0}});
+ z.text=String(str);z.text.style={typeface,fontSize:size,bold,color,insets:0,wrap:"square",verticalAlignment:"top"};return z;
 }
-function text(s,str,x,y,w,h,size=28,color=N,bold=false,font=body){
-  const sh=s.shapes.add({name:String(str).slice(0,62),geometry:"textbox",position:{left:x,top:y,width:w,height:h},fill:"none",line:{fill:"none",width:0}});
-  sh.text=String(str);sh.text.style={typeface:font,fontSize:size,color,bold,wrap:"square",verticalAlignment:"top",insets:0};return sh;
+function slide(title){
+ const s=pres.slides.add();s.background.fill=W;rect(s,N,0,0,1280,116);
+ txt(s,title,51,29,1180,73,43,W,true);rect(s,G,53,97,135,3);
+ txt(s,"Fahd Aly  ·  ECE 8803-AI4",53,681,730,22,15,S);
+ txt(s,String(pres.slides.items.length),1177,681,44,22,15,S);
+ return s;
 }
-function page(section,title){
-  const s=pres.slides.add();s.background.fill=W;box(s,G,0,0,1280,9);
-  text(s,section.toUpperCase(),64,38,1100,30,18,D,true);
-  text(s,title,62,86,1160,105,42,N,true,display);
-  box(s,L,64,666,1152,1);
-  text(s,"Fahd Aly  /  ECE 8803-AI4",64,679,700,23,15,S);
-  text(s,String(pres.slides.items.length),1178,679,40,23,15,S);
-  return s;
+function notes(s,message,src=primary){s.speakerNotes.text=message+"\n\n"+src;}
+async function fig(s,name,x,y,w,h,alt){s.images.add({blob:new Uint8Array(await fs.readFile(path.join(root,"results",name))),contentType:"image/png",fit:"contain",alt,position:{left:x,top:y,width:w,height:h}});}
+function table(s,values,x,y,widths,height,fsz=23){
+ const t=s.tables.add({rows:values.length,columns:values[0].length,left:x,top:y,width:widths.reduce((a,b)=>a+b),height:height*values.length,columnWidths:widths,values});
+ t.borders.assign({style:"solid",fill:L,width:1});
+ for(let i=0;i<values.length;i++)for(let j=0;j<values[0].length;j++){let v=t.getCell(i,j);v.fill=i===0?N:i%2?P:W;v.text.style={typeface:font,fontSize:fsz,color:i===0?W:N,bold:i===0,verticalAlignment:"middle"};}
+ return t;
 }
-function notes(s,str,source=study){s.speakerNotes.text=str+"\n\n"+source;}
-async function img(s,name,x,y,w,h,alt){s.images.add({blob:new Uint8Array(await fs.readFile(path.join(root,"results",name))),contentType:"image/png",alt,fit:"contain",position:{left:x,top:y,width:w,height:h}});}
-function table(s,values,x,y,widths,rowH){
-  const t=s.tables.add({rows:values.length,columns:values[0].length,left:x,top:y,width:widths.reduce((a,b)=>a+b,0),height:values.length*rowH,columnWidths:widths,values});
-  t.borders.assign({style:"solid",fill:L,width:1});
-  for(let i=0;i<values.length;i++)for(let j=0;j<values[0].length;j++){let cell=t.getCell(i,j);cell.fill=i===0?N:i%2?P:W;cell.text.style={typeface:body,fontSize:21,color:i===0?W:N,bold:i===0,verticalAlignment:"middle"};}
-  return t;
+function chart(s,names,values,position,title,max){
+ s.charts.add("bar",{position,title,titleTextStyle:{typeface:font,fontSize:23,fill:N},categories:names,series:[{name:title,values,fill:N}],hasLegend:false,barOptions:{direction:"column",grouping:"clustered",gapWidth:68},dataLabels:{showValue:true,position:"outEnd",textStyle:{typeface:font,fontSize:19,fill:N}},xAxis:{textStyle:{typeface:font,fontSize:17,fill:S}},yAxis:{min:0,max,textStyle:{typeface:font,fontSize:15,fill:S},majorGridlines:{style:"solid",fill:L,width:1}}});
 }
-function chart(s,categories,values,frame,title,max){
-  s.charts.add("bar",{position:frame,title,titleTextStyle:{typeface:body,fontSize:21,fill:N},categories,series:[{name:title,values,fill:N}],hasLegend:false,barOptions:{direction:"column",grouping:"clustered",gapWidth:65},dataLabels:{showValue:true,position:"outEnd",textStyle:{typeface:body,fontSize:17,fill:N}},xAxis:{textStyle:{typeface:body,fontSize:16,fill:S}},yAxis:{min:0,max,textStyle:{typeface:body,fontSize:14,fill:S},majorGridlines:{style:"solid",fill:L,width:1}}});
+function rail(s,y,items){
+ for(let i=0;i<items.length;i++){let x=62+302*i;txt(s,items[i][0],x,y,276,51,25,N,true);txt(s,items[i][1],x,y+59,255,92,23,S);if(i<items.length-1)txt(s,"→",x+253,y+2,49,42,31,D,true);}
+}
+const pct=x=>(100*x).toFixed(1)+"%";
+{
+ const s=pres.slides.add();s.background.fill=N;rect(s,G,61,118,101,5);
+ txt(s,"Recognizing mixed\nwafer defects",56,167,785,160,57,W,true,face);
+ txt(s,"Which wafer maps should an inspection engineer review?",62,357,710,108,31,W);
+ txt(s,"Fahd Aly",63,557,600,45,26,G,true);txt(s,"ECE 8803-AI4  ·  Georgia Institute of Technology",63,610,755,40,21,W);
+ await fig(s,"example-map.png",850,157,341,341,"MixedWM38 electrical die map 7823");
+ txt(s,"Electrical test map 7823",851,518,350,34,18,W);
+ notes(s,"This map is row 7823 from the benchmark. Each dark square encodes a failing die. Several patterns can occupy the same map, and recovering three of four still leaves an incomplete diagnosis. The release mixes measured and generated examples and does not give an origin flag for this row.",source);
 }
 {
-const s=pres.slides.add();s.background.fill=N;box(s,G,0,0,1280,12);
-text(s,"ECE 8803-AI4   /   SEMESTER PROJECT",64,64,740,40,21,G,true);
-text(s,"Selective review of\nmixed wafer defects",61,151,730,175,58,W,true,display);
-text(s,"Which completed maps should an inspection engineer send for review?",64,373,650,113,32,W);
-text(s,"Fahd Aly  ·  Georgia Institute of Technology",65,600,760,47,24,G,true);
-await img(s,"example-map.png",815,148,358,358,"Electrical die map for MixedWM38 row 7823. Dark pixels are failing dies.");
-text(s,"MixedWM38 · row 7823",815,535,365,36,19,W);
-notes(s,"Begin with the engineering decision. Die testing has already produced a full map, and the engineer has limited review capacity. Several patterns can coexist in one wafer. Introduce exact label-set correctness and the review workload.",mixed+" Visual palette: https://brand.gatech.edu/our-look/colors.");
+ const s=slide("Research overview");
+ txt(s,"Training",62,151,380,48,31,D,true);
+ rail(s,219,[["Die maps","Electrical test outcomes at fixed wafer locations"],["Map features","Spatial failure fractions and moments"],["Classifiers","Eight scores estimate pattern presence"],["Calibration","Separate maps estimate complete-set correctness"]]);
+ rect(s,L,61,398,1158,2);
+ txt(s,"During inspection",62,423,420,46,30,D,true);
+ rail(s,490,[["New map","Validate die states and dimensions"],["Prediction","Apply the saved forest to the map"],["Review cutoff","Compare whole-set confidence with 0.5852"],["Action","Accept the label set or refer the map"]]);
+ notes(s,"The upper row describes how the model is fitted. The lower row is what happens to one incoming map. Our research question is whether a fixed number of manual reviews can reduce the number of missed patterns, especially when the combination of defects changes.");
 }
 {
-const s=page("01  /  Data","Two datasets answer different questions");
-table(s,[["","MixedWM38","WM-811K course subset"],["Unit","52 × 52 map, eight label bits","64 × 64 map, one annotation"],["Cohort","36,890 distinct maps","25,896 distinct maps"],["Grouping","Exact rotations and reflections","1,618 lots; duplicates linked"],["Use","Frozen evaluation and mixture shift","External transfer without fitting"]],64,184,[215,448,487],62);
-text(s,"The first benchmark includes generated maps. The second supplies lot identifiers and a different label convention.",65,545,1135,79,27,S);
-notes(s,"Explain the source distinction. MixedWM38 has 38,015 rows before excluding 105 undocumented-pixel maps and 1,020 redundant rows. The external source begins with 25,956 maps and contributes 3,791 annotated defective and 22,105 annotated normal maps after the audit.",mixed+" "+external);
+ const s=slide("Where the die measurements come from");
+ await fig(s,"yin_2025_probe_station.png",65,148,1145,389,"Published probe-station diagram from Yin et al., Figure 6, showing the tester, probe card and wafer stage.");
+ txt(s,"The probe card makes electrical contact at each die. The resulting test bins retain the die’s location on the wafer.",66,546,1152,72,25,N);
+ txt(s,"Figure 6 reproduced unchanged from Yin et al., Sensors (2025), CC BY 4.0.  doi:10.3390/s25041272",66,632,1150,34,17,S);
+ notes(s,"The tester drives the measurement through the test head and probe card while the wafer rests on the stage. The diagram gives the physical context for a bin map. The paper’s station illustrates the process; we did not operate it.","Shantong Yin, Yangkun Zhang, Rui Wang and Pavlos Lazaridis. Contrastive Learning with Global and Local Representation for Mixed-Type Wafer Defect Recognition, Sensors 25 (2025) 1272, Figure 6. https://doi.org/10.3390/s25041272. © 2025 the authors, https://creativecommons.org/licenses/by/4.0/. Figure reproduced unchanged.");
 }
 {
-const s=page("02  /  Design","A frozen test and four comparators");
-const parts=[["Train","23,512"],["Fit confidence","3,000"],["Set cutoff","3,000"],["Final test","7,378"]];
-for(let i=0;i<4;i++){let x=64+i*290;text(s,parts[i][0],x,160,255,34,21,S);text(s,parts[i][1],x,200,250,66,43,N,true,display);box(s,G,x,275,238,3);}
-table(s,[["Comparator","Decision rule"],["Engineering library","Combine spatial profiles of single patterns"],["Logistic regression","One linear classifier per defect label"],["38-feature forest","Global, radial, angular and coarse-grid features"],["102-feature forest","Same forest plus 64 local failure densities"]],64,303,[335,815],59);
-notes(s,"No exact rotation/reflection group crosses a partition. The two forests have the same 200 trees and seed. The feature ablation isolates the 8 by 8 local failure densities. Lot independence cannot be established within MixedWM38.",study);
+ const s=slide("How electrical testing becomes a wafer map");
+ await fig(s,"inspection_sequence.png",55,158,1170,382,"Probe-contact schematic, actual map and five-by-five crop from recorded die states.");
+ txt(s,"0   Outside the wafer",68,558,330,50,26,S);txt(s,"1   Passing die",470,558,310,50,26,S);txt(s,"2   Failing die",856,558,310,50,26,N,true);
+ notes(s,"A probe contacts a die and the electrical test produces a result at that location. These results are arranged on a grid. On the right, the numbers come directly from the highlighted five-by-five region. The archived map records electrical outcomes; a failing die alone does not establish its physical root cause.",source+" Schematic is illustrative. Source row and crop are documented in wafer_review/talk_figures.py.");
 }
 {
-const s=page("03  /  Primary result","Local detail recovered 277 more complete maps");
-chart(s,["Library","Logistic","Forest 38","Forest 102"],["templates","logistic_38","forest_38","forest_102"].map(k=>+(100*m.classification[k].exact).toFixed(1)),{left:48,top:176,width:754,height:420},"All labels correct (%)",100);
-text(s,"455",855,200,330,83,61,N,true,display);text(s,"previous errors corrected",857,290,345,65,25,S);
-text(s,"178",855,390,330,83,61,D,true,display);text(s,"previously correct maps lost",857,478,350,67,25,S);
-text(s,"Net gain: "+sum.paired_exact_gain_pp.toFixed(2)+" percentage points on 7,378 maps.",65,604,1130,42,24,N,true);
-notes(s,"The proposed forest got 5,874 maps completely right versus 5,597 for the base forest. Report macro-F1 of 0.934 as a second metric. The paired descriptive interval for the gain is 3.09 to 4.39 percentage points. Near-full has only 27 positive maps.",study+" Additional descriptive uncertainty: results/research_summary.json.");
+ const s=slide("What the named patterns look like");
+ await fig(s,"pattern_atlas.png",68,136,710,520,"Nine training maps from the class-median failure-density selection.");
+ txt(s,"Position matters",810,206,360,58,34,N,true);
+ txt(s,"A band near the perimeter, a central cluster and a narrow streak can have similar failure counts.",810,288,368,169,27,S);
+ txt(s,"A normal annotation means no named pattern. Some dies can still fail.",810,492,370,109,24,N);
+ notes(s,"Here are actual training examples, one normal map and one for each single pattern. Each example is the member nearest its class-median failure density. Notice the difference between an edge-local cluster and an edge ring, or between a scratch and scattered random failures.",source+" Selection IDs: results/talk_figure_sources.json.");
 }
 {
-const s=page("04  /  Review workload","A fixed review budget leaves fewer missed patterns");
-table(s,[["Priority rule","Reviewed","Misses per 1,000","All errors per 1,000"],["Failed-die fraction","1,476","110.5","160.5"],["Raw confidence","1,476","67.0","105.4"],["Calibrated confidence","1,476","63.3","103.7"]],65,194,[360,195,276,320],62);
-text(s,"27 fewer accepted maps contained a missed defect.",65,489,1140,62,36,N,true,display);
-text(s,"Paired reduction: 3.66 per 1,000 inputs (95% interval 0.81–6.24). Reviewer time and downstream yield require operational measurements.",66,573,1135,77,24,S);
-notes(s,"All three policies use the same 1,476 referrals. A map counts once when it misses one or more true patterns. The interval for reduction of all residual errors spans zero. The fixed threshold in the live demo is a separate policy with a realized referral rate of 19.1%.",study);
+ const s=slide("A mixed map needs more than one label");
+ await fig(s,"example-map.png",73,164,365,365,"Held-out MixedWM38 row 7823");
+ txt(s,"Reference set for row 7823",495,164,700,53,31,N,true);
+ txt(s,"Center   ·   Edge-Ring   ·   Loc   ·   Scratch",497,243,715,88,31,D,true);
+ table(s,[["C","D","EL","ER","L","NF","S","R"],["1","0","0","1","1","0","1","0"]],498,347,[82,82,82,82,82,82,82,82],54,22);
+ txt(s,"Exact recovery requires every positive label and every negative label to match.",498,493,682,97,26,S);
+ notes(s,"This map will return in the failure analysis. The vector has four positive entries. A classifier can recognize the center and the edge ring and still be wrong about the complete wafer if it misses the scratch. That is the reason to report both exact accuracy and per-label metrics.",source+"; final test, row 7823.");
 }
 {
-const s=page("05  /  Stress test","Confidence failed under an unfamiliar mixture");
-text(s,"642 / 800",64,198,545,99,65,N,true,display);
-text(s,"Complete combinations recovered when training included four-defect mixtures.",67,317,510,126,30,S);
-text(s,"4 / 800",663,198,537,99,65,D,true,display);
-text(s,"Complete combinations recovered when training included at most three defects.",666,317,522,126,30,S);
-box(s,G,64,488,1151,3);
-text(s,"Both forests trained on 20,963 maps. All 445 predictions accepted by the withheld model’s calibrated policy missed a true pattern.",66,527,1140,114,28,N);
-notes(s,"These are the frozen final-test stress results. Partial recognition remains better than exact recovery: withheld micro-F1 was 0.774. The reference annotation has four patterns. At row 7823 the model omitted Scratch with estimated whole-map correctness around 99.6%.",study);
+ const s=slide("Data and evaluation splits");
+ table(s,[["Evidence source","Cohort","Question"],["MixedWM38 final test","7,378 reserved maps","Which completed predictions need review?"],["Missing-mixture assessment","651 four-pattern + 5,349 other maps","Can a model recognize a new combination?"],["External WM-811K subset","25,896 maps across 1,618 lots","How does the learned rule transfer?"]],61,168,[331,365,465],75,21);
+ txt(s,"Primary study",63,514,222,43,25,D,true);
+ txt(s,"23,512 training maps  /  3,000 fit confidence  /  3,000 set cutoff  /  7,378 final test",270,510,926,92,26,N);
+ notes(s,"The partitions answer different questions. MixedWM38 includes generated maps and lacks lot identifiers, so exact rotations and reflections were grouped before splitting. The external subset supplies lot IDs and one reference annotation per wafer. The follow-up never fits to the reserved final test.",source+" "+wm+" "+primary+" "+follow);
 }
 {
-const s=page("06  /  Mechanism","Does long-range scratch evidence help?");
-await img(s,"mechanism.png",69,165,1140,363,"Die map and actual directional failure densities for row 7823.");
-text(s,"Measure sustained failures in narrow strips at 12 orientations. Cross this feature change with joint versus separate defect detectors.",68,548,1137,95,28,S);
-notes(s,"The right plot uses normalized failure fractions in three longitudinal parts of each eligible strip. It measures geometry and has no segmentation ground truth. In the follow-up, all models train on the same 15,614 maps and evaluate 651 previously explored development maps with withheld mixtures.",follow+" "+mixed);
+ const s=slide("How a map becomes 102 numerical features");
+ await fig(s,"map_encoding.png",48,137,760,440,"52 × 52 original with an 8 × 8 grid and the resulting failure fractions.");
+ txt(s,"38 original features",820,178,373,56,30,N,true);
+ txt(s,"Failure fraction and moments, radial and angular bins, and a 4 × 4 spatial grid.",821,253,368,141,25,S);
+ txt(s,"64 more local fractions",820,423,381,51,29,D,true);
+ txt(s,"The outlined bin contains "+g.bin_failing+" failing dies among "+g.bin_tested+" tested dies.",821,495,356,110,25,N);
+ notes(s,"The map on the left is measured in die positions. The right image is the feature map, not an inferred defect mask. We divide the number of failures by the number of valid dies in each bin. The highlighted bin is 26 divided by 42. This is the feature change tested in the forest ablation.");
 }
 {
-const s=page("07  /  Controlled follow-up","Separate detectors recovered more mixtures");
-const methods=["joint_102","joint_138","independent_102","independent_138"];
-chart(s,["Joint","Joint + strips","Independent","Independent + strips"],methods.map(k=>+(100*f.models[k].four.exact).toFixed(1)),{left:46,top:172,width:752,height:415},"Complete label sets on 651 maps (%)",50);
-const cap=f.models.independent_102_matched.four;
-text(s,cap.correct+" / 651",826,222,376,78,50,N,true,display);
-text(s,"with 25 trees per label, matching the joint forest’s 200-tree budget.",828,319,365,140,27,S);
-text(s,"With 200 trees per label, independent base detectors recovered 243 maps. Adding strips reduced this count to 212.",66,576,1146,79,25,N);
-notes(s,"Keep this analysis distinct from the 800 final maps. It is a development follow-up on 651 maps. Explain the two-by-two ablation. The matched-tree comparison was added after the initial results. Equal tree counts address one capacity difference, though the learning objectives still differ.",follow);
+ const s=slide("The same 64 local rates in three dimensions");
+ await fig(s,"density_landscape.png",72,138,1125,447,"Grid failure percentages and corresponding bar heights for MixedWM38 row 7823.");
+ txt(s,"Each column represents a grid cell. The outlined region had 26 failures in 42 tested dies (61.9%). Blank cells contain no tested dies.",72,589,1140,74,25,N);
+ notes(s,"Height encodes the fraction of tested dies that failed within one region. It is a statistical view of the benchmark map. The actual wafer surface was not measured. All 64 rates were checked against the saved model’s feature calculation.",source+" Row 7823. Values checked against wafer_review.model.features.");
 }
 {
-const s=page("08  /  External transfer","Recognition and false flags on WM-811K");
-const opts=[["Joint, base","joint_102"],["Joint, strips","joint_138"],["Independent, base","independent_102"],["Independent, strips","independent_138"],["25 trees per label","independent_102_matched"]];
-table(s,[["Model","Top one¹","Pattern recall¹","Normal flagged²"],...opts.map(([name,k])=>{let e=f.models[k].external;return [name,fmt(e.top1_given_defect),fmt(e.annotated_pattern_recall),fmt(e.normal_flag_rate)];})],64,167,[376,210,260,305],53);
-text(s,"¹ 3,791 annotated defective maps.   ² 22,105 annotated normal maps.",67,514,1135,40,22,S);
-text(s,"The prespecified strips-plus-independent contrast gained 2.08 points in top-one recognition and added 5.97 points in normal flags.",66,578,1135,69,25,N);
-notes(s,"No external labels were used for training or threshold tuning. For the prespecified contrast, the 95% lot-group bootstrap intervals were 0.54 to 3.78 points for recognition and 5.31 to 6.65 points for normal flags. A single annotated pattern limits interpretation of extra predictions. The supplemental low-tree model result is exploratory.",follow+" "+external);
+ const s=slide("How one fitted tree reads the map");
+ const trace=g.tree_trace;
+ const decisions=trace.path.slice(0,3).map((step,i)=>[String(i+1),step.feature,step.value.toFixed(3),step.threshold.toFixed(3),step.branch]);
+ table(s,[["Split","Feature","Map value","Cutoff","Branch"],...decisions],65,160,[105,415,225,220,180],57,23);
+ txt(s,"The first tree took "+trace.path.length+" splits to reach a leaf. Averaging all 200 trees gave Scratch a score of "+pct(trace.forest_scores[6])+".",66,442,1130,87,29,N);
+ txt(s,"Row 7823, primary fitted forest. A separate stress model later misses Scratch on this same input.",66,574,1120,74,24,S);
+ notes(s,"These are the first three decisions in the first tree of the saved forest. For each one, the map’s computed value exceeds the fitted cutoff, so it follows the right branch. The probability shown below is the full forest output. The model trained with all four-pattern rows withheld is a different fitted model and makes a different decision.",primary+" Actual decision path and all eight ensemble scores: results/talk_figure_sources.json.");
 }
 {
-const s=page("09  /  Demonstration","The demo applies a fixed review cutoff");
-await img(s,"demo.png",49,153,740,450,"Locally tested Gradio review interface with an illustrative input.");
-text(s,"0.5852",825,203,370,88,57,N,true,display);
-text(s,"Fixed correctness cutoff",827,300,373,56,25,D,true);
-text(s,"The original model referred 1,409 of 7,378 test maps. Accepted predictions were 86.8% exactly correct.",828,380,365,188,27,S);
-text(s,"Upload a 52 × 52 CSV or NPY die map.",67,615,1110,35,22,S);
-notes(s,"Run app.py, choose an example, then upload data/example-ring.csv. Explain that the app serves the original frozen forest and the score concerns the complete eight-label prediction. The follow-up detectors remain research comparators. The demo was exercised through HTTP, API upload and a browser.",study);
+ const s=slide("Two ways to learn the eight label decisions");
+ txt(s,"Input",65,154,270,43,26,D,true);txt(s,"Fitted model",460,154,390,43,26,D,true);txt(s,"Output",905,154,300,43,26,D,true);
+ rect(s,N,66,202,1147,2);
+ txt(s,"102 features\nfrom one map",66,246,265,91,27,N);
+ txt(s,"→",341,248,72,52,34,D);
+ rect(s,P,457,226,383,91);txt(s,"One joint forest\n200 shared trees",473,237,357,82,26,N,true);
+ txt(s,"→",851,248,52,52,34,D);txt(s,"Eight label scores\nfrom shared splits",907,236,300,94,26,N);
+ rect(s,L,66,351,1147,1);
+ txt(s,"The same\n102 features",66,420,260,95,27,N);
+ rect(s,G,269,454,115,2);rect(s,G,383,398,2,117);
+ for(let i=0;i<3;i++){const y=397+58*i;rect(s,G,384,y,60,2);}
+ for(const [i,label] of ["Center forest","⋮","Random forest"].entries()){
+  const y=372+58*i;if(i!==1)rect(s,P,457,y,383,48);
+  txt(s,label,474,y+4,350,46,25,N,i!==1);txt(s,i===1?"⋮":"→",849,y+2,54,45,27,D);
+  txt(s,["Center score","⋮","Random score"][i],907,y+4,293,45,25,N);
+ }
+ txt(s,"Eight single-label forests. The matched comparison fits 25 trees per label, for 200 trees in total.",66,584,1138,80,26,S);
+ notes(s,"A shared tree chooses where to split based on the eight outputs together. In the separate version, a tree learning Scratch only sees a binary Scratch target. We also compare eight small forests with 25 trees each against one 200-tree joint forest. Equal tree count removes one obvious explanation for a gain.");
 }
 {
-const s=page("10  /  Interpretation","Conditions for using confidence");
-text(s,"Familiar mixtures",65,177,539,61,35,D,true,display);
-text(s,"At a fixed review workload, calibrated ranking reduced missed-pattern maps. The gain over raw confidence was modest.",66,262,513,201,29,N);
-text(s,"Changed mixtures",663,177,538,61,35,D,true,display);
-text(s,"Separate detectors improved component recovery. Independent lot-level validation and natural defect prevalence are needed before using these scores in a fab.",664,262,535,229,29,N);
-box(s,G,64,523,1152,3);
-text(s,"Next evidence: freeze the new model, test fresh lots and measure reviewer outcomes.",65,564,1140,67,28,S);
-notes(s,"Conclude with the scope: benchmark review errors and workload are measured, while production yield, cost, and cycle-time gains need operational data. The notebook, source, model, report and demo form the handoff. Codex assisted with implementation, drafting, experimentation and validation.",study+" "+follow+" "+mixed+" "+external);
+ const s=slide("What counts as a better review rule?");
+ txt(s,"Primary measure",62,184,506,59,31,D,true);
+ txt(s,"Accepted maps missing at least one true pattern per 1,000 incoming maps.",63,263,518,175,33,N);
+ txt(s,"Fair comparison",663,184,498,59,31,D,true);
+ txt(s,"Give each rule 1,476 review slots on the same 7,378 maps. Count each missed map once.",664,263,514,175,31,N);
+ rect(s,L,64,510,1152,2);
+ txt(s,"The single-map demo uses a threshold learned on a separate policy set. Its realized review rate can differ from the batch quota.",66,549,1142,89,25,S);
+ notes(s,"The numerator is an accepted wafer whose predicted set omits a real label. The denominator is all incoming wafers. This is a workload and labeling-error measure. It makes no assumption about a human correcting a reviewed map or about downstream yield.");
 }
-const destination=process.argv[2];
-if(!destination)throw new Error("Pass a draft PPTX output path.");
-await (await PresentationFile.exportPptx(pres)).save(path.resolve(destination));
+{
+ const s=slide("Held-out test results");
+ chart(s,["Spatial library","Logistic","Forest 38","Forest 102"],["templates","logistic_38","forest_38","forest_102"].map(k=>+(100*m.classification[k].exact).toFixed(1)),{left:44,top:145,width:790,height:450},"All eight labels correct (%)",100);
+ txt(s,"5,874 of 7,378",862,191,378,76,39,N,true,face);
+ txt(s,"complete label sets were correct with the 102-feature forest.",864,282,349,139,29,S);
+ txt(s,"455 errors corrected\n178 correct maps lost",864,447,347,116,26,D,true);
+ notes(s,"Adding the local features improved exact accuracy from 75.9% to 79.6%. The net gain was 277 maps, and macro-F1 was 0.934. The paired map counts matter because they show what changed on exactly the same wafers.");
+}
+{
+ const s=slide("At equal workload, 27 fewer missed maps remained");
+ chart(s,["Failed-die fraction","Raw confidence","Calibrated"],["failure_fraction","raw","calibrated"].map(k=>Math.round(m.review[k][2].misses_per_1000*7378/1000)),{left:45,top:144,width:785,height:457},"Accepted maps with a missed pattern",900);
+ txt(s,"1,476 referred\n5,902 accepted",863,199,340,116,34,N,true,face);
+ txt(s,"Calibrated versus raw confidence: 3.66 fewer misses per 1,000 inputs. Paired 95% interval: 0.81 to 6.24.",864,362,344,207,25,S);
+ notes(s,"There were 494 retained missed-pattern maps under raw confidence and 467 after calibration. The comparison for all residual errors was less clear, with an interval spanning zero. The calibrated rule helps a particular endpoint on familiar mixtures.");
+}
+{
+ const s=slide("Which labels disappear on unfamiliar mixtures?");
+ await fig(s,"omission_map.png",64,160,1148,365,"Omission rates by present defect label and four-pattern mixture in the frozen stress test.");
+ txt(s,"Every row also contains Loc and Scratch. The model trained without these mixtures recovered 4 of 800 complete sets. The matched control recovered 642.",65,538,1132,113,26,N);
+ notes(s,"Each row adds Loc and Scratch to the two components named at the left. A dash means that the label is absent. Read the Scratch column down the rows. The model frequently omitted it even when it recovered other constituents. This heatmap localizes errors to labels and mixtures; it does not assign causes to individual pixels.");
+}
+{
+ const s=slide("Why row 7823 is difficult");
+ await fig(s,"case_plate.png",60,151,1160,411,"Original electrical map, strongest directional strip and counts for its three segments.");
+ txt(s,"The stress model missed Scratch at 99.6% estimated correctness. The strongest strip lies near the rim, where Edge-Ring also contributes.",63,555,1150,99,27,N);
+ notes(s,"Return to the map from the beginning. The withheld forest missed Scratch yet estimated 99.6% correctness. In the gold strip, the three failure fractions are eight of nine, seventeen of twenty-two and four of five. This is real alignment evidence, but the edge geometry also contributes. The data provide no pixel-level root-cause mask.",primary+" "+follow+" "+source);
+}
+{
+ const s=slide("Separate detectors recover more mixtures");
+ await fig(s,"mixture_matrix.png",55,160,1170,382,"Exact recovery by mixture and model in the exploratory development ablation.");
+ txt(s,"Across 651 maps: 3 correct for the joint base, 243 for separate base detectors, and 227 for separate detectors at the same total tree count.",66,561,1137,90,26,N);
+ notes(s,"This is the development follow-up, not the 800-map final stress set. All four missing families include Loc and Scratch. Separate detectors improved every row, although the donut-plus-edge-ring mixture remained difficult. Adding directional features reduced the independent model's aggregate recovery.",follow);
+}
+{
+ const s=slide("Can single defects be combined for training?");
+ await fig(s,"donor_plate.png",52,162,1177,377,"Transformed Center and Scratch training donors, their synthetic union and an observed label-matched training map.");
+ txt(s,"Use only shared tested dies. Preserve each donor’s unique failed dies. Match every added label vector to an observed resampling control.",64,556,1150,91,27,N);
+ notes(s,"The first two panels are actual single-pattern training donors. Navy and gold mark their individual contributions and teal marks overlap. The fourth panel is an observed example with the same labels, not a parent of the constructed map. Both arms add 8,192 maps, and no augmented map contains four defects.",extension+" "+source);
+}
+{
+ const s=slide("Constructed mixtures fell short of the matched control");
+ await fig(s,"composition_pairs.png",57,158,1166,412,"Three-seed paired accuracy for original, resampled and composed training arms.");
+ txt(s,"Composition minus resampling: −2.10 points on unfamiliar mixtures (95% interval −4.30 to 0.05).",65,581,1148,69,27,N);
+ notes(s,"The thin lines are individual training seeds. The heavy line is their mean. Original training data performed best on this endpoint. The union operation increased failed-die density to about 50%, compared with about 33% in the resampled maps. This is a plausible explanation that would need its own density-matched experiment.",extension);
+}
+{
+ const s=slide("Filtering the same synthetic training maps");
+ await fig(s,"thinning_plate.png",62,164,1157,363,"Identical donor pair before and after random and spatial thinning, beside its density-matched training reference.");
+ txt(s,"Spatial filtering recovered 20.0% of unfamiliar mixtures, versus 17.2% after random removal. Original training maps alone recovered 38.2%.",65,542,1148,107,28,N);
+ notes(s,"Each thinning rule keeps the same number of failed dies. Spatial filtering helped relative to random removal, with a paired difference of 2.82 percentage points and a 95% interval of 0.82 to 4.71. Neither recovered the performance of the original-data forest. Separately, averaging eight orientations reduced recovery from 38.2% to 7.2%. The stored orientation carried information for these fitted forests.","Shim and Kang, Learning from single-defect wafer maps to classify mixed-defect wafer maps. https://doi.org/10.1016/j.eswa.2023.120923. Our controlled extensions: protocol/LITERATURE.md and results/literature.json.");
+}
+{
+ const s=slide("What the convolutional model sees");
+ await fig(s,"activation_plate.png",55,135,1160,419,"Two development wafer maps followed by internal activations at three resolutions from the saved spatial CNN.");
+ txt(s,"Row 5001: the CNN recovered Scratch, which the forest missed. Row 5044: the CNN missed Center, which the forest recovered. Brightness indicates a stronger response within each panel.",65,551,1148,110,24,N);
+ notes(s,"Each row is the lowest development ID meeting its stated outcome. For each convolutional stage the figure shows the filter with the highest mean activation on that map. The color scale runs from zero to that panel’s own maximum. These are actual network activations, not labels identifying the physical location of defects. The fitted networks take tested and failed masks, reduce the input to 26 by 26, and use 12, 24 and 32 convolutional channels. The spatial head keeps a three-by-three grid and a channel maximum. The control repeats the global average over that grid.","Wang et al. https://doi.org/10.1109/TSM.2020.3020985; Yin et al. https://doi.org/10.3390/s25041272. Our architecture and source rows: protocol/IMAGE_MODEL.md and results/activation_sources.json.");
+}
+{
+ const s=slide("The image model recovered more complete mixtures");
+ await fig(s,"image_comparison.png",60,150,1155,400,"Three paired seeds for original forest, globally pooled CNN and CNN retaining a three-by-three spatial grid.");
+ txt(s,"Four-pattern recovery rose from 38.2% to 55.5% (+17.26 points, 95% interval 13.93 to 20.43). At 20% review, retained misses fell from 79.3 to 32.1 per 1,000 development maps.",65,547,1150,110,25,N);
+ notes(s,"The same 15,614 training maps and 651 four-pattern development maps were used for every model. The pooled CNN also reached 55.4%. Keeping positions in the final grid did not clearly improve the four-pattern endpoint. Scratch recall was 82.0% with the spatial CNN and 48.4% with the forest. Normal flags on the external source increased. All three training seeds are shown.","protocol/IMAGE_MODEL.md; results/image_model.json and results/image_predictions.npz.");
+}
+{
+ const s=slide("Recognizing defects on WM-811K");
+ await fig(s,"external_transfer.png",60,149,1160,428,"WM-811K transfer operating points and paired intervals resampled by linked lots.");
+ txt(s,"Separate detectors with strip features gained 2.08 points in top-ranked recognition and flagged 5.97 points more normal maps than the joint baseline.",63,574,1145,90,24,S);
+ notes(s,"This external source has a single annotation per map. The prespecified strips-plus-independent model gained 2.08 points in top-ranked recognition and increased normal flags by 5.97 points relative to the joint base. Across augmentation seeds, composition reduced normal flags by 1.12 points versus resampling but did not improve the primary recovery endpoint.",wm+" "+follow+" "+extension);
+}
+{
+ const s=slide("What happens at a 10% normal-alarm target?");
+ table(s,[["Model","Normal maps flagged","Defective maps flagged","Flagged and identified¹"],["Independent forest","9.2%","41.2%","17.8%"],["Spatial CNN","10.2%","35.8%","21.2%"]],63,176,[275,284,306,294],72,22);
+ txt(s,"¹ Among 3,791 annotated defective wafers. The CNN’s gain was 3.41 points, with a paired 95% interval from −0.82 to +7.41.",66,441,1138,98,27,N);
+ txt(s,"Cutoffs used normal wafers from four groups of lots and were evaluated on the fifth. Every map was evaluated outside its calibration lots.",66,562,1130,94,23,S);
+ notes(s,"This comparison uses external normal annotations for local calibration. It is a retrospective analysis. At the original 0.5 cutoff the CNN flagged 24.8% of normals, versus 11.4% for the forest. With the 10% target the overall normal flag rates came much closer. The CNN caught fewer defective wafers of any type, even though it correctly identified more of them. The interval on correct identification crosses zero.","protocol/IMAGE_MODEL.md; results/alarm_calibration.json; WM-811K: https://doi.org/10.1109/TSM.2014.2364237.");
+}
+{
+ const s=slide("Reference labels versus actual predictions");
+ await fig(s,"reference_predictions.png",54,145,1170,440,"Three held-out maps with reference and predicted eight-bit vectors; outlined bits are errors.");
+ txt(s,"Dark cells indicate present labels. The forest missed Scratch (S) on rows 49 and 85. The cutoff referred row 49 and accepted row 85.",61,582,1154,78,24,S);
+ notes(s,"These are primary-model predictions. Each example is the lowest row ID with the specified outcome. The left example was correct. Both other examples missed Scratch, yet only one was sent for review. The dataset provides map-level annotations, so comparisons at the level of individual defect pixels are unavailable.");
+}
+{
+ const s=slide("Which model belongs in the review queue?");
+ await fig(s,"demo.png",42,135,712,490,"Tested Gradio interface with an illustrative die map and its review decision.");
+ txt(s,"Current demo",755,181,450,50,29,N,true);
+ txt(s,"The frozen forest referred 19.1% of held-out maps at its fixed cutoff.",756,245,448,106,27,S);
+ txt(s,"Candidate for new lots",755,386,470,52,29,D,true);
+ txt(s,"The CNN recovered more unfamiliar mixtures but flagged more normal wafers. Compare missed defects and actual review time on fresh lots before changing the policy.",756,452,451,192,25,N);
+ notes(s,"The demo uses the frozen forest with a cutoff of 0.5852. It remains the supported benchmark policy. The experimental CNN substantially improved unfamiliar-mixture recovery, but its external normal-flag cost exceeded the adoption criterion. A prospective evaluation should measure what reviewers actually find and how long the review takes. Codex assisted with implementation, execution, drafting and validation.",primary+" "+follow+" "+extension+" protocol/IMAGE_MODEL.md; results/alarm_calibration.json.");
+}
+if(!process.argv[2])throw new Error("Pass the draft PPTX output path.");
+await (await PresentationFile.exportPptx(pres)).save(path.resolve(process.argv[2]));
