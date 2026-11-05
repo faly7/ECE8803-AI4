@@ -1,0 +1,7 @@
+# Candidate-arm selection before test scoring
+
+Refine the candidate-arm choice from EXPANSION_ENSEMBLES.md before any new-test prediction is computed. The fitting budget, validation-loss checkpoint selections and reported comparisons remain as preregistered.
+
+Select the candidate arm using the engineering outcome on validation data. For each selected checkpoint, set a nominal 10% alarm cutoff from annotated normal validation wafers. Measure the fraction of annotated defective validation wafers flagged and correctly identified by the top-ranked pattern. Average that fraction over the five seeds. Require mean source-validation exact recovery to be within two percentage points of the baseline. Among qualifying arms choose the highest validation identification rate, breaking ties by lower mean best validation loss and then the fixed arm order. The baseline always qualifies.
+
+This rule addresses a property of partially observed labels. Their likelihood omits unknown entries, so low observed-label loss alone does not ensure discrimination between the named patterns. Using the decision metric for arm selection aligns selection with the declared engineering question. Only the declared validation sets enter this choice. The separate calibration set supplies final test cutoffs, and the held-out test supplies the final assessment. Record the selected arm and validation metrics before scoring that test.
