@@ -6,6 +6,8 @@ Which completed wafer maps should an inspection engineer refer for review? The s
 
 On the reserved 7,378 maps, the 102-feature forest correctly predicts the entire label set for 5,874 maps (79.6%). At 20% review, calibrated ranking leaves 63.3 accepted maps with a missed pattern per 1,000 inputs, compared with 67.0 for raw confidence. Under the four-pattern holdout, the forest correctly labels 4 of 800 mixtures. The matched-size control that sees those mixtures during training correctly labels 642.
 
+The research follow-up examines a specific failure mechanism. On 651 previously explored development maps with unfamiliar four-defect mixtures, separate 102-feature detectors recovered 243 combinations, versus three for the joint forest. At a matched total of 200 trees, the independent control recovered 227. The external WM-811K transfer check includes 25,896 maps across 1,618 lots. The original final model remains the artifact served by Gradio. [Follow-up design](protocol/FOLLOWUP.md) · [Results](results/followup.json)
+
 | Deliverable | Location |
 |---|---|
 | Executed Jupyter walkthrough | [Wafer_Review.ipynb](Wafer_Review.ipynb) |
@@ -29,10 +31,15 @@ python -m wafer_review.data
 python -m wafer_review.study
 python -m wafer_review.figures
 python -m wafer_review.validate
+python -m wafer_review.followup
+python -m wafer_review.research_figures
+python -m wafer_review.verify_followup
 python -m pytest -q
 ```
 
 To reuse an existing archive, set `WAFER_DATA` to its full path before running the commands. The loader validates its hash. Running all cells of `Wafer_Review.ipynb` in the project environment performs the data audit, retrains the frozen comparators, reproduces figures, reloads the saved model, and independently verifies the final predictions. The exact authoring environment is recorded in `requirements.lock`.
+
+The extended notebook also runs the detector ablations and the external transfer check. Set `WAFER_EXTERNAL_DATA` to reuse the WM-811K subset. Otherwise the follow-up retrieves the instructor’s file into `data/wm811k_dev.npz` and validates its digest. The private GT-folder handoff includes both data archives in `data/`.
 
 ## Run the demo
 

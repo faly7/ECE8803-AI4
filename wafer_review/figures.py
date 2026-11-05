@@ -9,7 +9,7 @@ from matplotlib.colors import ListedColormap
 
 from .data import ROOT, dataset_path
 
-BLUE, RUST, TEAL = "#215c77", "#b9522d", "#23816c"
+BLUE, RUST, TEAL = "#051E39", "#66747E", "#B39051"
 
 
 def figures(output=None, data=None):
@@ -52,7 +52,7 @@ def figures(output=None, data=None):
             data=source["arr_0"][[e["row_id"] for e in examples]]
     fig, axes=plt.subplots(1,len(examples),figsize=(7.1,2.7),layout="constrained")
     for ax, image, e in zip(np.atleast_1d(axes),data,examples):
-        ax.imshow(image,cmap=ListedColormap(["#f8f7f3","#82a3ad","#a94124"]),vmin=0,vmax=2,interpolation="nearest")
+        ax.imshow(image,cmap=ListedColormap(["#FFFFFF","#D7DDE0","#051E39"]),vmin=0,vmax=2,interpolation="nearest")
         ax.set_title(f"Row {e['row_id']}\nConfidence {e['correctness_estimate']:.1%}",fontsize=10)
         ax.axis("off")
     fig.savefig(target/"errors.png",dpi=180)

@@ -9,9 +9,9 @@
   "training_warnings": [],
   "protocol_sha256": "ba7af40e316ab76f390b37d6b0ebdc37372d6407c8cc4bb1fa399b62e78656dc",
   "prediction_digest": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
-  "fresh_kernel_code_cells": 7,
+  "fresh_kernel_code_cells": 9,
   "reproduced_prediction_arrays": 19,
-  "pytest_cases_passed": 15,
+  "pytest_cases_passed": 18,
   "dependency_check": "passed",
   "live_app_checks": [
     "loopback HTTP page",
@@ -21,9 +21,9 @@
     "desktop browser classification",
     "390-pixel viewport without horizontal overflow"
   ],
-  "pdf_pages_rendered_and_inspected": 5,
-  "slides_rendered_and_inspected": 9,
-  "slides_with_speaker_notes": 9,
+  "pdf_pages_rendered_and_inspected": 8,
+  "slides_rendered_and_inspected": 11,
+  "slides_with_speaker_notes": 11,
   "pptx_finalizer": [
     "package integrity",
     "layout",
@@ -39,16 +39,36 @@
   "python_comments_added": 0,
   "protocol_commit": "54f521b",
   "method_commit_before_test": "26242ed",
-  "scope": "Local project, notebook, model, app, report, and presentation. Remote publication tracked separately.",
+  "scope": "Final local research package. Primary model and reserved test are frozen. Follow-up uses development data and an external transfer benchmark. External publishing was deferred at the user\u2019s request.",
   "artifact_sha256": {
-    "Wafer_Review.ipynb": "5d4edd35993133ef34159804d045af9c78e7ba5655ce8fd30cb70bf78ba51ad7",
+    "Wafer_Review.ipynb": "cd90c90d89dfc8c90736deb8710d12b6b0a084b2845f18f6bc10d09e96ddb370",
     "model/review.joblib": "181134c7e0f471e51b3b440dd9361c667074b3bffa81fe320ec1d4fba952d500",
-    "deliverables/Report.pdf": "cbda1a876101c6b58341441187c060f0ba09082a20a69327c7e4aa7aa7b13c8a",
-    "deliverables/Presentation.pptx": "ef97d8839842cbf7a9bc55524c76720248dadefdee4fa70c3df6deafced02a17",
+    "deliverables/Report.pdf": "292fde5b45416282e67b4f6d69ee9c1ca444218f55e7f74d33b67e645c27029c",
+    "deliverables/Presentation.pptx": "7028b66ca5f442c886e23c49169cf56260ae4b8110d34ce4a2c2154646e9735e",
     "results/predictions.npz": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
-    "results/metrics.json": "d50a72732a5a4529d659930d759f26497ebe851ae94fc1989002a202e343728d"
+    "results/metrics.json": "d50a72732a5a4529d659930d759f26497ebe851ae94fc1989002a202e343728d",
+    "results/followup_predictions.npz": "473323b977dcf78c3862a58aea830cb2cbac15bd37b32d6a5b2704e1d0c07694",
+    "results/followup.json": "71d05521ce47b71f3aa471e923ab777cc4db488274e69c9362b09be42c0d021b",
+    "results/research_summary.json": "479f1d5c5b202fd26fc57dcaa2bb3bbcd1259e474a149a32ec5ac6513a9f0b6b"
   },
   "fresh_public_download_sha256_verified": true,
   "repository_integrity_check": "git fsck --full passed",
-  "temporary_authoring_and_test_files": "cleared; active demo uses its dedicated runtime cache"
+  "temporary_authoring_and_test_files": "cleared; active demo uses its dedicated runtime cache",
+  "followup": {
+    "models_checked": 5,
+    "repeat_prediction_arrays": 15,
+    "four_mixture_rows": 651,
+    "external_rows": 25896,
+    "external_lots": 1618,
+    "external_bootstrap_groups": 1568,
+    "paired_intervals_recomputed": 3,
+    "final_test_rows_excluded": 7378,
+    "external_archive_sha256": "5a549fdcad6dda432cde6534b6ffe03e11e8856e2d9aa4fc7caa9d8d5e1cece7"
+  },
+  "serving_payload_runtime_only_test": "11 committed serving files in a clean runtime-only environment passed example, CSV upload, image, API and invalid-upload checks",
+  "brand_source": "https://brand.gatech.edu/our-look/colors",
+  "core_gold": "#B39051",
+  "core_navy": "#051E39",
+  "followup_design_commit": "686f813",
+  "supplemental_capacity_commit": "a26678e"
 }

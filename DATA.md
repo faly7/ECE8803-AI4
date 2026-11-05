@@ -17,3 +17,9 @@ The audit excludes 105 maps with undocumented pixel values and removes 1,020 red
 Raw data are obtained from the authors. The repository ships a procedural example for exercising the demo. Its geometry and random background are illustrative. Final performance is measured on the reserved benchmark maps.
 
 Related work includes self-supervised learning for wafer bin maps and adaptive acquisition of wafer patches. This project evaluates review decisions after the complete map has been observed. Its implementation and measurements were produced for this study. [Kahng and Kim](https://doi.org/10.1109/TSM.2020.3038165) · [Dekhovich, Smith and Soloviev, preprint](https://arxiv.org/abs/2610.40421)
+
+## External transfer benchmark
+
+The instructor’s Module 3 release contains 25,956 WM-811K maps across 1,618 lots. Its SHA-256 is `5a549fdcad6dda432cde6534b6ffe03e11e8856e2d9aa4fc7caa9d8d5e1cece7`. The course file stores 64 × 64 die maps, a reference class, a lot ID and an original index. It was previously used for homework. This transfer analysis uses frozen models trained on MixedWM38 and scores them without external fitting or threshold tuning. [Course release](https://github.com/aikhan123/khan-lab-website/tree/main/AI4Semi/notebooks/Module%203%20Defect%20Classification) · [Original WM-811K paper](https://doi.org/10.1109/TSM.2014.2364237)
+
+Nearest-neighbor center sampling aligns the external maps to 52 × 52. After resampling, the audit found 60 redundant maps, no conflicting-label rows and no exact rotation/reflection matches to the follow-up training maps. The remaining 25,896 maps include 22,105 annotated normal and 3,791 annotated defective. Lots sharing a duplicate are linked for bootstrap resampling, producing 1,568 groups. A single reference label limits comparisons involving additional predicted patterns.

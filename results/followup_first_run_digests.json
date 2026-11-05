@@ -1,0 +1,17 @@
+{
+  "train": "1e7472b7bb74d8aaf47805c006a59d6c7908332415e1a7b6ab5fbbc6340bb797",
+  "assessment": "20ebf9aca981d5ab55e4d53c399f3f8c100458140d4caa3c68bb0e556f7e3e60",
+  "truth": "394e45596694f8b854e0bbcfd8a8e753c8dbbe6af774dfe059aed4d64ae3dba9",
+  "four": "2c328f8766589f697fb327272e0379950b49e357aebab0f030f3e2d3bf9d9e87",
+  "external_labels": "cf186bb52113b6ed1219b77fff411a1680e0b9428805d1e38d9515029cca8e02",
+  "external_ids": "364c8c424c48c7c40a0918f3db2590d4934a1c8cd5c51943812585673e5f0dc6",
+  "clusters": "dbeef4687fc1720be73fa62cc5803a04ca9ac74d33c4d4fc30b3cd27621d8142",
+  "joint_102_development_p": "0b4e7ced6656397455c4775276d805bbc3f56e686b44e8d0ec7a1123da22f317",
+  "joint_102_external_p": "c2021d6dac6ad2f111a028fe8813a831622ce0c30e02a4a0d71c5af53fb22b34",
+  "joint_138_development_p": "d3e4aec9bcc2cc430d6fda302f31beb5b8bd042a1dc61ea1bac37ba92f289750",
+  "joint_138_external_p": "34dd5f0b3b2dafa94ce2f3df5ca03c1a4cab4e84bfd077ab712e5f832f361acc",
+  "independent_102_development_p": "94dac951ff270377f9a05868fadf626403b2cea674c1a1fda857d971f0af8a01",
+  "independent_102_external_p": "80d17e2b934ef38a0c8f84dd074c442fa5ccc223ccc2ad17f25c147be003fb14",
+  "independent_138_development_p": "01b6300595ff992ab966ab7417dbb31e394884eb9dfdcd927ddd6a3a2abe3f05",
+  "independent_138_external_p": "b696f0ae237835976ec17d82ed94e5b068efa4d997056e795514fd983c6d27cd"
+}
