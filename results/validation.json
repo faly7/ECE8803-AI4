@@ -9,9 +9,9 @@
   "training_warnings": [],
   "protocol_sha256": "ba7af40e316ab76f390b37d6b0ebdc37372d6407c8cc4bb1fa399b62e78656dc",
   "prediction_digest": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
-  "fresh_kernel_code_cells": 12,
+  "fresh_kernel_code_cells": 13,
   "reproduced_prediction_arrays": 19,
-  "pytest_cases_passed": 24,
+  "pytest_cases_passed": 25,
   "dependency_check": "passed",
   "live_app_checks": [
     "loopback HTTP page",
@@ -21,9 +21,9 @@
     "desktop browser classification",
     "390-pixel viewport without horizontal overflow"
   ],
-  "pdf_pages_rendered_and_inspected": 9,
-  "slides_rendered_and_inspected": 26,
-  "slides_with_speaker_notes": 26,
+  "pdf_pages_rendered_and_inspected": 12,
+  "slides_rendered_and_inspected": 32,
+  "slides_with_speaker_notes": 32,
   "pptx_finalizer": [
     "package integrity",
     "layout",
@@ -41,16 +41,16 @@
   "method_commit_before_test": "26242ed",
   "scope": "Primary test frozen. New data, image-model and lot calibration comparisons are exploratory. Local GT handoff. Remote publication deferred.",
   "artifact_sha256": {
-    "Wafer_Review.ipynb": "243d505e8915bb2d25abb86e15193e437651430f1e998bf5d595931030a1237d",
+    "Wafer_Review.ipynb": "4ef97573045799b18dee64beac33589b7dc3b8c3bd554d8164f6abd4eaf62dd6",
     "model/review.joblib": "181134c7e0f471e51b3b440dd9361c667074b3bffa81fe320ec1d4fba952d500",
-    "deliverables/Report.pdf": "aef03a1d25b6abd3e9d319c4ca7823e33474415d90903f35d096dd6d30ac2fab",
-    "deliverables/Presentation.pptx": "91c7054273e0ba3b833693b5612e6bc9ee2e3742d68ea4bca0f7a0ca16a9ab6a",
+    "deliverables/Report.pdf": "ba727578df2bde6d1f3ce019a08f1124fdfc0313ad4914261bff415b70853a5a",
+    "deliverables/Presentation.pptx": "d625dab85e9e56bff47eaf97dd56d09ad1711a2ad1d167d5f91dab861891907d",
     "results/predictions.npz": "b58ae1a05dd78b43379e78db6c4864954e0795cb8859496aee46bfeedc664074",
     "results/metrics.json": "d50a72732a5a4529d659930d759f26497ebe851ae94fc1989002a202e343728d",
     "results/followup_predictions.npz": "473323b977dcf78c3862a58aea830cb2cbac15bd37b32d6a5b2704e1d0c07694",
-    "results/followup.json": "9c885c2b56af41919db5c981dc82ec9f806277f4b213c11c151e26b4db75da62",
+    "results/followup.json": "039b16866aa812d97b2f69bd8b0a59e566cb98f260563682643a24ae5591b981",
     "results/research_summary.json": "479f1d5c5b202fd26fc57dcaa2bb3bbcd1259e474a149a32ec5ac6513a9f0b6b",
-    "results/composition.json": "fd5f6250f561c07387ae4efb03446d7a832f0736b7be5b5a28d4776e5f043ef5",
+    "results/composition.json": "34b6917ec0cda2229948f139bba6930f7b792804d99d10cfcd4c637e608564aa",
     "results/composition_predictions.npz": "749f86141a2a11d1fd64ceea5b5f7859375211ad8a33197b390537663dc14dc4",
     "results/literature.json": "535df4d51aa87295c948cf06d3966e09eb91e78a48f6b2dd0f237307394cae6f",
     "results/literature_predictions.npz": "88be61ff4479e8a3c2c8e6704fa8a52d83ebdd9ef0b27a88c64bb1abc1252c9f",
@@ -61,7 +61,15 @@
     "results/alarm_decisions.npz": "5cb423412e764e30af0bba2101f42d98e7758c08b9e948fc4507107af077f3d7",
     "results/near_duplicates.npz": "155e3f303aaa27234aefa66f1d3cc056a74f3f889f120fd091156e231e7d3f04",
     "model/cnn_pooled_8811.npz": "3609d428bbf53ddee740fa473d12ada343c0b37b71fa8dc3661dc8984c1cdfc5",
-    "model/cnn_spatial_8811.npz": "d765b5790403593ca06f94b701a27553b206d50a635102dcf656ff13fca462f7"
+    "model/cnn_spatial_8811.npz": "d765b5790403593ca06f94b701a27553b206d50a635102dcf656ff13fca462f7",
+    "results/visual_evidence.json": "eab154f4c559ea5f5c480a08b2a710100ea0cfe7bf27d484cb455c610c1c130b",
+    "results/visual_evidence_arrays.npz": "3df7e4c851e346b69ec11cd5b087e72761de540c9eb1ed9df8c37dfbb6081593",
+    "results/filter_bank.png": "02c8f6bb561bb7328f6da6bd1d03711f7e91e723c836ba66e5660fd1e01ac59e",
+    "results/class_evidence.png": "1b576a100a32e04e5226a93f07bef8ab405740e08217e8df2ab03d1f466bf53f",
+    "results/occlusion_sensitivity.png": "52305b4f006157eb7fff12f1d0c1d3988630b2b60742ff35ee66f14a37753b56",
+    "results/input_intervention.png": "c579b49e683589d4bdff53e02c1a87570b9ef1c98a8ef5f51ab9c707fbb10053",
+    "results/external_activations.png": "acfb189fc1ab71a4650d1a37e2213db0c81c35e5daa7274c00aa59722f44b010",
+    "results/yin_2025_segmentation.png": "6ec11eef5e6805ca248404aa6dca515047efc56633a30d8c81633af567b7c2da"
   },
   "fresh_public_download_sha256_verified": true,
   "repository_integrity_check": "git fsck --full passed",
@@ -127,8 +135,8 @@
     "AI4_Semiconductor_Project_Tutorial.pptx": "e67f82f2b3e10c37f14a111eb1de6b3e19d8c5c897f970999ea166c5dd6a506e",
     "Yin 2025 Figure 6": "1d6eb51d9578e3617175f4aa64c7becb06f29a457670930b1fb3bcdf333a849a"
   },
-  "finalizer_sha256": "91c7054273e0ba3b833693b5612e6bc9ee2e3742d68ea4bca0f7a0ca16a9ab6a",
-  "embedded_experimental_or_source_figures_checked": 17,
+  "finalizer_sha256": "d625dab85e9e56bff47eaf97dd56d09ad1711a2ad1d167d5f91dab861891907d",
+  "embedded_experimental_or_source_figures_checked": 23,
   "gt_handoff": {
     "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
     "tracked_files_hash_matched": 100,
@@ -145,9 +153,30 @@
       6,
       7,
       10,
-      24
+      30
     ],
-    "all_26_slides_rendered": true
+    "all_32_slides_rendered": true
   },
-  "authoring_scratch": "Temporary renders and validation receipts are isolated in the approved pilot .install-tmp/conference folder, outside the GT delivery."
+  "authoring_scratch": "Temporary visual renders and validation receipts are isolated in the approved pilot .install-tmp/conference/visual-depth folder, outside the GT delivery.",
+  "visual_extension": {
+    "occluded_maps_recomputed": 128,
+    "gradients_checked_by_finite_difference": 4,
+    "actual_checkpoint_digest_verified": true,
+    "external_case_ids": [
+      225,
+      226
+    ],
+    "reproduced_arrays": 25,
+    "added_slides": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "original_slide_content_pixel_comparison": "passed, page numbers excluded after insertion",
+    "original_nine_report_pages_pixel_comparison": "passed",
+    "published_figure_7_sha256": "6ec11eef5e6805ca248404aa6dca515047efc56633a30d8c81633af567b7c2da"
+  }
 }

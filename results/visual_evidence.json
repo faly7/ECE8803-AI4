@@ -1,0 +1,130 @@
+{
+  "checkpoint_sha256": "d765b5790403593ca06f94b701a27553b206d50a635102dcf656ff13fca462f7",
+  "mixed_rows": [
+    5001,
+    5044
+  ],
+  "external_examples": [
+    {
+      "original_id": 225,
+      "cohort_index": 0,
+      "annotation": "none",
+      "cnn_top_label": "Random",
+      "cnn_max_score": 0.9615392684936523,
+      "forest_max_score": 0.44,
+      "channels": [
+        4,
+        6,
+        6
+      ]
+    },
+    {
+      "original_id": 226,
+      "cohort_index": 1,
+      "annotation": "none",
+      "cnn_top_label": "Edge-Loc",
+      "cnn_max_score": 0.16398802399635315,
+      "forest_max_score": 0.28,
+      "channels": [
+        4,
+        6,
+        6
+      ]
+    }
+  ],
+  "selection": "Existing two development cases. External cases use the lowest original ID meeting each outcome.",
+  "gradcam": "Post-ReLU final encoder tensor, target logit gradient, channel spatial means, weighted sum, ReLU.",
+  "occlusion": "Each 8\u00d78 grid cell is edited independently. Failed dies become passing. Tested support is retained.",
+  "head_randomization_mean_absolute_change": [
+    [
+      0.23381853103637695,
+      0.17258945107460022
+    ],
+    [
+      0.12951630353927612,
+      0.14551299810409546
+    ]
+  ],
+  "zero_output_weight_check": "passed",
+  "largest_score_decreases": [
+    {
+      "row": 5001,
+      "label": "Center",
+      "original_score": 0.9924299120903015,
+      "region_row": 3,
+      "region_column": 3,
+      "failures_removed": 36,
+      "edited_score": 3.655797229384916e-07,
+      "score_decrease_pp": 99.24295806884766
+    },
+    {
+      "row": 5001,
+      "label": "Scratch",
+      "original_score": 0.6833013892173767,
+      "region_row": 5,
+      "region_column": 5,
+      "failures_removed": 13,
+      "edited_score": 0.0013327192282304168,
+      "score_decrease_pp": 68.19686889648438
+    },
+    {
+      "row": 5044,
+      "label": "Center",
+      "original_score": 0.13984794914722443,
+      "region_row": 3,
+      "region_column": 4,
+      "failures_removed": 26,
+      "edited_score": 0.0006220215582288802,
+      "score_decrease_pp": 13.922593116760254
+    },
+    {
+      "row": 5044,
+      "label": "Scratch",
+      "original_score": 0.8786290287971497,
+      "region_row": 6,
+      "region_column": 4,
+      "failures_removed": 17,
+      "edited_score": 1.7642876628087834e-05,
+      "score_decrease_pp": 87.86113739013672
+    }
+  ],
+  "largest_score_increases": [
+    {
+      "row": 5001,
+      "label": "Center",
+      "region_row": 5,
+      "region_column": 6,
+      "original_score": 0.9924299120903015,
+      "edited_score": 0.9991849064826965,
+      "failures_removed": 12
+    },
+    {
+      "row": 5001,
+      "label": "Scratch",
+      "region_row": 2,
+      "region_column": 5,
+      "original_score": 0.6833013892173767,
+      "edited_score": 0.8772290349006653,
+      "failures_removed": 24
+    },
+    {
+      "row": 5044,
+      "label": "Center",
+      "region_row": 2,
+      "region_column": 5,
+      "original_score": 0.13984794914722443,
+      "edited_score": 0.9266234636306763,
+      "failures_removed": 22
+    },
+    {
+      "row": 5044,
+      "label": "Scratch",
+      "region_row": 2,
+      "region_column": 5,
+      "original_score": 0.8786290287971497,
+      "edited_score": 0.9764472842216492,
+      "failures_removed": 22
+    }
+  ],
+  "external_activation_scale": "Shared between rows within each convolutional stage."
+}

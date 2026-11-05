@@ -16,7 +16,7 @@
     "bootstrap_clusters": 1568,
     "sha256": "5a549fdcad6dda432cde6534b6ffe03e11e8856e2d9aa4fc7caa9d8d5e1cece7"
   },
-  "feature_seconds": 20.757689374964684,
+  "feature_seconds": 19.600540125044063,
   "models": {
     "joint_102": {
       "four": {
@@ -371,7 +371,7 @@
           }
         }
       },
-      "fit_and_predict_seconds": 12.674492457997985
+      "fit_and_predict_seconds": 12.588838541065343
     },
     "joint_138": {
       "four": {
@@ -726,7 +726,7 @@
           }
         }
       },
-      "fit_and_predict_seconds": 13.804609375074506
+      "fit_and_predict_seconds": 13.86961562500801
     },
     "independent_102": {
       "four": {
@@ -1081,7 +1081,7 @@
           }
         }
       },
-      "fit_and_predict_seconds": 59.67933904204983
+      "fit_and_predict_seconds": 59.4696095000254
     },
     "independent_138": {
       "four": {
@@ -1436,7 +1436,7 @@
           }
         }
       },
-      "fit_and_predict_seconds": 68.2909142090939
+      "fit_and_predict_seconds": 66.34371141693555
     },
     "independent_102_matched": {
       "four": {
@@ -1791,7 +1791,7 @@
           }
         }
       },
-      "fit_and_predict_seconds": 7.810323833022267
+      "fit_and_predict_seconds": 7.372161332983524
     }
   },
   "mixed_paired_difference": {
