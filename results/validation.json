@@ -354,9 +354,47 @@
   "embedded_experimental_or_source_figures_checked": 30,
   "gt_handoff": {
     "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
-    "status": "Pending final synchronization and destination checks"
+    "tracked_files_hash_matched": 358,
+    "data_archives_sha256_checked": 4,
+    "pytest_passed": 32,
+    "independent_expanded_verification": "passed",
+    "clean_working_tree": true,
+    "local_page_and_csv_upload": "passed",
+    "validated_project_commit": "77f11f3c0ac2703cae319e4b023ad1fb6507000a",
+    "api_cases": [
+      {
+        "api": "/classify_adapted",
+        "example": "Benchmark \u00b7 Edge-Ring",
+        "upload": false,
+        "rows": 8
+      },
+      {
+        "api": "/classify_adapted",
+        "example": "Benchmark \u00b7 normal",
+        "upload": false,
+        "rows": 8
+      },
+      {
+        "api": "/classify_adapted",
+        "example": "Edge ring",
+        "upload": true,
+        "rows": 8
+      },
+      {
+        "api": "/classify",
+        "example": "Edge ring",
+        "upload": false,
+        "rows": 8
+      },
+      {
+        "api": "/classify",
+        "example": "Edge ring",
+        "upload": true,
+        "rows": 8
+      }
+    ]
   },
-  "repeated_live_app_check": "Isolated serving source passed five API scenarios; final GT copy check pending.",
+  "repeated_live_app_check": "Isolated serving source and final GT-folder source passed both APIs and five benchmark/preset/CSV scenarios. Temporary servers closed.",
   "pptx_quantitative_objects": {
     "native_charts": 2,
     "native_table_slides": [
@@ -977,6 +1015,1073 @@
     "finalizePresentation with 40 slides, charts on 13/14, native tables on 6/7/10/30/32/36, and Arial/Georgia font checks",
     "render_slides.py <final presentation> --width 1280 --height 720",
     "per-array SHA-256 comparison against frozen pre-rerun predictions",
-    "git diff --check"
-  ]
+    "git diff --check",
+    "GT copy: python -m pytest tests -q -p no:cacheprovider with WAFER_DATA and WAFER_EXTERNAL_DATA unset",
+    "GT copy: python -m wafer_review.expanded_verify",
+    "GT copy: local Gradio HTTP/API tests for five benchmark/preset/CSV cases",
+    "git fsck --full",
+    "All tracked files compared by SHA-256 between workspace and GT copy"
+  ],
+  "gt_data_sha256": {
+    "MixedWM38.npz": "a19e791c85ccd5051c080169a3d2b17902a42545cf749e9869f6c96312bcdc69",
+    "wm811k_dev.npz": "5a549fdcad6dda432cde6534b6ffe03e11e8856e2d9aa4fc7caa9d8d5e1cece7",
+    "wm811k_full.npz": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "wm811k_native.npz": "958b211bdc815245fd3c3513034269ad6aba685c7812f2c72bcb83469cfa5fcc"
+  },
+  "file_changes": [
+    {
+      "status": "M",
+      "path": ".gitignore"
+    },
+    {
+      "status": "M",
+      "path": "DATA.md"
+    },
+    {
+      "status": "M",
+      "path": "DEPLOYMENT.md"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "Wafer_Review.ipynb"
+    },
+    {
+      "status": "M",
+      "path": "app.py"
+    },
+    {
+      "status": "A",
+      "path": "data/adapted_examples.npz"
+    },
+    {
+      "status": "M",
+      "path": "deliverables/Presentation.pptx"
+    },
+    {
+      "status": "M",
+      "path": "deliverables/Report.pdf"
+    },
+    {
+      "status": "M",
+      "path": "deployment/Space.md"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed50_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed75_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed75_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed75_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed875_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed875_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_observed875_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked50_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked75_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked75_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/adaptation_ranked75_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/candidate_manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_baseline_10_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_baseline_10_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_baseline_10_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_baseline_10_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_baseline_10_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_combined_full_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_combined_full_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_combined_full_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_combined_full_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8811.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8812.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8813.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8814.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8815.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8816.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8817.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8818.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8819.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_feature_forest_8820.joblib"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_baseline_10_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_baseline_10_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_baseline_10_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_baseline_10_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_baseline_10_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_full_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_full_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_full_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_full_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_full_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_observed_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_observed_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_observed_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_observed_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_combined_observed_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_baseline_10_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_baseline_10_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_baseline_10_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_baseline_10_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_baseline_10_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_full_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_full_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_full_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_full_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_full_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_observed_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_observed_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_observed_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_observed_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_combined_observed_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_source_long_8816.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_source_long_8817.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_source_long_8818.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_source_long_8819.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_repeat_source_long_8820.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_source_long_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_source_long_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_source_long_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_source_long_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_mps_source_long_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_source_long_8811.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_source_long_8812.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_source_long_8813.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_source_long_8814.npz"
+    },
+    {
+      "status": "A",
+      "path": "model/expanded_source_long_8815.npz"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_ACCELERATION.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_ENSEMBLES.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_FOREST.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_MORE_SEEDS.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_OPERATING_POINTS.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/EXPANSION_SELECTION.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/OVERNIGHT_REFINEMENT.md"
+    },
+    {
+      "status": "A",
+      "path": "protocol/expanded_splits.npz"
+    },
+    {
+      "status": "M",
+      "path": "requirements.txt"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/confirmation_complete.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed50_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed75_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed75_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed75_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed875_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed875_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/observed875_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/progress.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked50_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked75_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked75_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/ranked75_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation/screening.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adaptation_curves.png"
+    },
+    {
+      "status": "A",
+      "path": "results/adapted_case_sources.json"
+    },
+    {
+      "status": "A",
+      "path": "results/adapted_cases.png"
+    },
+    {
+      "status": "A",
+      "path": "results/adapted_demo.png"
+    },
+    {
+      "status": "A",
+      "path": "results/alarm_tradeoff.png"
+    },
+    {
+      "status": "M",
+      "path": "results/composition.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/baseline_10_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/baseline_10_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/baseline_10_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/baseline_10_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/baseline_10_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/combined_full_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/combined_full_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/combined_full_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/combined_full_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/progress.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/source_long_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/source_long_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/source_long_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/source_long_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded/source_long_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_data_audit.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_data_figures.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_figure_values.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_forest/selection_complete.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/baseline_10_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/baseline_10_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/baseline_10_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/baseline_10_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/baseline_10_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_full_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_full_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_full_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_full_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_full_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_observed_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_observed_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_observed_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_observed_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/combined_observed_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/device_check.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/evaluation.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/evaluation_plan.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/prediction_manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_baseline_10.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_combined_full.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_combined_observed.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_feature_forest.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_metadata.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_observed50.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_ranked50.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/predictions_source_long.npz"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/progress.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/selection_complete.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/source_long_8811.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/source_long_8812.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/source_long_8813.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/source_long_8814.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/source_long_8815.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/validation_preview.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps/verification.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/baseline_10_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/baseline_10_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/baseline_10_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/baseline_10_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/baseline_10_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_full_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_full_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_full_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_full_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_full_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_observed_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_observed_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_observed_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_observed_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/combined_observed_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/progress.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/selection_complete.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/source_long_8816.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/source_long_8817.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/source_long_8818.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/source_long_8819.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_mps_repeat/source_long_8820.json"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_performance.png"
+    },
+    {
+      "status": "A",
+      "path": "results/expanded_split_audit.json"
+    },
+    {
+      "status": "M",
+      "path": "results/followup.json"
+    },
+    {
+      "status": "A",
+      "path": "results/new_lot_confusion.png"
+    },
+    {
+      "status": "A",
+      "path": "results/normal_density.png"
+    },
+    {
+      "status": "A",
+      "path": "results/training_labels.png"
+    },
+    {
+      "status": "M",
+      "path": "results/validation.json"
+    },
+    {
+      "status": "M",
+      "path": "scripts/build_presentation.mjs"
+    },
+    {
+      "status": "M",
+      "path": "scripts/build_report.py"
+    },
+    {
+      "status": "M",
+      "path": "scripts/space_payload.py"
+    },
+    {
+      "status": "A",
+      "path": "tests/test_candidate.py"
+    },
+    {
+      "status": "A",
+      "path": "tests/test_expansion.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/adaptation.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/candidate.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_accelerated.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_data.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_evaluate.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_figures.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_forest.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_repeat.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_splits.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_study.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/expanded_verify.py"
+    },
+    {
+      "status": "A",
+      "path": "wafer_review/legacy_wafer.py"
+    }
+  ],
+  "system_settings_changed_by_assistant": [],
+  "remote_publication": "Deferred by user; no remote repository or hosting was created."
 }
