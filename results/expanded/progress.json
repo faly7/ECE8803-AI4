@@ -1,0 +1,9 @@
+{
+  "arm": "combined_full",
+  "seed": 8815,
+  "epoch": 18,
+  "best_epoch": 17,
+  "validation_loss": 0.20137896306654154,
+  "best_loss": 0.19364771007954693,
+  "elapsed_seconds": 205.40060062496923
+}

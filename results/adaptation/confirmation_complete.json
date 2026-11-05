@@ -1,0 +1,183 @@
+{
+  "configuration": {
+    "protocol_sha256": "94d195a62d1f836d7a107c5702dbc25a0e709bdcc576a0917f73900e31c9ee3f",
+    "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+    "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "training_code_sha256": "0a9351ec72818ed9cc398c4cf0a707ccf8154f7677f39c73d25907d0ab4dda7b",
+    "network_sha256": "a4c012f3d15a3c69b57ce5ed548af0de398c760ba99e4b677c4bc211a45a3662",
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "device": "mps",
+    "threads": 3
+  },
+  "screening": {
+    "observed50": {
+      "identified": 0.789086127547666,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9273791728948679,
+      "balanced_loss": 0.09947197837424249
+    },
+    "observed75": {
+      "identified": 0.7809335963182118,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9354758345789737,
+      "balanced_loss": 0.09133501495354052
+    },
+    "observed875": {
+      "identified": 0.777646285338593,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9428251121076233,
+      "balanced_loss": 0.12172208945742595
+    },
+    "ranked50": {
+      "identified": 0.8423405654174885,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9265072247135028,
+      "balanced_loss": 0.10781577249863777
+    },
+    "ranked75": {
+      "identified": 0.8301117685733072,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9418285999003487,
+      "balanced_loss": 0.11697334840717603
+    }
+  },
+  "arms": [
+    "observed50",
+    "ranked50"
+  ],
+  "seeds": [
+    8811,
+    8812,
+    8813,
+    8814,
+    8815,
+    8816,
+    8817,
+    8818,
+    8819,
+    8820
+  ],
+  "runs": [
+    {
+      "strategy": "observed50",
+      "seed": 8811,
+      "selected_epoch": 12,
+      "checkpoint_sha256": "b1041094860508f591c6a82acbf6b1e4253c629f6c43d380b1c8ad538198f9ed"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8812,
+      "selected_epoch": 27,
+      "checkpoint_sha256": "94036d42d262ff869f446c43a6a2022dd4f3ddff947d9fd09518ef94530c3f91"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8813,
+      "selected_epoch": 50,
+      "checkpoint_sha256": "e7de85e5cb5862ad3f20eb5cfe6d9e2d940667486e0b647fab7ec61a158e0dab"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8814,
+      "selected_epoch": 12,
+      "checkpoint_sha256": "55154ecd638ce2cf4b4d10880b9652ef22f2e4b125b3a710552730c5d50ad7dc"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8815,
+      "selected_epoch": 33,
+      "checkpoint_sha256": "92ca552b332fa61741a20e11d716802aaebe4e5c2b646c87e09eb2932171127f"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8816,
+      "selected_epoch": 23,
+      "checkpoint_sha256": "473e07b2472a4fab8e6daf48e7878d31d0428340f0ba30822ee5f427b9d77d33"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8817,
+      "selected_epoch": 17,
+      "checkpoint_sha256": "13f4532669a51c798999d4835fbf6b73a0b1abad8a2732562b97705b6318534a"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8818,
+      "selected_epoch": 16,
+      "checkpoint_sha256": "975f9b2f0e796634123e1bf9058fa8619d6e0fc6d9ab01781e91188fc9f10ece"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8819,
+      "selected_epoch": 15,
+      "checkpoint_sha256": "024210c87447d9de6fff741311abf191b0f95df07277ffe6c093d2399a1b5b71"
+    },
+    {
+      "strategy": "observed50",
+      "seed": 8820,
+      "selected_epoch": 23,
+      "checkpoint_sha256": "2d372c21740f1bc419258f5bc2f6f1a6579219c89ec183f8a837400819bcabc3"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8811,
+      "selected_epoch": 20,
+      "checkpoint_sha256": "cbd367a28e423292da2b7b18e517a7983299234ee928e1d00fb7f68d85e43eea"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8812,
+      "selected_epoch": 34,
+      "checkpoint_sha256": "bfc19bbacc279a37a485e9daef9d2dae65faf72a7a0e1264dab55ca152c577ed"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8813,
+      "selected_epoch": 28,
+      "checkpoint_sha256": "bf69e3a6e816c0753d0179f9909e1f9f4291e2ba4dd261347a018fae7f9d9f32"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8814,
+      "selected_epoch": 31,
+      "checkpoint_sha256": "7332fee78aa9ba03f24e914ee7fe6f87904de15e41dd05eb9d236b4081f264e3"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8815,
+      "selected_epoch": 33,
+      "checkpoint_sha256": "0c2aa370f755bae531601e6aeb18e02ad5ede705735253eec662676a8f023da7"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8816,
+      "selected_epoch": 27,
+      "checkpoint_sha256": "577112acb7e0259dc2e4243de286f4e522912b9867198ea1e18731ca9898cfdd"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8817,
+      "selected_epoch": 20,
+      "checkpoint_sha256": "82d7367415f89228c486f26ea5a05a5b79636756fd95f9c2c7df8cf9adb22835"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8818,
+      "selected_epoch": 22,
+      "checkpoint_sha256": "c959bbf2fdb4f9c75eea557c37f6fd3bd9d5e062ffd567dc6ee7cfce56e5568c"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8819,
+      "selected_epoch": 33,
+      "checkpoint_sha256": "e126afba36a1d46ee12cac67434d3f6dec01010308ecc262b507cd102e17861a"
+    },
+    {
+      "strategy": "ranked50",
+      "seed": 8820,
+      "selected_epoch": 45,
+      "checkpoint_sha256": "52311777c2d0a42fe43123fba9fe0cb2d40931d5995b5134544f176f86c2badf"
+    }
+  ]
+}

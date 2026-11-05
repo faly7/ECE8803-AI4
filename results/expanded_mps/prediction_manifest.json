@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "filename": "predictions_metadata.npz",
+    "sha256": "282620fd6ffb258737150ce719b84d9239b41d4f809b666d477eb9137ce9b33b",
+    "arrays": 11
+  },
+  "baseline_10": {
+    "filename": "predictions_baseline_10.npz",
+    "sha256": "c8eb62f26ec1850c1b84ee83d70068e7aeaca4fd7d7151510dc930ce57e2624d",
+    "arrays": 68
+  },
+  "source_long": {
+    "filename": "predictions_source_long.npz",
+    "sha256": "6bb3ce0e31a028ff411c1efa21d5bb0fecc602f537a1d5962f6e8a2abff34b86",
+    "arrays": 68
+  },
+  "combined_full": {
+    "filename": "predictions_combined_full.npz",
+    "sha256": "e8c3eeac6da3d0f70aa6227aec25bb6a25b555b83a64f4c8d9a1dbf20af95f82",
+    "arrays": 68
+  },
+  "combined_observed": {
+    "filename": "predictions_combined_observed.npz",
+    "sha256": "583a94cf4c052f2729f69a3dceab8c1c1639a3ae94b87e29beed594067771b7f",
+    "arrays": 68
+  },
+  "observed50": {
+    "filename": "predictions_observed50.npz",
+    "sha256": "c8c34f122ba7024192ccf70229c8e116554bb30083b45e04a757dc084384be48",
+    "arrays": 68
+  },
+  "ranked50": {
+    "filename": "predictions_ranked50.npz",
+    "sha256": "8effb67fa142aff2c0a46f7ee540f7afbffbc6e03ee7fee989996cd49165a0be",
+    "arrays": 68
+  },
+  "feature_forest": {
+    "filename": "predictions_feature_forest.npz",
+    "sha256": "9229b5cf64d6f0c9520a3927e19c060ee94acabcd3d0370ac57ed6df413165c2",
+    "arrays": 48
+  }
+}

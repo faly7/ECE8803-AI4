@@ -8,7 +8,7 @@ import torch
 
 from .data import LABELS,ROOT,load_study
 from .expanded_splits import resize_to_52
-from .expanded_evaluate import load_checkpoint,paired_lot_interval
+from .expanded_evaluate import load_checkpoint,paired_lot_interval,load_predictions
 from .visual_explanations import trace
 from .plates import CMAP,INK,GOLD,PALE,figure_style,write
 
@@ -23,6 +23,7 @@ NAMES={
     "observed875":"Fine-tune · 87.5% source",
     "ranked50":"Ranking loss · 50% source",
     "ranked75":"Ranking loss · 75% source",
+    "feature_forest":"Feature forest · more data",
 }
 
 
@@ -88,8 +89,10 @@ def result_figures():
     figure_style()
     directory=ROOT/"results/expanded_mps"
     report=json.loads((directory/"evaluation.json").read_text())
-    with np.load(directory/"predictions.npz") as z:arrays=dict(z)
-    arms=report["arms"];selected=report["plan"]["selected_arm"];seeds=report["seeds"]
+    arrays=load_predictions(directory)
+    arms=list(report["arms"]);arms.insert(2,"feature_forest")
+    runs={**report["runs"],"feature_forest":report["feature_baseline"]["runs"]}
+    selected=report["plan"]["selected_arm"];seeds=report["seeds"]
     truth=arrays["test_truth"];defective=truth>=0
     fig,axes=plt.subplots(1,3,figsize=(11.0,4.8),layout="constrained",
                           gridspec_kw={"width_ratios":[1.6,1,1.35]})
@@ -99,7 +102,7 @@ def result_figures():
         identified=[];normal=[];source=[]
         events=[];flags=[]
         for seed in seeds:
-            r=report["runs"][arm][str(seed)]
+            r=runs[arm][str(seed)]
             identified.append(r["test_calibrated"]["identified"]*100)
             normal.append(r["test_calibrated"]["normal_flags"]*100)
             source.append(r["source"]["four"]["exact"]*100)
@@ -121,12 +124,77 @@ def result_figures():
         summaries[arm]=dict(identified_mean=float(np.mean(identified)),normal_flags_mean=float(np.mean(normal)),
                            source_four_mean=float(np.mean(source)),identified_interval=intervals[0]["ci"],
                            normal_interval=intervals[1]["ci"])
-    for j,(ax,title,maximum) in enumerate(zip(axes,("New-lot faults identified","New-lot normal flags","Unfamiliar mixtures"),(100,20,100))):
+    for j,(ax,title,maximum) in enumerate(zip(axes,("Defects identified on new lots","Normal wafers flagged","Unfamiliar mixtures"),(100,20,100))):
         ax.set(title=title,xlabel=("Defective wafers (%)","Normal wafers (%)","Four-pattern maps (%)")[j],xlim=(0,maximum),yticks=range(len(arms)),
                yticklabels=[NAMES[a] for a in arms] if j==0 else [])
         ax.invert_yaxis();ax.grid(axis="x",alpha=.15);ax.tick_params(axis="y",length=0)
     axes[1].axvline(10,color="#9AA5AD",ls=":",lw=1)
     write(fig,"expanded_performance.png")
+    fig,ax=plt.subplots(figsize=(7.6,3.45),layout="constrained")
+    for arm,color,label in (("baseline_10",INK,"Original ensemble"),(selected,GOLD,"Adapted ensemble")):
+        points=report["operating_points"][arm]["10"]
+        x=[100*row["normal_flags"] for row in points.values()]
+        y=[100*row["identified"] for row in points.values()]
+        ax.plot(x,y,"o-",color=color,lw=2,label=label,ms=5)
+        for target,xx,yy in zip(points,x,y):
+            ax.annotate(f"{100*float(target):.0f}%",(xx,yy),xytext=(4,7),textcoords="offset points",fontsize=8,color=color)
+    forest=report["feature_baseline"]["ensembles"]["10"]["test_calibrated"]
+    ax.scatter([100*forest["normal_flags"]],[100*forest["identified"]],marker="D",s=45,color="#64858E",
+               label="Feature forest · 10% target",zorder=4)
+    ax.set(xlabel="Observed normal wafers flagged (%)",ylabel="Defective wafers flagged and named correctly (%)",
+           xlim=(0,23),ylim=(0,100))
+    ax.grid(alpha=.15);ax.legend(frameon=False,loc="center right")
+    write(fig,"alarm_tradeoff.png")
+    p=arrays[f"{selected}_ensemble_10_test"]
+    cutoff=report["ensembles"][selected]["10"]["test_calibrated"]["cutoff"]
+    predicted=np.where(p.max(1)>cutoff,p.argmax(1),-1)
+    order=np.r_[np.arange(8),-1]
+    matrix=np.array([[np.sum((truth==row)&(predicted==column)) for column in order] for row in order])
+    rate=100*matrix/matrix.sum(1,keepdims=True)
+    fig,ax=plt.subplots(figsize=(7.5,5.5),layout="constrained")
+    color=ax.imshow(rate,cmap="Blues",vmin=0,vmax=100,interpolation="nearest")
+    for (r,c),value in np.ndenumerate(rate):
+        if value>=1.5:ax.text(c,r,f"{value:.0f}",ha="center",va="center",color="white" if value>55 else INK,fontsize=9)
+    labels=[*LABELS,"Normal"]
+    ax.set(yticks=np.arange(9),yticklabels=[f"{label} ({matrix[i].sum():,})" for i,label in enumerate(labels)],
+           xticks=np.arange(9),xticklabels=["C","D","EL","ER","L","NF","S","R","Normal"],
+           xlabel="Highest-scoring prediction after the alarm cutoff",ylabel="Reference annotation (support)")
+    ax.tick_params(length=0)
+    fig.colorbar(color,ax=ax,fraction=.05,pad=.03,label="Within-reference-class fraction (%)")
+    write(fig,"new_lot_confusion.png")
+    single_new=arrays[f"{selected}_8811_test"]
+    single_old=arrays["baseline_10_8811_test"]
+    new_cut=report["runs"][selected]["8811"]["test_calibrated"]["cutoff"]
+    old_cut=report["runs"]["baseline_10"]["8811"]["test_calibrated"]["cutoff"]
+    new_flag=single_new.max(1)>new_cut;old_flag=single_old.max(1)>old_cut
+    masks=[(truth<0)&old_flag&~new_flag,
+           (truth>=0)&~(old_flag&(single_old.argmax(1)==truth))&new_flag&(single_new.argmax(1)==truth)]
+    chosen=[int(group[np.argmin(arrays["test_ids"][group])]) for group in (np.flatnonzero(mask) for mask in masks)]
+    with np.load(ROOT/"protocol/expanded_splits.npz") as z:test_positions=z["test"][chosen]
+    with np.load(ROOT/"data/wm811k_full.npz") as z:examples=resize_to_52(z["X"][test_positions])
+    new_study="adaptation" if selected in report["refinement_screening"] else "expanded_mps"
+    models=[load_checkpoint("baseline_10",8811,"expanded_mps"),load_checkpoint(selected,8811,new_study)]
+    fig,axes=plt.subplots(2,3,figsize=(9.2,4.65),layout="constrained")
+    records=[]
+    for row,(position,image) in enumerate(zip(chosen,examples)):
+        label="Normal" if truth[position]<0 else LABELS[truth[position]]
+        axes[row,0].imshow(image,cmap=CMAP,vmin=0,vmax=2,interpolation="nearest")
+        axes[row,0].set_title(f"{label} · row {arrays['test_ids'][position]}",fontsize=10)
+        record=dict(original_id=int(arrays["test_ids"][position]),reference=label,models={})
+        for column,(model,name,cut,expected) in enumerate(zip(models,("Original","Adapted"),(old_cut,new_cut),
+                                                              (single_old[position],single_new[position])),1):
+            probability,stages=trace(model,image)
+            np.testing.assert_allclose(probability,expected,rtol=1e-4,atol=1e-6)
+            activation=stages[-1];channel=int(activation.mean((1,2)).argmax());values=activation[channel]
+            axes[row,column].imshow(values/max(float(values.max()),1e-12),cmap="viridis",vmin=0,vmax=1,interpolation="nearest")
+            decision=LABELS[int(probability.argmax())] if probability.max()>cut else "No flag"
+            axes[row,column].set_title(f"{name} · {decision}\nMax score {100*probability.max():.1f}%",fontsize=10)
+            record["models"][name]=dict(top_label=LABELS[int(probability.argmax())],max_score=float(probability.max()),
+                                       cutoff=float(cut),channel=channel)
+        for ax in axes[row]:ax.set_xticks([]);ax.set_yticks([])
+        records.append(record)
+    write(fig,"adapted_cases.png")
+    (ROOT/"results/adapted_case_sources.json").write_text(json.dumps(records,indent=2)+"\n")
     if selected in report["refinement_screening"]:
         fig,axes=plt.subplots(1,2,figsize=(9.3,3.4),layout="constrained")
         for seed in seeds:

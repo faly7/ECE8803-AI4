@@ -1,0 +1,38 @@
+[
+  {
+    "original_id": 242264,
+    "reference": "Normal",
+    "models": {
+      "Original": {
+        "top_label": "Edge-Loc",
+        "max_score": 0.996810257434845,
+        "cutoff": 0.9930697083473206,
+        "channel": 3
+      },
+      "Adapted": {
+        "top_label": "Edge-Ring",
+        "max_score": 0.00703267939388752,
+        "cutoff": 0.2599264681339264,
+        "channel": 3
+      }
+    }
+  },
+  {
+    "original_id": 134,
+    "reference": "Scratch",
+    "models": {
+      "Original": {
+        "top_label": "Edge-Loc",
+        "max_score": 0.00935173686593771,
+        "cutoff": 0.9930697083473206,
+        "channel": 3
+      },
+      "Adapted": {
+        "top_label": "Scratch",
+        "max_score": 0.5757762789726257,
+        "cutoff": 0.2599264681339264,
+        "channel": 3
+      }
+    }
+  }
+]

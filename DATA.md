@@ -33,3 +33,20 @@ The remaining experimental plots use project data. The row IDs, donor transforms
 The added segmentation comparison reproduces Figure 7 from the same Yin et al. article unchanged under CC BY 4.0. Its inputs, pixel labels and predictions belong to that published study. [Publisher’s figure](https://mdpi-res.com/d_attachment/sensors/sensors-25-01272/article_deploy/html/images/sensors-25-01272-g007.png)
 
 The filter bank, Grad-CAM, input interventions and external activations use the saved spatial CNN from seed 8811. Development rows 5001 and 5044 are the previously selected correction and regression cases. External rows 225 and 226 are the lowest original IDs satisfying the stated outcomes. All 128 edited maps retain tested support. The edits change failed dies to passing within one of 64 regions. The report and slides label the color scales, units, selection and interpretation. [Source records](results/visual_evidence.json) · [Underlying arrays](results/visual_evidence_arrays.npz) · [Grad-CAM method](https://arxiv.org/abs/1610.02391) · [Occlusion method](https://arxiv.org/abs/1311.2901)
+
+## Full WM-811K archive and new lot partitions
+
+The expanded study uses a pinned public mirror of the WM-811K archive described by Wu, Jang and Chen. The source contains 811,457 maps, including 172,950 annotated maps from 10,762 lots. The 638,507 unannotated maps are unused. The original distribution was unavailable during retrieval. The ZIP digest matches the mirror's Git LFS pointer; the unpacked-file digest also matches an independent Hugging Face copy. [Pinned archive](https://media.githubusercontent.com/media/Ad1thh/semiconductor-defect-classification/64ce378d02f9d779b0095c072cf995b4ae9bc2c2/LSWMD.pkl.zip) · [ZIP pointer](https://github.com/Ad1thh/semiconductor-defect-classification/blob/64ce378d02f9d779b0095c072cf995b4ae9bc2c2/LSWMD.pkl.zip) · [Independent raw-file digest](https://huggingface.co/datasets/lslattery/wafer-defect-detection/blob/1261f13c0f52c89f21bfc2bf522ba28fba721781/LSWMD.pkl)
+
+| Artifact | SHA-256 |
+|---|---|
+| Source ZIP, 156,686,283 bytes | `389b5325a040d6e6ce0b36dadd37420b0b26e523d3dddf2ea6ba892aaddd1599` |
+| Unpacked legacy data, 2,095,505,977 bytes | `1d04fccb3dd3176b276878b926b20fead7e077c5751e4d353ea9741a5e7b5c65` |
+| Prepared 64 × 64 annotated maps | `8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516` |
+| Expanded partition manifest | `a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6` |
+
+A restricted reader reconstructs the legacy numeric data with a fixed allowlist of inert array/frame records. It rejects other constructors. The conversion transposes the native map, applies the course's bin indexing, and uses maximum pooling when both native dimensions are at least 64. All 25,956 course labels, lot IDs and 64 × 64 maps match exactly. Existing center sampling then produces 52 × 52 inputs. Native shapes and original row IDs remain available in the private handoff.
+
+Grouping hashes the exact two-channel CNN representation under eight square symmetries. Lots sharing an identical input form one group. The audit excludes 28 conflicting rows, 3,248 redundant rows and 34,319 representatives in groups linked to previously inspected course lots. There are no matches to a MixedWM38 representative. The remaining 135,355 representatives occupy 8,593 lots and 8,584 linked groups. Training, validation, calibration and new test contain 64,939, 16,233, 27,079 and 27,104 maps respectively. [Data audit](results/expanded_data_audit.json) · [Partition audit](results/expanded_split_audit.json)
+
+The adapted-model visual examples record actual held-out rows and seed-8811 activations before and after fine-tuning. The training-label plate uses actual training rows. The demo's nine benchmark examples use the lowest original test ID in each reference class without selecting for model correctness. [Training figure records](results/expanded_data_figures.json) · [Adaptation case records](results/adapted_case_sources.json) · [Serving manifest](model/candidate_manifest.json)

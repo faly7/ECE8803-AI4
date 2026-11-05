@@ -8,6 +8,7 @@ const {Presentation,PresentationFile}=await import(pathToFileURL(entry).href);
 const read=async name=>JSON.parse(await fs.readFile(path.join(root,"results",name),"utf8"));
 const m=await read("metrics.json"),f=await read("followup.json"),c=await read("composition.json"),g=await read("talk_figure_sources.json");
 const visual=await read("visual_evidence.json");
+const expanded=await read("expanded_mps/evaluation.json"),expandedAudit=await read("expanded_split_audit.json");
 const pres=Presentation.create({slideSize:{width:1280,height:720}});
 const N="#051E39",G="#B39051",D="#725C34",P="#F9F6E5",W="#FFFFFF",S="#43525F",L="#D8DFE1";
 const font="Arial", face="Georgia";
@@ -16,6 +17,7 @@ const primary="Frozen protocol and results: protocol/PROTOCOL.md and results/met
 const follow="Development and transfer: protocol/FOLLOWUP.md and results/followup.json.";
 const extension="Augmentation: protocol/COMPOSITION.md and results/composition.json. Donor IDs, transforms and predictions: results/composition_predictions.npz.";
 const wm="WM-811K: Wu et al., IEEE TSM (2015), https://doi.org/10.1109/TSM.2014.2364237. Course WM-811K subset: https://github.com/aikhan123/khan-lab-website/tree/main/AI4Semi/notebooks/Module%203%20Defect%20Classification.";
+const expansion="Expanded data and ten-seed study: protocol/EXPANSION.md, protocol/OVERNIGHT_REFINEMENT.md, protocol/EXPANSION_MORE_SEEDS.md, protocol/EXPANSION_SELECTION.md and results/expanded_mps/evaluation.json. Dataset audit: results/expanded_data_audit.json and results/expanded_split_audit.json. "+wm;
 function rect(s,color,x,y,w,h){return s.shapes.add({geometry:"rect",position:{left:x,top:y,width:w,height:h},fill:color,line:{fill:"none",width:0}});}
 function txt(s,str,x,y,w,h,size=27,color=N,bold=false,typeface=font){
  const z=s.shapes.add({name:String(str).slice(0,60),geometry:"textbox",position:{left:x,top:y,width:w,height:h},fill:"none",line:{fill:"none",width:0}});
@@ -274,13 +276,69 @@ const pct=x=>(100*x).toFixed(1)+"%";
  notes(s,"These are primary-model predictions. Each example is the lowest row ID with the specified outcome. The left example was correct. Both other examples missed Scratch, yet only one was sent for review. The dataset provides map-level annotations, so comparisons at the level of individual defect pixels are unavailable.");
 }
 {
- const s=slide("Which model belongs in the review queue?");
- await fig(s,"demo.png",42,135,712,490,"Tested Gradio interface with an illustrative die map and its review decision.");
- txt(s,"Current demo",755,181,450,50,29,N,true);
- txt(s,"The frozen forest referred 19.1% of held-out maps at its fixed cutoff.",756,245,448,106,27,S);
- txt(s,"Candidate for new lots",755,386,470,52,29,D,true);
- txt(s,"The CNN recovered more unfamiliar mixtures but flagged more normal wafers. Compare missed defects and actual review time on fresh lots before changing the policy.",756,452,451,192,25,N);
- notes(s,"The demo uses the frozen forest with a cutoff of 0.5852. It remains the supported benchmark policy. The experimental CNN substantially improved unfamiliar-mixture recovery, but its external normal-flag cost exceeded the adoption criterion. A prospective evaluation should measure what reviewers actually find and how long the review takes. Codex assisted with implementation, execution, drafting and validation.",primary+" "+follow+" "+extension+" protocol/IMAGE_MODEL.md; results/alarm_calibration.json.");
+ const s=slide("Additional production lots");
+ txt(s,"172,950 annotated maps in the full WM-811K archive",61,144,1150,48,30,N,true);
+ txt(s,"All 25,956 course maps match the verified conversion. Previously inspected lots and every linked component are excluded.",61,202,1150,87,27,S);
+ table(s,[["New partition","Maps","Lots","Linked groups"],...Object.entries(expandedAudit.partitions).map(([name,row])=>[name[0].toUpperCase()+name.slice(1),row.rows.toLocaleString("en-US"),row.lots.toLocaleString("en-US"),row.groups.toLocaleString("en-US")])],62,312,[380,260,260,256],53,26);
+ txt(s,"The new test has 4,219 defective and 22,885 normal maps. Source mixture recovery remains a separate development endpoint.",62,595,1150,69,25,S);
+ notes(s,"The raw archive contains 811,457 rows, of which 638,507 are unannotated and unused. Grouping hashes the actual two-channel pooled CNN input under all eight square symmetries. Lots sharing an input remain linked. We exclude 28 conflicting rows, 3,248 redundant rows and 34,319 representatives in previously inspected lot components. The remaining 135,355 representatives occupy 8,593 lots and 8,584 linked groups. Source training remains 15,614 maps and source validation 2,676 maps. The original 7,378-row test is not scored in this extension.",expansion);
+}
+{
+ const s=slide("Different annotation schemes");
+ await fig(s,"training_labels.png",50,135,1175,455,"Recorded MixedWM38 and WM-811K training maps with complete, assumed-complete and observed-only label targets.");
+ txt(s,"A named WM-811K annotation confirms one category. Treating every other category as absent is a modeling assumption.",62,593,1150,71,28,N);
+ notes(s,"Gold cells are known positives, white zero cells are negatives, and question marks are excluded from the observed-label loss. Normal target maps have eight negative targets. Source maps retain complete labels. The selected target loss adds a ranking term to encourage the named category to outrank alternatives. This does not turn the target archive into pixel-level or complete multilabel ground truth.",expansion+" Partial-label precedent: Durand et al., CVPR 2019, https://openaccess.thecvf.com/content_CVPR_2019/papers/Durand_Learning_a_Deep_ConvNet_for_Multi-Label_Classification_With_Partial_Labels_CVPR_2019_paper.pdf.");
+}
+{
+ const s=slide("Adaptation with source retention");
+ txt(s,"Named target loss = ½ positive BCE + ⅙ cross-entropy",62,145,1155,51,31,N,true);
+ txt(s,"Each epoch uses 15,614 source maps and 15,614 target draws. AdamW fine-tuning starts from the corresponding ten-epoch source model.",62,208,1150,81,26,S);
+ await fig(s,"adaptation_curves.png",51,279,1170,326,"Ten validation trajectories with chosen checkpoints and the source-retention constraint.");
+ txt(s,"Gold points mark selected checkpoints. Source validation may fall by at most two percentage points from its starting value.",62,614,1150,51,23,N);
+ notes(s,"All CNNs have 31,304 parameters. Target sampling is half normal and half uniformly selected defect categories. Fine-tuning uses learning rate 0.0005, weight decay 0.0001, batch size 128, ten to fifty epochs and patience eight. The ranking term is CE divided by six; half BCE plus half CE/3 matches the initial uniform-score loss scale. Five recipes screen on three seeds; the best observed and best ranked recipe continue to ten seeds. Together with four ten-seed core conditions, 69 GPU fits finish before scoring the new test. Selection uses only source and target validation, and never source four-pattern assessment outcomes.",expansion);
+}
+{
+ const s=slide("More data and adaptation improve transfer");
+ await fig(s,"expanded_performance.png",35,140,1205,450,"Seven method comparisons over ten seeds, showing new-lot identification, normal flags and unfamiliar source-mixture recovery.");
+ txt(s,"Ranking adds 5.46 identification points over matched fine-tuning. The paired 95% interval is 4.66 to 6.34 points.",62,599,1150,64,27,N);
+ notes(s,"Small points are individual seed fits and large points are their means. Target intervals resample 1,710 linked test groups 2,000 times after averaging paired seed effects. They condition on the fitted seeds and thresholds. The target nominal normal-alarm rate is ten percent. Longer source training alone reaches 16.4% identification; the selected ranking strategy reaches 83.6%. The matched ranking-minus-observed contrast changes normal flags by -0.07 points, with interval -0.21 to 0.07. Source four-pattern recovery gains 1.27 points. The selected strategy passes the predeclared overall gain and retention criteria. Source and target denominators differ.",expansion);
+}
+{
+ const s=slide("Ensembles on the reserved lots");
+ table(s,[["Ensemble","Defects identified","Normal flags","Source four exact"],["Ten feature forests","78.2%","9.3%","50.8%"],["Five adapted CNNs","86.2%","9.8%","71.0%"],["Ten adapted CNNs","87.3%","9.8%","74.2%"]],61,167,[355,279,235,287],78,27);
+ txt(s,"384 more defective maps identified than the forest ensemble",63,509,1135,54,32,N,true);
+ txt(s,"The paired gain is 9.10 points (95% interval 7.71 to 10.66). Normal flags increase by 0.49 points (−0.26 to 1.18).",63,580,1135,76,27,S);
+ notes(s,"The ten-model candidate correctly flags and names 3,682 of 4,219 defective maps and flags 2,239 of 22,885 normal maps. It recovers all four labels on 483 of 651 source development mixtures. Ten versus five candidate models adds 46 correctly identified defects, reduces normal flags by twelve, and recovers 21 more complete source mixtures. The ten-versus-five identification interval is +0.58 to +1.61 points. Averaging more models does not always help: the original source-only ten-member ensemble identifies fewer target defects than its five-member counterpart. Ensemble contrasts are secondary.",expansion+" protocol/EXPANSION_ENSEMBLES.md; protocol/EXPANSION_FOREST.md.");
+}
+{
+ const s=slide("Alarm targets and review workload");
+ await fig(s,"alarm_tradeoff.png",50,144,1175,421,"Measured operating curves at four calibration alarm targets with the forest comparator.");
+ txt(s,"At the 5% target, the ensemble flags 4.8% of normal maps and 94.5% of defective maps. Review covers 18.8% of all maps.",62,587,1150,80,28,N);
+ notes(s,"The primary target remains ten percent. The one, five and twenty percent targets were also declared before opening the test. At the five percent target, the model correctly flags and names 85.5% of defective maps. Normal-alarm rate is conditional on normal maps; total workload includes both normal and defective maps. Every cutoff is fitted on the separate calibration lot groups. This is an offline benchmark and does not measure reviewer time, tool yield or economic savings.",expansion+" protocol/EXPANSION_OPERATING_POINTS.md.");
+}
+{
+ const s=slide("Scratch remains the main class weakness");
+ await fig(s,"new_lot_confusion.png",33,134,801,518,"Row-normalized confusion matrix with class support for the ten-model adapted ensemble at the primary alarm cutoff.");
+ txt(s,"192 Scratch maps",858,168,360,58,30,N,true);
+ txt(s,"42.2% correctly flagged and named",858,262,355,91,30,D,true);
+ txt(s,"64.1% include the annotated pattern above the alarm cutoff",858,376,353,105,26,S);
+ txt(s,"76.0% flag as any defect",858,509,351,75,27,N);
+ notes(s,"Rows show reference annotations and columns show the top-scoring class after applying the cutoff; below-cutoff maps go to Normal. The labels provide only one category per target wafer. Near-full reaches 100% identification on only 23 cases, so its estimate has limited support. Scratch often confuses with Loc or remains below threshold. These failures were observed after freezing the method; no additional tuning used this test set.",expansion);
+}
+{
+ const s=slide("Actual responses before and after adaptation");
+ await fig(s,"adapted_cases.png",47,137,1182,452,"Two real held-out maps and final-layer activations before and after adaptation for seed 8811.");
+ txt(s,"Seed 8811, highest-mean final filter. Each activation panel uses its own peak. These responses have no pixel-level defect reference.",61,601,1150,64,25,S);
+ notes(s,"The normal example is the lowest original row ID for a false alarm corrected by adaptation. The defective example is the lowest row ID for a newly flagged and correctly named defect. The top row changes its maximum score from 99.7% to 0.7%; the Scratch row changes from 0.9% to 57.6%. These are individual checkpoints, not a spatial explanation of the ten-model ensemble. Archived IDs, selected channels and scores are in results/adapted_case_sources.json.",expansion);
+}
+{
+ const s=slide("A calibrated detector for benchmark review");
+ await fig(s,"adapted_demo.png",42,135,743,510,"Actual output panel of the tested Gradio interface on a held-out Edge-Ring map.");
+ txt(s,"Selected ensemble",811,177,400,52,29,N,true);
+ txt(s,"Ten adapted models with four alarm targets fitted on separate lots.",811,245,400,119,27,S);
+ txt(s,"Next operational test",811,399,415,52,29,D,true);
+ txt(s,"Fresh fab lots, measured reviewer time, and focused assessment of Scratch failures.",811,468,399,144,27,N);
+ notes(s,"The demo exposes the selected ensemble and the original forest review rule. Benchmark examples are real held-out WM-811K maps chosen as the lowest original ID in each reference class. Uploaded maps use the same validated representation. Partial-label and ranking losses are established techniques. The contribution here is the controlled wafer study, source-retention selection, additional-data audit and measured gain over matched comparators. The evidence does not establish a world-first method or state-of-the-art performance on another paper's split. Codex assisted with implementation, execution, drafting and validation.",primary+" "+expansion+" model/candidate_manifest.json.");
 }
 if(!process.argv[2])throw new Error("Pass the draft PPTX output path.");
 await (await PresentationFile.exportPptx(pres)).save(path.resolve(process.argv[2]));

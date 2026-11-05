@@ -14,6 +14,33 @@ from .study import accepted_at_quota,classification,impact
 from .model import features
 
 
+def save_predictions(arrays,report,directory):
+    methods=(*report["arms"],"feature_forest")
+    metadata={key:value for key,value in arrays.items() if not any(key.startswith(method+"_") for method in methods)}
+    groups={"metadata":metadata}
+    groups.update({method:{key:value for key,value in arrays.items() if key.startswith(method+"_")} for method in methods})
+    manifest={}
+    for name,values in groups.items():
+        path=directory/f"predictions_{name}.npz"
+        np.savez_compressed(path,**values)
+        manifest[name]=dict(filename=path.name,sha256=file_hash(path),arrays=len(values))
+    (directory/"prediction_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    return manifest
+
+
+def load_predictions(directory=None):
+    directory=directory or ROOT/"results/expanded_mps"
+    manifest=json.loads((directory/"prediction_manifest.json").read_text())
+    arrays={}
+    for row in manifest.values():
+        path=directory/row["filename"]
+        assert path.parent==directory and file_hash(path)==row["sha256"]
+        with np.load(path,allow_pickle=False) as z:
+            assert not set(z.files)&set(arrays)
+            arrays.update({key:z[key] for key in z.files})
+    return arrays
+
+
 def study_for_seed(study,seed):
     return "expanded_mps_repeat" if study=="expanded_mps" and seed in ADDITIONAL_SEEDS else study
 
@@ -64,7 +91,9 @@ def external_metrics(p,truth,cutoff):
                 false_alarms_per_1000=float(1000*np.sum(event["flag"]&~named)/len(p)),
                 escaped_defective_per_1000=float(1000*np.sum(~event["flag"]&named)/len(p)),
                 by_class={name:dict(support=int(np.sum(truth==j)),
-                                   identified=float(event["identified"][truth==j].mean()) if np.any(truth==j) else None)
+                                   identified=float(event["identified"][truth==j].mean()) if np.any(truth==j) else None,
+                                   annotated_recall=float(event["annotated"][truth==j].mean()) if np.any(truth==j) else None,
+                                   flagged=float(event["flag"][truth==j].mean()) if np.any(truth==j) else None)
                           for j,name in enumerate(LABELS)})
 
 
@@ -147,6 +176,41 @@ def feature_baseline(arrays,split,seeds):
             test_calibrated=external_metrics(scores["test"],arrays["test_truth"],cut),
             legacy_fixed=external_metrics(scores["legacy"],arrays["legacy_truth"],.5))
     return dict(runs=results,ensembles=ensembles)
+
+
+def ensemble_contrast(left,right,left_cut,right_cut,arrays):
+    truth=arrays["test_truth"]
+    a=external_events(left["test"],truth,left_cut)
+    b=external_events(right["test"],truth,right_cut)
+    result={}
+    for name,event,eligible in (("identified","identified",truth>=0),("normal_flags","flag",truth<0)):
+        difference=a[event].astype(float)-b[event].astype(float)
+        result[name]=paired_lot_interval(difference,eligible,arrays["test_groups"])
+        result[name]["count_change"]=int(difference[eligible].sum())
+    source_truth=arrays["source_truth"]
+    four=source_truth.sum(1)==4
+    difference=np.all((left["source"]>.5)==source_truth,1).astype(int)-np.all((right["source"]>.5)==source_truth,1)
+    result["source_four_correct_change"]=int(difference[four].sum())
+    result["source_other_correct_change"]=int(difference[~four].sum())
+    return result
+
+
+def secondary_details(report,arrays):
+    selected=report["plan"]["selected_arm"]
+    selected_scores={key:arrays[f"{selected}_ensemble_10_{key}"] for key in ("source","test")}
+    selected_cut=report["ensembles"][selected]["10"]["test_calibrated"]["cutoff"]
+    result={}
+    for name,arm,size,record in (("candidate_vs_feature_forest","feature_forest",10,report["feature_baseline"]["ensembles"]["10"]),
+                                 ("ten_vs_five",selected,5,report["ensembles"][selected]["5"])):
+        reference={key:arrays[f"{arm}_ensemble_{size}_{key}"] for key in ("source","test")}
+        result[name]=ensemble_contrast(selected_scores,reference,selected_cut,record["test_calibrated"]["cutoff"],arrays)
+    report["secondary_ensemble_contrasts"]=result
+    for arm in report["arms"]:
+        for size in (5,10):
+            p=arrays[f"{arm}_ensemble_{size}_test"]
+            cut=report["ensembles"][arm][str(size)]["test_calibrated"]["cutoff"]
+            report["ensembles"][arm][str(size)]["test_calibrated"]=external_metrics(p,arrays["test_truth"],cut)
+    return result
 
 
 def evaluate(study="expanded_mps"):
@@ -295,6 +359,8 @@ def evaluate(study="expanded_mps"):
     for arm in refined_arms:
         for reference in ("baseline_10","combined_observed"):
             report["paired"][f"{arm}_minus_{reference}"]=compare_arms(arm,reference,arrays,report,source_truth,test_truth,arrays["test_groups"])
+    if "ranked50" in refined_arms and "observed50" in refined_arms:
+        report["paired"]["ranked50_minus_observed50"]=compare_arms("ranked50","observed50",arrays,report,source_truth,test_truth,arrays["test_groups"])
     report["operating_points"]={}
     for arm in dict.fromkeys(("baseline_10",candidate)):
         report["operating_points"][arm]={}
@@ -306,7 +372,8 @@ def evaluate(study="expanded_mps"):
                 for target in (.01,.05,.1,.2)}
     del x_source,x_source_validation,x_validation,x_test,x_calibration,x_legacy
     report["feature_baseline"]=feature_baseline(arrays,split,seeds)
-    np.savez_compressed(directory/"predictions.npz",**arrays)
+    secondary_details(report,arrays)
+    report["prediction_storage"]=save_predictions(arrays,report,directory)
     (directory/"evaluation.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     return report
 

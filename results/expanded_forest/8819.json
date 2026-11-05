@@ -1,0 +1,45 @@
+{
+  "seed": 8819,
+  "configuration": {
+    "protocol_sha256": "6d71258106bb5cec3225b7d298cfd072175186f278195771243094d645912459",
+    "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+    "code_sha256": "d9330d21c307de9a1d1795c46bdf341264e4e0578389b1b9c5ef2a53f581d8e3"
+  },
+  "label_training_counts": {
+    "Center": {
+      "rows": 72182,
+      "positives": 6509
+    },
+    "Donut": {
+      "rows": 70643,
+      "positives": 4970
+    },
+    "Edge-Loc": {
+      "rows": 72446,
+      "positives": 6776
+    },
+    "Edge-Ring": {
+      "rows": 74326,
+      "positives": 8650
+    },
+    "Loc": {
+      "rows": 71797,
+      "positives": 8022
+    },
+    "Near-full": {
+      "rows": 70474,
+      "positives": 117
+    },
+    "Scratch": {
+      "rows": 70882,
+      "positives": 7107
+    },
+    "Random": {
+      "rows": 70750,
+      "positives": 688
+    }
+  },
+  "training_seconds": 13.134704291936941,
+  "checkpoint_sha256": "1ec14cf4f58ed26a73f2dc763da1c8d9fb1fa5f58d8f25b87debd33a16bf4cae"
+}

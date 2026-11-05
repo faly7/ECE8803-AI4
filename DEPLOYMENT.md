@@ -2,6 +2,8 @@
 
 The trained model, its digest, and the frozen cutoff are bundled. The serving process needs the files listed by `python scripts/space_payload.py`. Its input is one numeric map. Uploaded examples are processed by the running Gradio service.
 
+The adapted detector adds the validation-selected ten-model ensemble and its normal-alarm cutoffs. The interface lets the user choose a 1%, 5%, 10% or 20% calibration target. Its API is `/classify_adapted`, with example name, optional upload and numeric target as inputs. The original `/classify` endpoint uses the original review study. The adapted detector reports raw pattern scores and an inspection flag. Its calibration target concerns annotated normal WM-811K maps.
+
 ## Local
 
 Install `requirements.txt` in a Python 3.11 environment and run `python app.py`. Use the address printed in the terminal. The published prediction API is named `/classify`. The supplied `data/example-ring.csv` exercises the upload path.

@@ -1,0 +1,144 @@
+{
+  "arm": "source_long",
+  "seed": 8812,
+  "configuration": {
+    "protocol_sha256": "40b1d2fe3d28b83349076c2ab81fb8fbb2986f95670d04b90d7a8e06c6f879ea",
+    "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+    "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "training_code_sha256": "42aa70a9200629f21b5083681e093a9d2d85dc354d66c10421fa69fc37edfda1",
+    "network_sha256": "a4c012f3d15a3c69b57ce5ed548af0de398c760ba99e4b677c4bc211a45a3662",
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "threads": 3
+  },
+  "selected_epoch": 1,
+  "completed_epochs": 10,
+  "best_validation_loss": 0.9837131783457241,
+  "training_seconds": 94.31075329205487,
+  "target_unique_rows_seen": 0,
+  "target_draws": 0,
+  "source_rows": 15614,
+  "checkpoint_sha256": "7066c37e412e326a35584ce7381f40626ea2d73cee46d433420d248a023ccf54",
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.1725308074860089,
+      "validation_loss": 0.9837131783457241,
+      "validation_components": [
+        0.0698161509934874,
+        0.131927626259415,
+        2.74939575778427
+      ],
+      "selected": true,
+      "elapsed_seconds": 9.641150958021171
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.03871563295518236,
+      "validation_loss": 1.6069485346326644,
+      "validation_components": [
+        0.045464584857269966,
+        0.12181079289433312,
+        4.65357022614639
+      ],
+      "selected": false,
+      "elapsed_seconds": 19.25954975001514
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.026405284143540545,
+      "validation_loss": 1.0144825865247014,
+      "validation_components": [
+        0.06849888392538946,
+        0.4498172477137905,
+        2.525131627934924
+      ],
+      "selected": false,
+      "elapsed_seconds": 28.71782591706142
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.02111225882627426,
+      "validation_loss": 1.4753298265944095,
+      "validation_components": [
+        0.030350583929830244,
+        0.1511122067490883,
+        4.24452668910431
+      ],
+      "selected": false,
+      "elapsed_seconds": 38.34162133303471
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.017511413950986987,
+      "validation_loss": 1.046362920958387,
+      "validation_components": [
+        0.03895375976319493,
+        0.15543399118338472,
+        2.944701011928581
+      ],
+      "selected": false,
+      "elapsed_seconds": 47.83622295805253
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.014754410178021343,
+      "validation_loss": 2.0055718204449255,
+      "validation_components": [
+        0.027693193907722808,
+        0.09789000147460568,
+        5.891132265952447
+      ],
+      "selected": false,
+      "elapsed_seconds": 57.12078241701238
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.012719252893675667,
+      "validation_loss": 2.0377339321238757,
+      "validation_components": [
+        0.038361455032654854,
+        0.10993001847623787,
+        5.9649103228627345
+      ],
+      "selected": false,
+      "elapsed_seconds": 66.41650145803578
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.01119591028830274,
+      "validation_loss": 2.4055422971890303,
+      "validation_components": [
+        0.02772308160482679,
+        0.1853485644029029,
+        7.003555245559362
+      ],
+      "selected": false,
+      "elapsed_seconds": 75.71995308308396
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.009325615177724324,
+      "validation_loss": 1.8511933480039204,
+      "validation_components": [
+        0.03338584452115768,
+        0.09330302852240335,
+        5.426891170968201
+      ],
+      "selected": false,
+      "elapsed_seconds": 85.065053874976
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.008554509147811756,
+      "validation_loss": 3.14293594473637,
+      "validation_components": [
+        0.09105389216644703,
+        0.37040773483589107,
+        8.967346207206772
+      ],
+      "selected": false,
+      "elapsed_seconds": 94.31075329205487
+    }
+  ]
+}

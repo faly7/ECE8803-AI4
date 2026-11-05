@@ -1,0 +1,96 @@
+{
+  "selected_arm": "ranked50",
+  "methods": {
+    "baseline_10": {
+      "identified_mean": 10.80587817018251,
+      "normal_flags_mean": 9.197290801835264,
+      "source_four_mean": 57.08141321044546,
+      "identified_interval": [
+        9.112964239146919,
+        12.562509274513603
+      ],
+      "normal_interval": [
+        8.257311228817814,
+        10.197475130585369
+      ]
+    },
+    "source_long": {
+      "identified_mean": 16.401990993126336,
+      "normal_flags_mean": 9.342363993882456,
+      "source_four_mean": 42.596006144393236,
+      "identified_interval": [
+        14.15056504662963,
+        18.643893174624615
+      ],
+      "normal_interval": [
+        8.538425833230795,
+        10.214765360418506
+      ]
+    },
+    "feature_forest": {
+      "identified_mean": 75.77625029627875,
+      "normal_flags_mean": 8.595149661350229,
+      "source_four_mean": 47.74193548387097,
+      "identified_interval": [
+        73.05045805965914,
+        78.23671972730335
+      ],
+      "normal_interval": [
+        7.97359788446059,
+        9.288135998575669
+      ]
+    },
+    "combined_full": {
+      "identified_mean": 77.70324721497985,
+      "normal_flags_mean": 9.833952370548394,
+      "source_four_mean": 60.568356374807976,
+      "identified_interval": [
+        75.20659520298666,
+        80.01818786834413
+      ],
+      "normal_interval": [
+        9.347079901983506,
+        10.353327306579791
+      ]
+    },
+    "combined_observed": {
+      "identified_mean": 77.27660583076559,
+      "normal_flags_mean": 10.155997378195325,
+      "source_four_mean": 57.956989247311824,
+      "identified_interval": [
+        74.73347578047877,
+        79.54664338208703
+      ],
+      "normal_interval": [
+        9.599722033644753,
+        10.74014346615396
+      ]
+    },
+    "observed50": {
+      "identified_mean": 78.12751836928183,
+      "normal_flags_mean": 10.13982958269609,
+      "source_four_mean": 64.1321044546851,
+      "identified_interval": [
+        75.64235183636546,
+        80.36698407304094
+      ],
+      "normal_interval": [
+        9.580283828318075,
+        10.718774045223121
+      ]
+    },
+    "ranked50": {
+      "identified_mean": 83.58615785731216,
+      "normal_flags_mean": 10.06860388901027,
+      "source_four_mean": 65.40706605222735,
+      "identified_interval": [
+        81.67271707961628,
+        85.31409616288778
+      ],
+      "normal_interval": [
+        9.519853060163802,
+        10.64082576451252
+      ]
+    }
+  }
+}

@@ -180,7 +180,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 7.434684333973564,
+          "fit_and_score_seconds": 7.293461624998599,
           "training_rows": 15614,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 19,
@@ -340,7 +340,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 12.965874457964674,
+          "fit_and_score_seconds": 12.772519582998939,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 24,
@@ -500,7 +500,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 12.487009707954712,
+          "fit_and_score_seconds": 12.28663066693116,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 6,
@@ -673,7 +673,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 7.4733346661087126,
+          "fit_and_score_seconds": 7.35693829099182,
           "training_rows": 15614,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 26,
@@ -833,7 +833,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 13.151550833019428,
+          "fit_and_score_seconds": 12.80847187503241,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 19,
@@ -993,7 +993,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 12.427721917047165,
+          "fit_and_score_seconds": 12.150365917012095,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 11,
@@ -1166,7 +1166,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 7.50740112492349,
+          "fit_and_score_seconds": 7.349624250084162,
           "training_rows": 15614,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 25,
@@ -1326,7 +1326,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 13.09820187499281,
+          "fit_and_score_seconds": 12.837433292064816,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 20,
@@ -1486,7 +1486,7 @@
               }
             }
           },
-          "fit_and_score_seconds": 12.551950041903183,
+          "fit_and_score_seconds": 12.396573332953267,
           "training_rows": 23806,
           "mixtures": {
             "Donut+Edge-Ring+Loc+Scratch": 11,

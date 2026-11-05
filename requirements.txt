@@ -4,3 +4,4 @@ scikit-learn==1.9.1
 joblib==1.6.0
 threadpoolctl==3.7.0
 gradio==6.31.0
+torch==2.8.0

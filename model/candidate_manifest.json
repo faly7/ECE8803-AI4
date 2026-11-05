@@ -1,0 +1,335 @@
+{
+  "method": "ranked50",
+  "classes": [
+    "Center",
+    "Donut",
+    "Edge-Loc",
+    "Edge-Ring",
+    "Loc",
+    "Near-full",
+    "Scratch",
+    "Random"
+  ],
+  "input_shape": [
+    52,
+    52
+  ],
+  "ensemble_size": 10,
+  "models": [
+    {
+      "path": "model/adaptation_ranked50_8811.npz",
+      "sha256": "cbd367a28e423292da2b7b18e517a7983299234ee928e1d00fb7f68d85e43eea"
+    },
+    {
+      "path": "model/adaptation_ranked50_8812.npz",
+      "sha256": "bfc19bbacc279a37a485e9daef9d2dae65faf72a7a0e1264dab55ca152c577ed"
+    },
+    {
+      "path": "model/adaptation_ranked50_8813.npz",
+      "sha256": "bf69e3a6e816c0753d0179f9909e1f9f4291e2ba4dd261347a018fae7f9d9f32"
+    },
+    {
+      "path": "model/adaptation_ranked50_8814.npz",
+      "sha256": "7332fee78aa9ba03f24e914ee7fe6f87904de15e41dd05eb9d236b4081f264e3"
+    },
+    {
+      "path": "model/adaptation_ranked50_8815.npz",
+      "sha256": "0c2aa370f755bae531601e6aeb18e02ad5ede705735253eec662676a8f023da7"
+    },
+    {
+      "path": "model/adaptation_ranked50_8816.npz",
+      "sha256": "577112acb7e0259dc2e4243de286f4e522912b9867198ea1e18731ca9898cfdd"
+    },
+    {
+      "path": "model/adaptation_ranked50_8817.npz",
+      "sha256": "82d7367415f89228c486f26ea5a05a5b79636756fd95f9c2c7df8cf9adb22835"
+    },
+    {
+      "path": "model/adaptation_ranked50_8818.npz",
+      "sha256": "c959bbf2fdb4f9c75eea557c37f6fd3bd9d5e062ffd567dc6ee7cfce56e5568c"
+    },
+    {
+      "path": "model/adaptation_ranked50_8819.npz",
+      "sha256": "e126afba36a1d46ee12cac67434d3f6dec01010308ecc262b507cd102e17861a"
+    },
+    {
+      "path": "model/adaptation_ranked50_8820.npz",
+      "sha256": "52311777c2d0a42fe43123fba9fe0cb2d40931d5995b5134544f176f86c2badf"
+    }
+  ],
+  "source_label_threshold": 0.5,
+  "operating_points": {
+    "0.01": {
+      "rows": 27104,
+      "normal": 22885,
+      "defective": 4219,
+      "cutoff": 0.7922207236289978,
+      "normal_flags": 0.010836792658946909,
+      "defective_flags": 0.8675041479023465,
+      "identified": 0.796871296515762,
+      "total_flags": 0.14418536009445101,
+      "top1_given_defect": 0.8912064470253614,
+      "annotated_pattern_recall": 0.8433278027968713,
+      "annotation_agreement": 0.9592311097992916,
+      "macro_f1": 0.7828781676829055,
+      "false_alarms_per_1000": 9.149940968122786,
+      "escaped_defective_per_1000": 20.62426210153483,
+      "by_class": {
+        "Center": {
+          "support": 733,
+          "identified": 0.878581173260573,
+          "annotated_recall": 0.9004092769440655,
+          "flagged": 0.9140518417462483
+        },
+        "Donut": {
+          "support": 92,
+          "identified": 0.75,
+          "annotated_recall": 0.8478260869565217,
+          "flagged": 0.9456521739130435
+        },
+        "Edge-Loc": {
+          "support": 843,
+          "identified": 0.6820877817319099,
+          "annotated_recall": 0.7497034400948992,
+          "flagged": 0.7912218268090154
+        },
+        "Edge-Ring": {
+          "support": 1626,
+          "identified": 0.9391143911439115,
+          "annotated_recall": 0.9674046740467405,
+          "flagged": 0.974169741697417
+        },
+        "Loc": {
+          "support": 573,
+          "identified": 0.6352530541012217,
+          "annotated_recall": 0.7242582897033158,
+          "flagged": 0.7504363001745201
+        },
+        "Near-full": {
+          "support": 23,
+          "identified": 1.0,
+          "annotated_recall": 1.0,
+          "flagged": 1.0
+        },
+        "Scratch": {
+          "support": 192,
+          "identified": 0.16145833333333334,
+          "annotated_recall": 0.23958333333333334,
+          "flagged": 0.3385416666666667
+        },
+        "Random": {
+          "support": 137,
+          "identified": 0.9416058394160584,
+          "annotated_recall": 0.9562043795620438,
+          "flagged": 0.9781021897810219
+        }
+      }
+    },
+    "0.05": {
+      "rows": 27104,
+      "normal": 22885,
+      "defective": 4219,
+      "cutoff": 0.46396493213251233,
+      "normal_flags": 0.04806641905178064,
+      "defective_flags": 0.9447736430433752,
+      "identified": 0.8551789523583787,
+      "total_flags": 0.18764757969303425,
+      "top1_given_defect": 0.8912064470253614,
+      "annotated_pattern_recall": 0.9260488267361934,
+      "annotation_agreement": 0.9368727863046045,
+      "macro_f1": 0.7646447588600187,
+      "false_alarms_per_1000": 40.58441558441559,
+      "escaped_defective_per_1000": 8.596517119244393,
+      "by_class": {
+        "Center": {
+          "support": 733,
+          "identified": 0.9208731241473397,
+          "annotated_recall": 0.9590723055934516,
+          "flagged": 0.9604365620736699
+        },
+        "Donut": {
+          "support": 92,
+          "identified": 0.75,
+          "annotated_recall": 0.9456521739130435,
+          "flagged": 0.9891304347826086
+        },
+        "Edge-Loc": {
+          "support": 843,
+          "identified": 0.7912218268090154,
+          "annotated_recall": 0.9039145907473309,
+          "flagged": 0.9264531435349941
+        },
+        "Edge-Ring": {
+          "support": 1626,
+          "identified": 0.9501845018450185,
+          "annotated_recall": 0.9846248462484625,
+          "flagged": 0.9907749077490775
+        },
+        "Loc": {
+          "support": 573,
+          "identified": 0.7591623036649214,
+          "annotated_recall": 0.8865619546247818,
+          "flagged": 0.9075043630017452
+        },
+        "Near-full": {
+          "support": 23,
+          "identified": 1.0,
+          "annotated_recall": 1.0,
+          "flagged": 1.0
+        },
+        "Scratch": {
+          "support": 192,
+          "identified": 0.328125,
+          "annotated_recall": 0.4583333333333333,
+          "flagged": 0.6197916666666666
+        },
+        "Random": {
+          "support": 137,
+          "identified": 0.9562043795620438,
+          "annotated_recall": 0.9854014598540146,
+          "flagged": 1.0
+        }
+      }
+    },
+    "0.1": {
+      "rows": 27104,
+      "normal": 22885,
+      "defective": 4219,
+      "cutoff": 0.29391444036737085,
+      "normal_flags": 0.09783701114266988,
+      "defective_flags": 0.9691870111400805,
+      "identified": 0.8727186537094098,
+      "total_flags": 0.2334710743801653,
+      "top1_given_defect": 0.8912064470253614,
+      "annotated_pattern_recall": 0.9535434937188907,
+      "annotation_agreement": 0.8975796930342385,
+      "macro_f1": 0.72358012228482,
+      "false_alarms_per_1000": 82.60773317591499,
+      "escaped_defective_per_1000": 4.796340023612751,
+      "by_class": {
+        "Center": {
+          "support": 733,
+          "identified": 0.9331514324693042,
+          "annotated_recall": 0.9713506139154161,
+          "flagged": 0.9727148703956344
+        },
+        "Donut": {
+          "support": 92,
+          "identified": 0.75,
+          "annotated_recall": 0.967391304347826,
+          "flagged": 0.9891304347826086
+        },
+        "Edge-Loc": {
+          "support": 843,
+          "identified": 0.8244365361803084,
+          "annotated_recall": 0.9466192170818505,
+          "flagged": 0.9655990510083037
+        },
+        "Edge-Ring": {
+          "support": 1626,
+          "identified": 0.9520295202952029,
+          "annotated_recall": 0.9895448954489545,
+          "flagged": 0.996309963099631
+        },
+        "Loc": {
+          "support": 573,
+          "identified": 0.787085514834206,
+          "annotated_recall": 0.9319371727748691,
+          "flagged": 0.9511343804537522
+        },
+        "Near-full": {
+          "support": 23,
+          "identified": 1.0,
+          "annotated_recall": 1.0,
+          "flagged": 1.0
+        },
+        "Scratch": {
+          "support": 192,
+          "identified": 0.421875,
+          "annotated_recall": 0.640625,
+          "flagged": 0.7604166666666666
+        },
+        "Random": {
+          "support": 137,
+          "identified": 0.9562043795620438,
+          "annotated_recall": 0.9854014598540146,
+          "flagged": 1.0
+        }
+      }
+    },
+    "0.2": {
+      "rows": 27104,
+      "normal": 22885,
+      "defective": 4219,
+      "cutoff": 0.15301701361313463,
+      "normal_flags": 0.20262180467555166,
+      "defective_flags": 0.9860156435174212,
+      "identified": 0.8836217113059966,
+      "total_flags": 0.324564639905549,
+      "top1_given_defect": 0.8912064470253614,
+      "annotated_pattern_recall": 0.9762977008769851,
+      "annotation_agreement": 0.8108028335301063,
+      "macro_f1": 0.6593101867080378,
+      "false_alarms_per_1000": 171.08175914994098,
+      "escaped_defective_per_1000": 2.176800472255018,
+      "by_class": {
+        "Center": {
+          "support": 733,
+          "identified": 0.946793997271487,
+          "annotated_recall": 0.984993178717599,
+          "flagged": 0.9863574351978172
+        },
+        "Donut": {
+          "support": 92,
+          "identified": 0.75,
+          "annotated_recall": 0.9782608695652174,
+          "flagged": 1.0
+        },
+        "Edge-Loc": {
+          "support": 843,
+          "identified": 0.8362989323843416,
+          "annotated_recall": 0.9750889679715302,
+          "flagged": 0.9822064056939501
+        },
+        "Edge-Ring": {
+          "support": 1626,
+          "identified": 0.9532595325953259,
+          "annotated_recall": 0.993849938499385,
+          "flagged": 0.9981549815498155
+        },
+        "Loc": {
+          "support": 573,
+          "identified": 0.8132635253054101,
+          "annotated_recall": 0.9755671902268761,
+          "flagged": 0.987783595113438
+        },
+        "Near-full": {
+          "support": 23,
+          "identified": 1.0,
+          "annotated_recall": 1.0,
+          "flagged": 1.0
+        },
+        "Scratch": {
+          "support": 192,
+          "identified": 0.46875,
+          "annotated_recall": 0.7916666666666666,
+          "flagged": 0.875
+        },
+        "Random": {
+          "support": 137,
+          "identified": 0.9562043795620438,
+          "annotated_recall": 0.9854014598540146,
+          "flagged": 1.0
+        }
+      }
+    }
+  },
+  "evaluation_sha256": "cbd89289b6282fc80ef5f4e6453a5142a8c81e01874e54c734f7fc4e1ab42a21",
+  "selection_sha256": "c699bd1c8317ef34698b0b156b4d09ee7a3c193a4b788ebcbcf1c6ac912702c6",
+  "examples": {
+    "path": "data/adapted_examples.npz",
+    "sha256": "ca1270ac3c5d1bf417e8b9d0bbdc6f8b1483e3e3a2834606748c6c41f2bb06bf",
+    "selection": "Lowest original test ID in each reference class."
+  },
+  "scope": "Benchmark alarm targets calibrated on normal WM-811K maps. Evaluated on held-out lots."
+}

@@ -12,6 +12,7 @@ import numpy as np
 from wafer_review.data import LABELS, ROOT, file_hash, validate_map
 from wafer_review.examples import EXAMPLES, illustrative_map
 from wafer_review.model import predict_map
+from wafer_review.candidate import predict as predict_candidate, example_maps
 
 LIMIT = 128 * 1024
 PALETTE = np.array([[246, 246, 240], [121, 161, 175], [175, 54, 24]], dtype=np.uint8)
@@ -57,9 +58,16 @@ def read_upload(path):
     return validate_map(values)
 
 
+def selected_example(name):
+    if name in EXAMPLES:
+        return illustrative_map(name)
+    examples = example_maps()
+    return examples[name].copy() if isinstance(name, str) and name in examples else illustrative_map(name)
+
+
 def classify(example, upload=None):
     try:
-        image = read_upload(upload) if upload else illustrative_map(example)
+        image = read_upload(upload) if upload else selected_example(example)
     except (ValueError, OSError) as exc:
         raise gr.Error(str(exc)) from exc
     result = predict_map(load_model(), image)
@@ -75,21 +83,41 @@ def classify(example, upload=None):
     return display, message, table
 
 
+def classify_adapted(example, upload=None, alarm_target=10):
+    try:
+        image = read_upload(upload) if upload else selected_example(example)
+        result = predict_candidate(image, alarm_target)
+    except (ValueError, OSError) as exc:
+        raise gr.Error(str(exc)) from exc
+    decision = "Flag for inspection" if result["flagged"] else "Below the alarm cutoff"
+    message = (f"**Adapted detector · {decision}**\n\n"
+               f"Top-ranked pattern: **{result['top_label']}**. Highest pattern score: **{result['top_score']:.1%}**.\n\n"
+               f"The alarm cutoff is {result['cutoff']:.1%}, fitted for a {result['alarm_target']:.0%} normal-alarm target. "
+               "The target refers to annotated normal calibration wafers.")
+    table = [[name, round(value*100,1), "Yes" if value>.5 else "No"] for name,value in result["scores"].items()]
+    display = np.repeat(np.repeat(PALETTE[image],5,axis=0),5,axis=1)
+    return display, message, table
+
+
 def build_app():
     with gr.Blocks(title="Wafer pattern review") as demo:
         gr.Markdown("# Wafer pattern review\nClassify a 52 × 52 electrical die map and see whether the study’s review policy would refer it.")
         with gr.Row():
             with gr.Column():
-                example = gr.Dropdown(list(EXAMPLES), value=EXAMPLES[0], label="Illustrative example")
+                example = gr.Dropdown([*example_maps(), *EXAMPLES], value="Benchmark · Edge-Ring", label="Wafer example")
                 upload = gr.File(label="Optional upload overrides the example", file_types=[".csv", ".npy"], type="filepath")
                 gr.Markdown("CSV or numeric NPY, up to 128 KiB. Use 0 outside the wafer, 1 for a passing die, and 2 for a failing die.")
-                button = gr.Button("Classify map", variant="primary")
+                alarm_target = gr.Dropdown([1, 5, 10, 20], value=10, label="Normal-alarm target (%) · adapted detector")
+                adapted_button = gr.Button("Run adapted detector", variant="primary")
+                button = gr.Button("Run original review rule")
             with gr.Column():
                 preview = gr.Image(label="Die map · blue = passing, rust = failing", interactive=False, height=265)
                 decision = gr.Markdown()
-        scores = gr.Dataframe(headers=["Pattern", "Forest score (%)", "Predicted"], interactive=False, label="Pattern scores")
-        gr.Markdown("The examples are synthetic. Confidence was calibrated on MixedWM38. Unfamiliar defect mixtures can receive confident incorrect labels. This tool supports benchmark review.")
+        scores = gr.Dataframe(headers=["Pattern", "Model score (%)", "Above 0.5"], interactive=False, label="Pattern scores")
+        gr.Markdown("The adapted detector uses both wafer-map sources. Its alarm target is calibrated on annotated normal WM-811K maps.")
+        gr.Markdown("Benchmark examples are held-out WM-811K maps. The three illustrative examples are synthetic. Original review confidence was calibrated on MixedWM38. Unfamiliar defect mixtures can receive confident incorrect labels. This tool supports benchmark review.")
         button.click(classify, [example, upload], [preview, decision, scores], api_name="classify")
+        adapted_button.click(classify_adapted, [example, upload, alarm_target], [preview, decision, scores], api_name="classify_adapted")
     return demo
 
 

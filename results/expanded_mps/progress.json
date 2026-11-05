@@ -1,0 +1,9 @@
+{
+  "arm": "combined_observed",
+  "seed": 8815,
+  "epoch": 26,
+  "best_epoch": 18,
+  "validation_loss": 0.14691697652247093,
+  "best_loss": 0.07972805024433473,
+  "elapsed_seconds": 66.6498899590224
+}

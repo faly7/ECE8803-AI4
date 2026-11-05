@@ -13,6 +13,13 @@ FILES = {
     "wafer_review/data.py": "wafer_review/data.py", "wafer_review/model.py": "wafer_review/model.py",
     "wafer_review/examples.py": "wafer_review/examples.py", "data/example-ring.csv": "data/example-ring.csv",
 }
+for module in ("candidate","image_model","composition","followup","literature","study"):
+    FILES[f"wafer_review/{module}.py"]=f"wafer_review/{module}.py"
+FILES["model/candidate_manifest.json"]="model/candidate_manifest.json"
+FILES["data/adapted_examples.npz"]="data/adapted_examples.npz"
+candidate=json.loads((ROOT/"model/candidate_manifest.json").read_text())
+for model in candidate["models"]:
+    FILES[model["path"]]=model["path"]
 
 
 def main():
@@ -24,6 +31,9 @@ def main():
                     "sha256":hashlib.sha256((ROOT/src).read_bytes()).hexdigest()} for name,src in FILES.items()}
     model=json.loads((ROOT/"model/manifest.json").read_text())
     assert model["sha256"] == manifest["model/review.joblib"]["sha256"]
+    for row in candidate["models"]:
+        assert row["sha256"]==manifest[row["path"]]["sha256"]
+    assert candidate["examples"]["sha256"]==manifest[candidate["examples"]["path"]]["sha256"]
     if not args.publish:
         print(json.dumps(manifest,indent=2))
         return

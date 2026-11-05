@@ -1,0 +1,211 @@
+{
+  "scope": "Validation only, first five seeds; new test has not been scored",
+  "validation_rows": 16233,
+  "defective_validation_rows": 2535,
+  "summary": {
+    "baseline_10": {
+      "runs": [
+        {
+          "seed": 8811,
+          "normal_flags_fixed": 0.35523434077967586,
+          "identified_fixed": 0.285207100591716,
+          "identified_at_10pct_target": 0.08362919132149901,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9360986547085202
+        },
+        {
+          "seed": 8812,
+          "normal_flags_fixed": 0.10103664768579354,
+          "identified_fixed": 0.1554240631163708,
+          "identified_at_10pct_target": 0.15463510848126233,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9394618834080718
+        },
+        {
+          "seed": 8813,
+          "normal_flags_fixed": 0.21316980581106731,
+          "identified_fixed": 0.28007889546351084,
+          "identified_at_10pct_target": 0.2205128205128205,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9316143497757847
+        },
+        {
+          "seed": 8814,
+          "normal_flags_fixed": 0.10855599357570449,
+          "identified_fixed": 0.18106508875739644,
+          "identified_at_10pct_target": 0.17633136094674556,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.929745889387145
+        },
+        {
+          "seed": 8815,
+          "normal_flags_fixed": 0.2882902613520222,
+          "identified_fixed": 0.23155818540433926,
+          "identified_at_10pct_target": 0.09664694280078895,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9207772795216741
+        }
+      ],
+      "mean": {
+        "normal_flags_fixed": 0.21325740984085267,
+        "identified_fixed": 0.22666666666666666,
+        "identified_at_10pct_target": 0.14635108481262327,
+        "normal_flags_at_target": 0.09986859395532194,
+        "source_validation_exact": 0.9315396113602391
+      }
+    },
+    "source_long": {
+      "runs": [
+        {
+          "seed": 8811,
+          "normal_flags_fixed": 0.0671630895021171,
+          "identified_fixed": 0.14319526627218934,
+          "identified_at_10pct_target": 0.17712031558185404,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.843796711509716
+        },
+        {
+          "seed": 8812,
+          "normal_flags_fixed": 0.28602715724923344,
+          "identified_fixed": 0.3084812623274162,
+          "identified_at_10pct_target": 0.13846153846153847,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.7914798206278026
+        },
+        {
+          "seed": 8813,
+          "normal_flags_fixed": 0.519053876478318,
+          "identified_fixed": 0.2765285996055227,
+          "identified_at_10pct_target": 0.14714003944773177,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8523916292974589
+        },
+        {
+          "seed": 8814,
+          "normal_flags_fixed": 0.40108044970068624,
+          "identified_fixed": 0.26193293885601576,
+          "identified_at_10pct_target": 0.08520710059171598,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9099402092675636
+        },
+        {
+          "seed": 8815,
+          "normal_flags_fixed": 0.4402832530296394,
+          "identified_fixed": 0.44023668639053254,
+          "identified_at_10pct_target": 0.18777120315581855,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8841554559043349
+        }
+      ],
+      "mean": {
+        "normal_flags_fixed": 0.34272156519199887,
+        "identified_fixed": 0.2860749506903353,
+        "identified_at_10pct_target": 0.14714003944773174,
+        "normal_flags_at_target": 0.09986859395532194,
+        "source_validation_exact": 0.8563527653213752
+      }
+    },
+    "combined_full": {
+      "runs": [
+        {
+          "seed": 8811,
+          "normal_flags_fixed": 0.07840560665790626,
+          "identified_fixed": 0.7562130177514793,
+          "identified_at_10pct_target": 0.7712031558185405,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8703288490284006
+        },
+        {
+          "seed": 8812,
+          "normal_flags_fixed": 0.17031683457439042,
+          "identified_fixed": 0.7834319526627219,
+          "identified_at_10pct_target": 0.7530571992110454,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8770553064275037
+        },
+        {
+          "seed": 8813,
+          "normal_flags_fixed": 0.07263834136370273,
+          "identified_fixed": 0.7396449704142012,
+          "identified_at_10pct_target": 0.7589743589743589,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8636023916292974
+        },
+        {
+          "seed": 8814,
+          "normal_flags_fixed": 0.07263834136370273,
+          "identified_fixed": 0.8169625246548323,
+          "identified_at_10pct_target": 0.8319526627218935,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.8871449925261584
+        },
+        {
+          "seed": 8815,
+          "normal_flags_fixed": 0.07665352606219886,
+          "identified_fixed": 0.788560157790927,
+          "identified_at_10pct_target": 0.7992110453648915,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9084454409566517
+        }
+      ],
+      "mean": {
+        "normal_flags_fixed": 0.09413053000438021,
+        "identified_fixed": 0.7769625246548323,
+        "identified_at_10pct_target": 0.782879684418146,
+        "normal_flags_at_target": 0.09986859395532194,
+        "source_validation_exact": 0.8813153961136024
+      }
+    },
+    "combined_observed": {
+      "runs": [
+        {
+          "seed": 8811,
+          "normal_flags_fixed": 0.14476565922032414,
+          "identified_fixed": 0.8011834319526627,
+          "identified_at_10pct_target": 0.790138067061144,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9069506726457399
+        },
+        {
+          "seed": 8812,
+          "normal_flags_fixed": 0.20842458753102644,
+          "identified_fixed": 0.7830374753451677,
+          "identified_at_10pct_target": 0.7660749506903353,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9043348281016442
+        },
+        {
+          "seed": 8813,
+          "normal_flags_fixed": 0.18630457001022047,
+          "identified_fixed": 0.7893491124260354,
+          "identified_at_10pct_target": 0.7735700197238659,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9170403587443946
+        },
+        {
+          "seed": 8814,
+          "normal_flags_fixed": 0.13914440064242956,
+          "identified_fixed": 0.8102564102564103,
+          "identified_at_10pct_target": 0.8023668639053254,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.9125560538116592
+        },
+        {
+          "seed": 8815,
+          "normal_flags_fixed": 0.10563585924952548,
+          "identified_fixed": 0.7948717948717948,
+          "identified_at_10pct_target": 0.7936883629191321,
+          "normal_flags_at_target": 0.09986859395532194,
+          "source_validation_exact": 0.874813153961136
+        }
+      ],
+      "mean": {
+        "normal_flags_fixed": 0.1568550153307052,
+        "identified_fixed": 0.7957396449704142,
+        "identified_at_10pct_target": 0.7851676528599605,
+        "normal_flags_at_target": 0.09986859395532194,
+        "source_validation_exact": 0.9031390134529149
+      }
+    }
+  }
+}
