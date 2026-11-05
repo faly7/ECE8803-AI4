@@ -43,7 +43,7 @@
   "artifact_sha256": {
     "Wafer_Review.ipynb": "c389f35b9eb13222b7e504a4a9f8dc8d9918d68c77e15d238ec017a5bfc83c2e",
     "data/adapted_examples.npz": "ca1270ac3c5d1bf417e8b9d0bbdc6f8b1483e3e3a2834606748c6c41f2bb06bf",
-    "deliverables/Presentation.pptx": "a694a8924983400c4beaab6df3c1d9f516691b8bf63f6d71fde5a7d1210f2520",
+    "deliverables/Presentation.pptx": "2e4dfdcf272b9314dcdedbdfa66a488bfbd1d338bbb7a8a617a15493a9609743",
     "deliverables/Report.pdf": "95ad0b75b3aa29be9d98f1791eda3f1e725e8419f53270a27c7e66c0a8385f3f",
     "model/adaptation_observed50_8811.npz": "b1041094860508f591c6a82acbf6b1e4253c629f6c43d380b1c8ad538198f9ed",
     "model/adaptation_observed50_8812.npz": "94036d42d262ff869f446c43a6a2022dd4f3ddff947d9fd09518ef94530c3f91",
@@ -284,7 +284,10 @@
     "results/research_summary.json": "479f1d5c5b202fd26fc57dcaa2bb3bbcd1259e474a149a32ec5ac6513a9f0b6b",
     "results/visual_evidence.json": "eab154f4c559ea5f5c480a08b2a710100ea0cfe7bf27d484cb455c610c1c130b",
     "results/visual_evidence_arrays.npz": "3df7e4c851e346b69ec11cd5b087e72761de540c9eb1ed9df8c37dfbb6081593",
-    "results/yin_2025_segmentation.png": "6ec11eef5e6805ca248404aa6dca515047efc56633a30d8c81633af567b7c2da"
+    "results/yin_2025_segmentation.png": "6ec11eef5e6805ca248404aa6dca515047efc56633a30d8c81633af567b7c2da",
+    "results/inspection_sequence.png": "a2fdf889894a920a03ff23277f7ad976d41389d7916c41546e07d73e66062055",
+    "scripts/build_presentation.mjs": "930081f9bda515871a193f21b7e82696495a59ae9ae0a587d8ea5d43039bd1dc",
+    "wafer_review/talk_figures.py": "dff57a00492250d94a5d239df3ecafec7ecc92b5ddc87f2320a56b2c3fa3a1ff"
   },
   "fresh_public_download_sha256_verified": true,
   "repository_integrity_check": "git fsck --full passed",
@@ -350,7 +353,7 @@
     "AI4_Semiconductor_Project_Tutorial.pptx": "e67f82f2b3e10c37f14a111eb1de6b3e19d8c5c897f970999ea166c5dd6a506e",
     "Yin 2025 Figure 6": "1d6eb51d9578e3617175f4aa64c7becb06f29a457670930b1fb3bcdf333a849a"
   },
-  "finalizer_sha256": "a694a8924983400c4beaab6df3c1d9f516691b8bf63f6d71fde5a7d1210f2520",
+  "finalizer_sha256": "2e4dfdcf272b9314dcdedbdfa66a488bfbd1d338bbb7a8a617a15493a9609743",
   "embedded_experimental_or_source_figures_checked": 30,
   "gt_handoff": {
     "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
@@ -2111,5 +2114,281 @@
     "experimental_artifacts_and_notebook_unchanged": true,
     "code_comments_changed": false,
     "baseline_commit": "a7e2960"
+  },
+  "full_slide_review": {
+    "baseline_commit": "acec6fc",
+    "slides": [
+      {
+        "slide": 1,
+        "title": "Recognizing mixed wafer defects",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 2,
+        "title": "Original forest review workflow",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Identify the original forest workflow."
+      },
+      {
+        "slide": 3,
+        "title": "Where the die measurements come from",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 4,
+        "title": "How electrical testing becomes a wafer map",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Move Contact pads label and point its leader into the gold pad; clarify speaker notes."
+      },
+      {
+        "slide": 5,
+        "title": "What the named patterns look like",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 6,
+        "title": "A mixed map needs more than one label",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 7,
+        "title": "Initial study data and splits",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Identify the initial data cohorts."
+      },
+      {
+        "slide": 8,
+        "title": "How a map becomes 102 numerical features",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Keep the 4 \u00d7 4 dimension on one line."
+      },
+      {
+        "slide": 9,
+        "title": "The same 64 local rates in three dimensions",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 10,
+        "title": "How one fitted tree reads the map",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 11,
+        "title": "Two ways to learn the eight label decisions",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 12,
+        "title": "What counts as a better review rule?",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Identify the original forest demo threshold."
+      },
+      {
+        "slide": 13,
+        "title": "Held-out test results",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 14,
+        "title": "At equal workload, 27 fewer missed maps remained",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 15,
+        "title": "Which labels disappear on unfamiliar mixtures?",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 16,
+        "title": "Why row 7823 is difficult",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Describe observed edge-band overlap without assigning a proven physical cause."
+      },
+      {
+        "slide": 17,
+        "title": "Separate detectors recover more mixtures",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 18,
+        "title": "Can single defects be combined for training?",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 19,
+        "title": "Constructed mixtures fell short of the matched control",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Clarify mean training density and the completed next-slide control experiment."
+      },
+      {
+        "slide": 20,
+        "title": "Filtering the same synthetic training maps",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 21,
+        "title": "What the convolutional model sees",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 22,
+        "title": "Twelve filters respond to the same wafer",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 23,
+        "title": "The same input supports different label scores",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 24,
+        "title": "Which regions change the prediction?",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 25,
+        "title": "A changed region reverses the Center decision",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 26,
+        "title": "Two normal wafers, different model decisions",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 27,
+        "title": "Published wafer segmentation results",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Identify MixedWM38 as the source of complete map-level pattern labels."
+      },
+      {
+        "slide": 28,
+        "title": "The image model recovered more complete mixtures",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 29,
+        "title": "Recognizing defects on WM-811K",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 30,
+        "title": "Initial 10% normal-alarm comparison",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Identify the initial alarm-calibration comparison."
+      },
+      {
+        "slide": 31,
+        "title": "Reference labels versus actual predictions",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 32,
+        "title": "Additional production lots",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Clarify that excluded linked groups are those connected to previously inspected maps."
+      },
+      {
+        "slide": 33,
+        "title": "Different annotation schemes",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 34,
+        "title": "Adaptation with source retention",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Apply the source-retention limit to selected checkpoints."
+      },
+      {
+        "slide": 35,
+        "title": "More data and adaptation improve transfer",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Define identification as both flagging and selecting the correct label."
+      },
+      {
+        "slide": 36,
+        "title": "Ensembles on the reserved lots",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 37,
+        "title": "Alarm targets and review workload",
+        "visual_content_and_speaker_notes_reviewed": true,
+        "correction": "Distinguish defect flagging from correct identification at the 5% target."
+      },
+      {
+        "slide": 38,
+        "title": "Scratch remains the main class weakness",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 39,
+        "title": "Actual responses before and after adaptation",
+        "visual_content_and_speaker_notes_reviewed": true
+      },
+      {
+        "slide": 40,
+        "title": "A calibrated detector for benchmark review",
+        "visual_content_and_speaker_notes_reviewed": true
+      }
+    ],
+    "visibly_changed_slides": [
+      2,
+      4,
+      7,
+      8,
+      12,
+      16,
+      27,
+      30,
+      32,
+      34,
+      35,
+      37
+    ],
+    "unchanged_slide_images": 28,
+    "notes_only_corrections": [
+      19
+    ],
+    "all_40_final_slides_rendered": true,
+    "native_tables_checked_against_results": [
+      6,
+      7,
+      10,
+      30,
+      32,
+      36
+    ],
+    "native_charts_checked_against_results": [
+      13,
+      14
+    ],
+    "pytest_cases_passed": 32,
+    "expanded_independent_verification": {
+      "seed_runs": 70,
+      "ensembles": 14,
+      "paired_contrasts": 10,
+      "selected_arm": "ranked50",
+      "checkpoint_reload_rows": 27104,
+      "new_test_rows": 27104,
+      "new_test_groups": 1710,
+      "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516"
+    },
+    "layout_findings": 0,
+    "layout_warnings": 0,
+    "model_data_predictions_notebook_and_report_unchanged": true,
+    "code_comments_added": 0,
+    "native_powerpoint_opening_tested": false,
+    "figure_data_panels_pixel_identical": true,
+    "checks": [
+      "python -m wafer_review.talk_figures",
+      "python -m pytest tests -q -p no:cacheprovider",
+      "python -m wafer_review.expanded_verify",
+      "native table and chart comparison against saved experiment records",
+      "finalizePresentation package/layout/font/import/chart-workbook checks",
+      "render_slides.py and individual visual inspection",
+      "pixel comparison of all 40 slides against baseline",
+      "git diff --check"
+    ]
   }
 }

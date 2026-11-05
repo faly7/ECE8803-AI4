@@ -55,13 +55,13 @@ const pct=x=>(100*x).toFixed(1)+"%";
  notes(s,"This map is row 7823 from the benchmark. Each dark square encodes a failing die. Several patterns can occupy the same map, and recovering three of four still leaves an incomplete diagnosis. The release mixes measured and generated examples and does not give an origin flag for this row.",source);
 }
 {
- const s=slide("Research overview");
+ const s=slide("Original forest review workflow");
  txt(s,"Training",62,151,380,48,31,D,true);
  rail(s,219,[["Die maps","Electrical test outcomes at fixed wafer locations"],["Map features","Spatial failure fractions and moments"],["Classifiers","Eight scores estimate pattern presence"],["Calibration","Separate maps estimate complete-set correctness"]]);
  rect(s,L,61,398,1158,2);
  txt(s,"During inspection",62,423,420,46,30,D,true);
  rail(s,490,[["New map","Validate die states and dimensions"],["Prediction","Apply the saved forest to the map"],["Review cutoff","Compare whole-set confidence with 0.5852"],["Action","Accept the label set or refer the map"]]);
- notes(s,"The upper row describes how the model is fitted. The lower row is what happens to one incoming map. Our research question is whether a fixed number of manual reviews can reduce the number of missed patterns, especially when the combination of defects changes.");
+ notes(s,"This diagram describes the original forest study. The later experiments introduce a CNN and adaptation to additional WM-811K lots. The upper row shows fitting, and the lower row shows the decision for one incoming map. The original question is whether a fixed number of manual reviews reduces missed patterns, especially when the defect combination changes.");
 }
 {
  const s=slide("Where the die measurements come from");
@@ -74,7 +74,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  const s=slide("How electrical testing becomes a wafer map");
  await fig(s,"inspection_sequence.png",55,158,1170,382,"Probe-contact schematic, actual map and five-by-five crop from recorded die states.");
  txt(s,"0   Outside the wafer",68,558,330,50,26,S);txt(s,"1   Passing die",470,558,310,50,26,S);txt(s,"2   Failing die",856,558,310,50,26,N,true);
- notes(s,"A probe contacts a die and the electrical test produces a result at that location. These results are arranged on a grid. On the right, the numbers come directly from the highlighted five-by-five region. The archived map records electrical outcomes; a failing die alone does not establish its physical root cause.",source+" Schematic is illustrative. Source row and crop are documented in wafer_review/talk_figures.py.");
+ notes(s,"The gold blocks represent contact pads on a die. The probe tips touch these pads, and electrical testing produces a result at that location. These results are arranged on a grid. On the right, the numbers come directly from the highlighted five-by-five region. The archived map records electrical outcomes; a failing die alone does not establish its physical root cause.",source+" Schematic is illustrative. Source row and crop are documented in wafer_review/talk_figures.py.");
 }
 {
  const s=slide("What the named patterns look like");
@@ -94,7 +94,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  notes(s,"This map will return in the failure analysis. The vector has four positive entries. A classifier can recognize the center and the edge ring and still be wrong about the complete wafer if it misses the scratch. That is the reason to report both exact accuracy and per-label metrics.",source+"; final test, row 7823.");
 }
 {
- const s=slide("Data and evaluation splits");
+ const s=slide("Initial study data and splits");
  table(s,[["Evidence source","Cohort","Question"],["MixedWM38 final test","7,378 reserved maps","Which completed predictions need review?"],["Missing-mixture assessment","651 four-pattern + 5,349 other maps","Can a model recognize a new combination?"],["External WM-811K subset","25,896 maps across 1,618 lots","How does the learned rule transfer?"]],61,168,[331,365,465],75,21);
  txt(s,"Primary study",63,514,222,43,25,D,true);
  txt(s,"23,512 training maps  /  3,000 fit confidence  /  3,000 set cutoff  /  7,378 final test",270,510,926,92,26,N);
@@ -104,7 +104,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  const s=slide("How a map becomes 102 numerical features");
  await fig(s,"map_encoding.png",48,137,760,440,"52 × 52 original with an 8 × 8 grid and the resulting failure fractions.");
  txt(s,"38 original features",820,178,373,56,30,N,true);
- txt(s,"Failure fraction and moments, radial and angular bins, and a 4 × 4 spatial grid.",821,253,368,141,25,S);
+ txt(s,"Failure fraction and moments,\nradial and angular bins,\nand a 4 × 4 spatial grid.",821,253,368,141,25,S);
  txt(s,"64 more local fractions",820,423,381,51,29,D,true);
  txt(s,"The outlined bin contains "+g.bin_failing+" failing dies among "+g.bin_tested+" tested dies.",821,495,356,110,25,N);
  notes(s,"The map on the left is measured in die positions. The right image is the feature map, not an inferred defect mask. We divide the number of failures by the number of valid dies in each bin. The highlighted bin is 26 divided by 42. This is the feature change tested in the forest ablation.");
@@ -151,7 +151,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  txt(s,"Fair comparison",663,184,498,59,31,D,true);
  txt(s,"Give each rule 1,476 review slots on the same 7,378 maps. Count each missed map once.",664,263,514,175,31,N);
  rect(s,L,64,510,1152,2);
- txt(s,"The single-map demo uses a threshold learned on a separate policy set. Its realized review rate can differ from the batch quota.",66,549,1142,89,25,S);
+ txt(s,"The original forest demo uses a threshold learned on a separate policy set. Its realized review rate can differ from the batch quota.",66,549,1142,89,25,S);
  notes(s,"The numerator is an accepted wafer whose predicted set omits a real label. The denominator is all incoming wafers. This is a workload and labeling-error measure. It makes no assumption about a human correcting a reviewed map or about downstream yield.");
 }
 {
@@ -178,7 +178,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
 {
  const s=slide("Why row 7823 is difficult");
  await fig(s,"case_plate.png",60,151,1160,411,"Original electrical map, strongest directional strip and counts for its three segments.");
- txt(s,"The stress model missed Scratch at 99.6% estimated correctness. The strongest strip lies near the rim, where Edge-Ring also contributes.",63,555,1150,99,27,N);
+ txt(s,"The stress model missed Scratch at 99.6% estimated correctness. The strongest strip lies near the rim and overlaps the visible edge band.",63,555,1150,99,27,N);
  notes(s,"Return to the map from the beginning. The withheld forest missed Scratch yet estimated 99.6% correctness. In the gold strip, the three failure fractions are eight of nine, seventeen of twenty-two and four of five. This is real alignment evidence, but the edge geometry also contributes. The data provide no pixel-level root-cause mask.",primary+" "+follow+" "+source);
 }
 {
@@ -197,7 +197,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  const s=slide("Constructed mixtures fell short of the matched control");
  await fig(s,"composition_pairs.png",57,158,1166,412,"Three-seed paired accuracy for original, resampled and composed training arms.");
  txt(s,"Composition minus resampling: −2.10 points on unfamiliar mixtures (95% interval −4.30 to 0.05).",65,581,1148,69,27,N);
- notes(s,"The thin lines are individual training seeds. The heavy line is their mean. Original training data performed best on this endpoint. The union operation increased failed-die density to about 50%, compared with about 33% in the resampled maps. This is a plausible explanation that would need its own density-matched experiment.",extension);
+ notes(s,"The thin lines are individual training seeds. The heavy line is their mean. Original training data performed best on this endpoint. Across the added training maps, the union operation increased mean failed-die density to about 50%, compared with about 33% after resampling. This motivated the matched-density experiment on the next slide.",extension);
 }
 {
  const s=slide("Filtering the same synthetic training maps");
@@ -246,7 +246,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
 {
  const s=slide("Published wafer segmentation results");
  await fig(s,"yin_2025_segmentation.png",45,148,1191,418,"Yin and colleagues’ Figure 7 showing eight input wafer maps, pixel-level label maps, and model segmentation outputs.");
- txt(s,"The authors evaluate spatial predictions against labeled regions. Our current archive provides a pattern set for each complete wafer.",62,571,1155,64,24,N);
+ txt(s,"The authors evaluate spatial predictions against labeled regions. MixedWM38 provides pattern labels for each complete wafer.",62,571,1155,64,24,N);
  txt(s,"Figure 7 reproduced unchanged from Yin et al., Sensors (2025), CC BY 4.0. doi:10.3390/s25041272",62,641,1155,26,16,S);
  notes(s,"The top row contains the authors’ eight mixed wafer maps. The middle row contains their reference label maps, and the bottom row contains their segmentation predictions. These are published results from their global and local contrastive-learning model. This figure shows the additional spatial supervision needed to validate precise defect regions. Our own activation and sensitivity maps explain model computations at their stated resolution.","Shantong Yin, Yangkun Zhang and Rui Wang. Contrastive Learning with Global and Local Representation for Mixed-Type Wafer Defect Recognition. Sensors 25 (2025), 1272, Figure 7. https://doi.org/10.3390/s25041272. © 2025 the authors. Reproduced unchanged under https://creativecommons.org/licenses/by/4.0/.");
 }
@@ -263,7 +263,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
  notes(s,"This external source has a single annotation per map. The prespecified strips-plus-independent model gained 2.08 points in top-ranked recognition and increased normal flags by 5.97 points relative to the joint base. Across augmentation seeds, composition reduced normal flags by 1.12 points versus resampling but did not improve the primary recovery endpoint.",wm+" "+follow+" "+extension);
 }
 {
- const s=slide("What happens at a 10% normal-alarm target?");
+ const s=slide("Initial 10% normal-alarm comparison");
  table(s,[["Model","Normal maps flagged","Defective maps flagged","Flagged and identified¹"],["Independent forest","9.2%","41.2%","17.8%"],["Spatial CNN","10.2%","35.8%","21.2%"]],63,176,[275,284,306,294],72,22);
  txt(s,"¹ Among 3,791 annotated defective wafers. The CNN’s gain was 3.41 points, with a paired 95% interval from −0.82 to +7.41.",66,441,1138,98,27,N);
  txt(s,"Cutoffs used normal wafers from four groups of lots and were evaluated on the fifth. Every map was evaluated outside its calibration lots.",66,562,1130,94,23,S);
@@ -278,7 +278,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
 {
  const s=slide("Additional production lots");
  txt(s,"172,950 annotated maps in the full WM-811K archive",61,144,1150,48,30,N,true);
- txt(s,"All 25,956 course maps match the verified conversion. Previously inspected lots and every linked component are excluded.",61,202,1150,87,27,S);
+ txt(s,"All 25,956 course maps match the verified conversion. We exclude every lot group connected to those previously inspected maps.",61,202,1150,87,27,S);
  table(s,[["New partition","Maps","Lots","Linked groups"],...Object.entries(expandedAudit.partitions).map(([name,row])=>[name[0].toUpperCase()+name.slice(1),row.rows.toLocaleString("en-US"),row.lots.toLocaleString("en-US"),row.groups.toLocaleString("en-US")])],62,312,[380,260,260,256],53,26);
  txt(s,"The new test has 4,219 defective and 22,885 normal maps. Source mixture recovery remains a separate development endpoint.",62,595,1150,69,25,S);
  notes(s,"The raw archive contains 811,457 rows, of which 638,507 are unannotated and unused. Grouping hashes the actual two-channel pooled CNN input under all eight square symmetries. Lots sharing an input remain linked. We exclude 28 conflicting rows, 3,248 redundant rows and 34,319 representatives in previously inspected lot components. The remaining 135,355 representatives occupy 8,593 lots and 8,584 linked groups. Source training remains 15,614 maps and source validation 2,676 maps. The original 7,378-row test is not scored in this extension.",expansion);
@@ -294,13 +294,13 @@ const pct=x=>(100*x).toFixed(1)+"%";
  txt(s,"Named target loss = ½ positive BCE + ⅙ cross-entropy",62,145,1155,51,31,N,true);
  txt(s,"Each epoch uses 15,614 source maps and 15,614 target draws. AdamW fine-tuning starts from the corresponding ten-epoch source model.",62,208,1150,81,26,S);
  await fig(s,"adaptation_curves.png",51,279,1170,326,"Ten validation trajectories with chosen checkpoints and the source-retention constraint.");
- txt(s,"Gold points mark selected checkpoints. Source validation may fall by at most two percentage points from its starting value.",62,614,1150,51,23,N);
+ txt(s,"Gold points mark selected checkpoints. Each must keep source-validation accuracy at least as high as its starting value minus two percentage points.",62,614,1150,51,23,N);
  notes(s,"All CNNs have 31,304 parameters. Target sampling is half normal and half uniformly selected defect categories. Fine-tuning uses learning rate 0.0005, weight decay 0.0001, batch size 128, ten to fifty epochs and patience eight. The ranking term is CE divided by six; half BCE plus half CE/3 matches the initial uniform-score loss scale. Five recipes screen on three seeds; the best observed and best ranked recipe continue to ten seeds. Together with four ten-seed core conditions, 69 GPU fits finish before scoring the new test. Selection uses only source and target validation, and never source four-pattern assessment outcomes.",expansion);
 }
 {
  const s=slide("More data and adaptation improve transfer");
  await fig(s,"expanded_performance.png",35,140,1205,450,"Seven method comparisons over ten seeds, showing new-lot identification, normal flags and unfamiliar source-mixture recovery.");
- txt(s,"Ranking adds 5.46 identification points over matched fine-tuning. The paired 95% interval is 4.66 to 6.34 points.",62,599,1150,64,27,N);
+ txt(s,"Identification requires a flag and the correct label. Ranking vs. matched fine-tuning: +5.46 points (paired 95% interval 4.66 to 6.34).",62,599,1150,64,27,N);
  notes(s,"Small points are individual seed fits and large points are their means. Target intervals resample 1,710 linked test groups 2,000 times after averaging paired seed effects. They condition on the fitted seeds and thresholds. The target nominal normal-alarm rate is ten percent. Longer source training alone reaches 16.4% identification; the selected ranking strategy reaches 83.6%. The matched ranking-minus-observed contrast changes normal flags by -0.07 points, with interval -0.21 to 0.07. Source four-pattern recovery gains 1.27 points. The selected strategy passes the predeclared overall gain and retention criteria. Source and target denominators differ.",expansion);
 }
 {
@@ -313,7 +313,7 @@ const pct=x=>(100*x).toFixed(1)+"%";
 {
  const s=slide("Alarm targets and review workload");
  await fig(s,"alarm_tradeoff.png",50,144,1175,421,"Measured operating curves at four calibration alarm targets with the forest comparator.");
- txt(s,"At the 5% target, the ensemble flags 4.8% of normal maps and 94.5% of defective maps. Review covers 18.8% of all maps.",62,587,1150,80,28,N);
+ txt(s,"At the 5% target, we flag 94.5% of defective maps and correctly identify 85.5%. Normal flags are 4.8%, and total review is 18.8%.",62,587,1150,80,28,N);
  notes(s,"The primary target remains ten percent. The one, five and twenty percent targets were also declared before opening the test. At the five percent target, the model correctly flags and names 85.5% of defective maps. Normal-alarm rate is conditional on normal maps; total workload includes both normal and defective maps. Every cutoff is fitted on the separate calibration lot groups. This is an offline benchmark and does not measure reviewer time, tool yield or economic savings.",expansion+" protocol/EXPANSION_OPERATING_POINTS.md.");
 }
 {

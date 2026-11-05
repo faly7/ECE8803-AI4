@@ -84,7 +84,8 @@ def render():
         ax.add_patch(Rectangle((x-.035,.31),.07,.025,facecolor=GOLD))
         ax.plot([x-.13,x-.08,x],[.76,.48,.336],color=INK,lw=2)
     ax.text(.5,.87,"Probe card",ha="center");ax.text(.48,.055,"Wafer on chuck",ha="center")
-    ax.text(.5,.55,"Contacts",ha="left",color=MUTED,fontsize=8)
+    ax.annotate("Contact pads",xy=(.61,.3225),xytext=(.66,.43),ha="left",va="center",color=MUTED,fontsize=8,
+                arrowprops=dict(arrowstyle="->",color=MUTED,lw=.8,shrinkB=0))
     axes[1].imshow(image,cmap=CMAP,vmin=0,vmax=2,interpolation="nearest");axes[1].add_patch(Rectangle((31.5,32.5),5,5,fill=False,edgecolor=GOLD,lw=2))
     patch=image[33:38,32:37]
     axes[2].imshow(patch,cmap=CMAP,vmin=0,vmax=2,interpolation="nearest")
