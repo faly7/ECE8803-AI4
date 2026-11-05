@@ -141,7 +141,8 @@ def fit(arm,seed,data,configuration):
         total=0.0
         for batch in order.split(128):
             optimizer.zero_grad(set_to_none=True)
-            loss=masked_loss(model(epoch_x[batch]),epoch_y[batch],epoch_mask[batch])
+            logits=model(epoch_x[batch])
+            loss=masked_loss(logits,epoch_y[batch],epoch_mask[batch]) if arm=="combined_observed" else F.binary_cross_entropy_with_logits(logits,epoch_y[batch])
             if not torch.isfinite(loss):
                 raise ValueError("Non-finite training loss.")
             loss.backward()
