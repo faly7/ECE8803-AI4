@@ -168,6 +168,10 @@ def evaluate(study="expanded_mps"):
     arm_study.update({arm:"adaptation" for arm in refined_arms})
     assert all(len(selection["runs"])==20 for selection in selections.values())
     selection=selections[study]
+    assert file_hash(ROOT/"data/wm811k_full.npz")==selection["configuration"]["dataset_sha256"]
+    assert file_hash(ROOT/"protocol/expanded_splits.npz")==selection["configuration"]["split_sha256"]
+    for key in ("dataset_sha256","split_sha256"):
+        assert forest["configuration"][key]==selection["configuration"][key]
     for other in selections.values():
         for key in ("protocol_sha256","split_sha256","dataset_sha256","training_code_sha256","network_sha256"):
             assert other["configuration"][key]==selection["configuration"][key]
