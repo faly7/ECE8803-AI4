@@ -1,0 +1,5 @@
+# Expanded-data feature baseline
+
+Before scoring the reserved new test set, add a conventional model trained on the same source and target training partitions. Use the established 102 spatial features and eight independent random forests, 25 trees per label, seed 8811–8820, minimum leaf size one, balanced class weights and three CPU workers. For each label use all source training rows, target normal rows as negatives and target rows carrying that named annotation as positives. Other named target annotations are omitted from that label's fit. Record training counts and compute cost.
+
+This baseline uses the available expanded training data and the observed-label interpretation. It tests whether the neural representation improves on a feature-based model with the same data sources. Choose no hyperparameters from the test. Set its 10% normal-alarm cutoff on the same normal calibration partition and report the same new-test and source-development endpoints. Report all ten fits and equal-weight five- and ten-fit ensembles. It is an additional comparison, with no change to the predefined neural candidate selection.
