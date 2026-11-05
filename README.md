@@ -47,6 +47,8 @@ python -m wafer_review.image_model
 python -m wafer_review.learned_figures
 python -m wafer_review.near_duplicates
 python -m wafer_review.alarm_calibration
+python -m wafer_review.visual_explanations
+python -m wafer_review.verify_visual_explanations
 python -m pytest -q
 ```
 

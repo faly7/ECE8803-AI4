@@ -7,6 +7,7 @@ const entry=createRequire(import.meta.url).resolve("@oai/artifact-tool",{paths:[
 const {Presentation,PresentationFile}=await import(pathToFileURL(entry).href);
 const read=async name=>JSON.parse(await fs.readFile(path.join(root,"results",name),"utf8"));
 const m=await read("metrics.json"),f=await read("followup.json"),c=await read("composition.json"),g=await read("talk_figure_sources.json");
+const visual=await read("visual_evidence.json");
 const pres=Presentation.create({slideSize:{width:1280,height:720}});
 const N="#051E39",G="#B39051",D="#725C34",P="#F9F6E5",W="#FFFFFF",S="#43525F",L="#D8DFE1";
 const font="Arial", face="Georgia";
@@ -207,6 +208,45 @@ const pct=x=>(100*x).toFixed(1)+"%";
  await fig(s,"activation_plate.png",55,135,1160,419,"Two development wafer maps followed by internal activations at three resolutions from the saved spatial CNN.");
  txt(s,"Row 5001: the CNN recovered Scratch, which the forest missed. Row 5044: the CNN missed Center, which the forest recovered. Brightness indicates a stronger response within each panel.",65,551,1148,110,24,N);
  notes(s,"Each row is the lowest development ID meeting its stated outcome. For each convolutional stage the figure shows the filter with the highest mean activation on that map. The color scale runs from zero to that panel’s own maximum. These are actual network activations, not labels identifying the physical location of defects. The fitted networks take tested and failed masks, reduce the input to 26 by 26, and use 12, 24 and 32 convolutional channels. The spatial head keeps a three-by-three grid and a channel maximum. The control repeats the global average over that grid.","Wang et al. https://doi.org/10.1109/TSM.2020.3020985; Yin et al. https://doi.org/10.3390/s25041272. Our architecture and source rows: protocol/IMAGE_MODEL.md and results/activation_sources.json.");
+}
+{
+ const s=slide("Twelve filters respond to the same wafer");
+ await fig(s,"filter_bank.png",51,138,1174,454,"All twelve first-stage activation maps for development row 5001 on one shared color scale.");
+ txt(s,"All first-stage filters are shown at 26 × 26 resolution. A shared scale makes their response strengths comparable.",64,592,1140,69,25,N);
+ notes(s,"The first convolutional stage produces twelve feature maps. This view shows every one for the same wafer. Some respond to broad central clusters, others to boundaries or scattered failures. We have not assigned physical defect names to the filters. The color scale is shared across all twelve maps.","Saved spatial CNN, seed 8811. results/visual_evidence_arrays.npz, case_0_stage_0. Model digest and row selection in results/visual_evidence.json.");
+}
+{
+ const s=slide("The same input supports different label scores");
+ await fig(s,"class_evidence.png",65,136,1138,444,"Target-logit Grad-CAM maps for Center and Scratch on development rows 5001 and 5044.");
+ txt(s,"Each map uses gradients for one label and has its own peak normalization. The 6 × 6 grid shows the resolution of the final convolutional features.",66,584,1143,77,24,N);
+ notes(s,"Grad-CAM weights final-stage activations by the target logit’s spatially averaged gradient. The maps use the coarse six-by-six grid, and the brighter cells indicate stronger positive weighted responses. Center scores 99.2% on row 5001 and 14.0% on row 5044. Scratch scores 68.3% and 87.9%. Within-panel normalization supports comparison of response patterns. Absolute intensity across maps does not compare confidence. Numeric finite differences checked four target gradients. Randomizing the classifier changed all four maps, and zeroing its output weights produced zero maps. Those checks establish model dependence for these examples. Pixel-level localization accuracy would require spatial labels.","Selvaraju et al., Grad-CAM, ICCV 2017 / IJCV 2019. https://arxiv.org/abs/1610.02391. Adebayo et al., Sanity Checks for Saliency Maps, NeurIPS 2018. https://arxiv.org/abs/1810.03292. Our saved maps: results/visual_evidence_arrays.npz.");
+}
+{
+ const s=slide("Which regions change the prediction?");
+ await fig(s,"occlusion_sensitivity.png",66,137,1138,440,"Pattern score changes from setting failures to passing within each of 64 map regions.");
+ txt(s,"One region is edited at a time. Red marks a score decrease after the edit. Blue marks an increase. The tested-die mask is preserved.",66,581,1143,81,24,N);
+ notes(s,"The wafer is partitioned into eight by eight regions. For each region we change its failed dies to passing and recompute all eight probabilities. Each heatmap cell reports the original score minus the edited score in percentage points. This gives 64 controlled input edits per wafer. The intervention differs from a gradient calculation and can produce large nonlinear changes. The maps describe the fitted model’s sensitivity to these artificial edits.","Occlusion sensitivity is motivated by Zeiler and Fergus, Visualizing and Understanding Convolutional Networks. https://arxiv.org/abs/1311.2901. Our intervention arrays and counts: results/visual_evidence_arrays.npz. All 128 edits independently reconstructed.");
+}
+{
+ const s=slide("A changed region reverses the Center decision");
+ await fig(s,"input_intervention.png",58,163,1162,371,"Original development map 5044, its selected edited region, and all eight original and edited scores.");
+ const edit=visual.largest_score_increases.find(x=>x.row===5044&&x.label==="Center");
+ txt(s,"Changing "+edit.failures_removed+" failures to passing raised Center from "+pct(edit.original_score)+" to "+pct(edit.edited_score)+". The region was selected for the largest Center-score increase among 64 edits.",64,550,1153,109,26,N);
+ notes(s,"The gold rectangle identifies exactly which die codes were changed. The two maps have identical tested support. This is a constructed input with no new reference label. The selected region lies away from the central failure cluster, showing that the Center score depends on surrounding patterns. The result is specific to this saved model and wafer. It does not identify a physical repair or prove a general defect mechanism.","results/visual_evidence.json and results/visual_evidence_arrays.npz. Original row 5044, seed 8811 spatial CNN.");
+}
+{
+ const s=slide("Two normal wafers, different model decisions");
+ await fig(s,"external_activations.png",56,135,1165,449,"Two WM-811K wafers annotated normal and the saved CNN activations at three stages with shared scales within each column.");
+ const alarm=visual.external_examples[0],quiet=visual.external_examples[1];
+ txt(s,"Both references are normal. Wafer "+alarm.original_id+" received a "+pct(alarm.cnn_max_score)+" "+alarm.cnn_top_label+" score. Wafer "+quiet.original_id+" had a highest score of "+pct(quiet.cnn_max_score)+". The label cutoff is 50%.",65,583,1148,78,24,N);
+ notes(s,"These are the lowest original row IDs meeting the predefined two conditions. On the first, only the CNN flagged a named pattern. On the second, both the forest and CNN stayed below the label cutoff. The same filters were selected in these examples. Each column shares a color scale across rows, so the responses can be compared directly. A normal reference means no named defect pattern. It can still include failing dies.","WM-811K course subset and original source https://doi.org/10.1109/TSM.2014.2364237. Source IDs, scores, and channels are in results/visual_evidence.json.");
+}
+{
+ const s=slide("Published wafer segmentation results");
+ await fig(s,"yin_2025_segmentation.png",45,148,1191,418,"Yin and colleagues’ Figure 7 showing eight input wafer maps, pixel-level label maps, and model segmentation outputs.");
+ txt(s,"The authors evaluate spatial predictions against labeled regions. Our current archive provides a pattern set for each complete wafer.",62,571,1155,64,24,N);
+ txt(s,"Figure 7 reproduced unchanged from Yin et al., Sensors (2025), CC BY 4.0. doi:10.3390/s25041272",62,641,1155,26,16,S);
+ notes(s,"The top row contains the authors’ eight mixed wafer maps. The middle row contains their reference label maps, and the bottom row contains their segmentation predictions. These are published results from their global and local contrastive-learning model. This figure shows the additional spatial supervision needed to validate precise defect regions. Our own activation and sensitivity maps explain model computations at their stated resolution.","Shantong Yin, Yangkun Zhang, Rui Wang and Pavlos Lazaridis. Contrastive Learning with Global and Local Representation for Mixed-Type Wafer Defect Recognition. Sensors 25 (2025), 1272, Figure 7. https://doi.org/10.3390/s25041272. © 2025 the authors. Reproduced unchanged under https://creativecommons.org/licenses/by/4.0/.");
 }
 {
  const s=slide("The image model recovered more complete mixtures");
