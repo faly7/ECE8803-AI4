@@ -1,0 +1,13 @@
+{
+  "tolerance_changed_cells": 8,
+  "tested_cells_per_grid": 2704,
+  "training": 15614,
+  "assessment": 6000,
+  "flagged": 0,
+  "flagged_four": 0,
+  "four_remaining": 651,
+  "four_accuracy_excluding_neighbors": {
+    "original": 0.38248847926267276,
+    "spatial_cnn": 0.5550435227854583
+  }
+}

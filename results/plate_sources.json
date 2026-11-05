@@ -1,0 +1,22 @@
+{
+  "case_id": 7823,
+  "angle": 120,
+  "strip": 12,
+  "failing": [
+    8,
+    17,
+    4
+  ],
+  "tested": [
+    9,
+    22,
+    5
+  ],
+  "sustained": 0.7727272727272727,
+  "donor_rows": [
+    12319,
+    37420
+  ],
+  "observed_row": 11921,
+  "example_seed": 8811
+}
