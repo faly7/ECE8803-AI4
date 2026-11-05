@@ -139,12 +139,12 @@
   "embedded_experimental_or_source_figures_checked": 23,
   "gt_handoff": {
     "path": "/Users/fahdaly/Downloads/GT/ECE 8803/Wafer Defect Review",
-    "tracked_files_hash_matched": 100,
+    "tracked_files_hash_matched": 111,
     "data_archives_sha256_checked": 2,
-    "pytest_passed": 24,
+    "pytest_passed": 25,
     "clean_working_tree": true,
     "local_page_and_csv_upload": "passed",
-    "source_commit": "a3c2e38"
+    "source_commit": "b296e8c"
   },
   "repeated_live_app_check": "Workspace and GT localhost pages plus CSV prediction API passed after the final changes.",
   "pptx_quantitative_objects": {
