@@ -42,7 +42,7 @@ The contribution is the controlled comparison, input/lot audit and source-preser
 
 ## Reproduce the study
 
-Use Python 3.11 in a fresh environment from the repository root.
+Use Python 3.11 in a fresh environment from this project folder.
 
 ```bash
 python3.11 -m venv .venv
