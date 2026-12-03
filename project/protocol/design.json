@@ -1,0 +1,35 @@
+{
+  "dataset_sha256": "a19e791c85ccd5051c080169a3d2b17902a42545cf749e9869f6c96312bcdc69",
+  "splits_sha256": "28d75328c2d9f687178334a77d047695ecec5ea824dde07c522261bf7c2e3b85",
+  "split_counts": {
+    "train": 23512,
+    "calibration": 3000,
+    "policy": 3000,
+    "test": 7378,
+    "matched_control": 20963
+  },
+  "seed": 8811,
+  "trees": 200,
+  "minimum_leaf": 1,
+  "label_threshold": 0.5,
+  "review_budget": 0.2,
+  "quotas": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "bootstrap_seed": 8820,
+  "bootstrap_replicates": 2000,
+  "classes": [
+    "Center",
+    "Donut",
+    "Edge-Loc",
+    "Edge-Ring",
+    "Loc",
+    "Near-full",
+    "Scratch",
+    "Random"
+  ]
+}

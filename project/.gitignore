@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+data/*.npz
+data/wm811k_source.zip
+data/LSWMD.pkl
+.runtime/
+node_modules/

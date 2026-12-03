@@ -1,0 +1,293 @@
+{
+  "atlas_rows": [
+    34178,
+    12020,
+    24091,
+    25036,
+    26378,
+    32025,
+    34962,
+    37122,
+    33389
+  ],
+  "encoding_row": 7823,
+  "tree_trace": {
+    "tree_index": 0,
+    "path": [
+      {
+        "node": 0,
+        "feature": "8\u00d78 grid, row 7, col 1",
+        "value": 0.8333333134651184,
+        "threshold": 0.6515151560306549,
+        "branch": "right"
+      },
+      {
+        "node": 5216,
+        "feature": "4\u00d74 grid, row 1, col 4",
+        "value": 0.8541666865348816,
+        "threshold": 0.3229166716337204,
+        "branch": "right"
+      },
+      {
+        "node": 6336,
+        "feature": "Radial band 6",
+        "value": 0.31896552443504333,
+        "threshold": 0.24281609058380127,
+        "branch": "right"
+      },
+      {
+        "node": 7964,
+        "feature": "8\u00d78 grid, row 5, col 5",
+        "value": 0.8163265585899353,
+        "threshold": 0.29591837525367737,
+        "branch": "right"
+      },
+      {
+        "node": 8732,
+        "feature": "8\u00d78 grid, row 3, col 5",
+        "value": 0.20408163964748383,
+        "threshold": 0.4591836780309677,
+        "branch": "left"
+      },
+      {
+        "node": 8733,
+        "feature": "Radial band 4",
+        "value": 0.20416666567325592,
+        "threshold": 0.33541667461395264,
+        "branch": "left"
+      },
+      {
+        "node": 8734,
+        "feature": "Radial band 8",
+        "value": 0.5908183455467224,
+        "threshold": 0.5363913476467133,
+        "branch": "right"
+      },
+      {
+        "node": 8836,
+        "feature": "Radial band 7",
+        "value": 0.3284313678741455,
+        "threshold": 0.2291666641831398,
+        "branch": "right"
+      },
+      {
+        "node": 8894,
+        "feature": "4\u00d74 grid, row 4, col 2",
+        "value": 0.31168830394744873,
+        "threshold": 0.32579919695854187,
+        "branch": "left"
+      },
+      {
+        "node": 8895,
+        "feature": "Angular sector 6",
+        "value": 0.3857142925262451,
+        "threshold": 0.40535713732242584,
+        "branch": "left"
+      },
+      {
+        "node": 8896,
+        "feature": "4\u00d74 grid, row 4, col 3",
+        "value": 0.35031846165657043,
+        "threshold": 0.3523744195699692,
+        "branch": "left"
+      },
+      {
+        "node": 8897,
+        "feature": "4\u00d74 grid, row 3, col 4",
+        "value": 0.3757961690425873,
+        "threshold": 0.23885350674390793,
+        "branch": "right"
+      },
+      {
+        "node": 8901,
+        "feature": "Radial band 2",
+        "value": 0.8586956262588501,
+        "threshold": 0.23369565606117249,
+        "branch": "right"
+      },
+      {
+        "node": 8903,
+        "feature": "8\u00d78 grid, row 6, col 5",
+        "value": 0.2142857164144516,
+        "threshold": 0.4523809552192688,
+        "branch": "left"
+      },
+      {
+        "node": 8904,
+        "feature": "8\u00d78 grid, row 2, col 8",
+        "value": 0.6666666865348816,
+        "threshold": 0.5000000149011612,
+        "branch": "right"
+      },
+      {
+        "node": 8906,
+        "feature": "8\u00d78 grid, row 7, col 3",
+        "value": 0.22448979318141937,
+        "threshold": 0.2857142835855484,
+        "branch": "left"
+      },
+      {
+        "node": 8907,
+        "feature": "8\u00d78 grid, row 1, col 6",
+        "value": 0.8399999737739563,
+        "threshold": 0.42000000178813934,
+        "branch": "right"
+      },
+      {
+        "node": 8909,
+        "feature": "8\u00d78 grid, row 3, col 2",
+        "value": 0.3095238208770752,
+        "threshold": 0.0833333358168602,
+        "branch": "right"
+      },
+      {
+        "node": 8913,
+        "feature": "8\u00d78 grid, row 2, col 4",
+        "value": 0.1111111119389534,
+        "threshold": 0.06944444589316845,
+        "branch": "right"
+      },
+      {
+        "node": 8915,
+        "feature": "8\u00d78 grid, row 8, col 5",
+        "value": 0.5121951103210449,
+        "threshold": 0.2073170766234398,
+        "branch": "right"
+      },
+      {
+        "node": 8917,
+        "feature": "Angular sector 4",
+        "value": 0.5037037134170532,
+        "threshold": 0.7055555582046509,
+        "branch": "left"
+      },
+      {
+        "node": 8918,
+        "feature": "4\u00d74 grid, row 1, col 1",
+        "value": 0.5128205418586731,
+        "threshold": 0.41025641560554504,
+        "branch": "right"
+      }
+    ],
+    "leaf": 8922,
+    "leaf_votes": [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "forest_scores": [
+      0.95,
+      0.045,
+      0.06,
+      0.935,
+      0.96,
+      0.0,
+      0.695,
+      0.005
+    ]
+  },
+  "bin_row": 3,
+  "bin_column": 4,
+  "bin_failing": 26,
+  "bin_tested": 42,
+  "prediction_example_ids": [
+    11,
+    49,
+    85
+  ],
+  "omissions": [
+    {
+      "mixture": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "rates": [
+        null,
+        14.000000000000002,
+        null,
+        0.0,
+        59.0,
+        null,
+        82.5,
+        null
+      ]
+    },
+    {
+      "mixture": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "rates": [
+        null,
+        17.5,
+        31.0,
+        null,
+        51.0,
+        null,
+        89.5,
+        null
+      ]
+    },
+    {
+      "mixture": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "rates": [
+        2.5,
+        null,
+        null,
+        0.5,
+        10.5,
+        null,
+        93.5,
+        null
+      ]
+    },
+    {
+      "mixture": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "rates": [
+        9.0,
+        null,
+        13.5,
+        null,
+        9.0,
+        null,
+        85.5,
+        null
+      ]
+    }
+  ]
+}

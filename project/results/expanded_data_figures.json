@@ -1,0 +1,21 @@
+{
+  "source_training_example": 11002,
+  "target_training_example": 7430,
+  "target_training_annotation": "Scratch",
+  "normal_failure_fractions": [
+    {
+      "dataset": "MixedWM38 training",
+      "rows": 474,
+      "mean": 0.07770387157927924,
+      "median": 0.07641921397379912,
+      "maximum": 0.1450752062105774
+    },
+    {
+      "dataset": "Additional WM-811K training",
+      "rows": 54807,
+      "mean": 0.10064159963336004,
+      "median": 0.0923369823893384,
+      "maximum": 0.4292682926829268
+    }
+  ]
+}

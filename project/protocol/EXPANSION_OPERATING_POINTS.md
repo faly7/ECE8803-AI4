@@ -1,0 +1,3 @@
+# Alarm-budget sensitivity
+
+Before scoring the new test partition, fix secondary normal-alarm targets of 1%, 5%, 10% and 20%. For the validation-selected candidate and the original baseline, evaluate the five- and ten-member ensembles at each target. Each cutoff uses only annotated normal calibration maps and the same order-statistic rule as the primary 10% point. Report achieved normal flags, total flagged workload, defective maps detected and defective maps flagged with the correct top-ranked annotation. The primary comparison stays at 10%. This curve measures the workload and detection tradeoff and does not select a threshold using the test set.

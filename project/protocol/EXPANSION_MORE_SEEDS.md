@@ -1,0 +1,5 @@
+# Ten-seed extension before test scoring
+
+The user requested more runs after the GPU acceleration benchmark. Before scoring the new test partition, expand every method from seeds 8811–8815 to seeds 8811–8820. The five additional fits per method use the same GPU implementation, data, source and target sampling, optimizer, stopping rule and validation objective. Store the additional 20 fits separately so the original run records remain traceable.
+
+Report the mean and variation over all ten runs as the primary comparison. Retain the first-five-run summary as a planned intermediate comparison. For each method report an equal-weight ensemble of the first five seeds and of all ten seeds, with each ensemble’s cutoff fitted on the separate normal calibration partition. Compare the five- and ten-member ensembles on the same test rows after all fitting and candidate selection are complete. Apply the validation-based arm-selection rule from EXPANSION_SELECTION.md using all ten seeds. No new-test outcomes enter fitting, weighting or selection.

@@ -1,0 +1,38 @@
+{
+  "screening": {
+    "observed50": {
+      "identified": 0.789086127547666,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9273791728948679,
+      "balanced_loss": 0.09947197837424249
+    },
+    "observed75": {
+      "identified": 0.7809335963182118,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9354758345789737,
+      "balanced_loss": 0.09133501495354052
+    },
+    "observed875": {
+      "identified": 0.777646285338593,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9428251121076233,
+      "balanced_loss": 0.12172208945742595
+    },
+    "ranked50": {
+      "identified": 0.8423405654174885,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9265072247135028,
+      "balanced_loss": 0.10781577249863777
+    },
+    "ranked75": {
+      "identified": 0.8301117685733072,
+      "initial_identified": 0.1529257067718606,
+      "source_exact": 0.9418285999003487,
+      "balanced_loss": 0.11697334840717603
+    }
+  },
+  "confirmed_strategies": [
+    "observed50",
+    "ranked50"
+  ]
+}

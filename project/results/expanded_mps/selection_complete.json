@@ -1,0 +1,139 @@
+{
+  "configuration": {
+    "protocol_sha256": "40b1d2fe3d28b83349076c2ab81fb8fbb2986f95670d04b90d7a8e06c6f879ea",
+    "acceleration_protocol_sha256": "d653fb1fdef6c365c562eb4f8a9e608f1e4f3ff3cd3ce12b2182aaa88146b030",
+    "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+    "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "training_code_sha256": "671584486f0caadf547d77fdf98d987f2c584deb622ec8b3dc1e667ffb594ef2",
+    "runner_sha256": "240f04fe03d98afe00cc5ecf59e4bff1741a77daa401ea26fed64c34eb263fca",
+    "network_sha256": "a4c012f3d15a3c69b57ce5ed548af0de398c760ba99e4b677c4bc211a45a3662",
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "threads": 3,
+    "training_device": "mps",
+    "evaluation_device": "cpu",
+    "hardware": "Apple M2 Pro, 16 GB"
+  },
+  "runs": [
+    {
+      "arm": "baseline_10",
+      "seed": 8811,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "30ddf99507f59239229c460178ba34346f30e313a9241d0e343d4cc392f4c609"
+    },
+    {
+      "arm": "baseline_10",
+      "seed": 8812,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "0d2e3ed7337d15fe8caf9c8fc131a54ae9a0a3efc8c95f717f3aa84b9e98b1ed"
+    },
+    {
+      "arm": "baseline_10",
+      "seed": 8813,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "aebbb5ac07b7bf62c9ec4d0924558afc752d8b8b98c7d8b63e71c98d4c7fb326"
+    },
+    {
+      "arm": "baseline_10",
+      "seed": 8814,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "1b34973c6476bb03639dea8d6dbc13a1474fd7967ce5441efc2278a4e321a4a3"
+    },
+    {
+      "arm": "baseline_10",
+      "seed": 8815,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "f81e4462fb430fb62c0d25a0b2f975d1fb542b1b88c56a773f5ac0795b3b2b33"
+    },
+    {
+      "arm": "source_long",
+      "seed": 8811,
+      "selected_epoch": 1,
+      "checkpoint_sha256": "32a1ff09bc7c7b73b8844bb1e4e4c777be725d9ea25adb9867d371258a8a40b3"
+    },
+    {
+      "arm": "source_long",
+      "seed": 8812,
+      "selected_epoch": 1,
+      "checkpoint_sha256": "7b63fc85f072b65b9fcbe77df273da333662460178db86d3ef57cbdc9894593d"
+    },
+    {
+      "arm": "source_long",
+      "seed": 8813,
+      "selected_epoch": 1,
+      "checkpoint_sha256": "bbfedb9f4b2ec09ce71cab4526a76c018e172a113e274d4e8eae63b0ca9a83a2"
+    },
+    {
+      "arm": "source_long",
+      "seed": 8814,
+      "selected_epoch": 2,
+      "checkpoint_sha256": "8b0734efd5dbc8b4452eebd532f7e1582fa5dcef161e1da182f0eda2a60d40a6"
+    },
+    {
+      "arm": "source_long",
+      "seed": 8815,
+      "selected_epoch": 3,
+      "checkpoint_sha256": "952b7574bdf8a439d48229074d4930be43c2614a795ca2f0e56b26b0bd602e7b"
+    },
+    {
+      "arm": "combined_full",
+      "seed": 8811,
+      "selected_epoch": 8,
+      "checkpoint_sha256": "68f52f0ac3c0f504c5aeed1e625fdf12c59863b94158c7c25c39b878582cb9fb"
+    },
+    {
+      "arm": "combined_full",
+      "seed": 8812,
+      "selected_epoch": 5,
+      "checkpoint_sha256": "e1c53e69db71c977eada9f22b81931e8a728926bf820ca9ea74dea8f061a23f7"
+    },
+    {
+      "arm": "combined_full",
+      "seed": 8813,
+      "selected_epoch": 6,
+      "checkpoint_sha256": "3225bbb3a5b2e8580ffbe57eb99f2b0fbcfb4d261509c8e084e0beaa0ae617b2"
+    },
+    {
+      "arm": "combined_full",
+      "seed": 8814,
+      "selected_epoch": 17,
+      "checkpoint_sha256": "b267abf0e9cfdf370a5c028732c314a2c6656f6b4794f7ade8ec91e9fc6e4abb"
+    },
+    {
+      "arm": "combined_full",
+      "seed": 8815,
+      "selected_epoch": 10,
+      "checkpoint_sha256": "ef44c0ed2f5559ddc55e88069e9c81a94290c10c3d499461bc6e30088f6dffe2"
+    },
+    {
+      "arm": "combined_observed",
+      "seed": 8811,
+      "selected_epoch": 22,
+      "checkpoint_sha256": "bd5c799f4f38fbaf5f289b15d70080304a7cad9608a9757479d5c7611636c6b3"
+    },
+    {
+      "arm": "combined_observed",
+      "seed": 8812,
+      "selected_epoch": 12,
+      "checkpoint_sha256": "c9ceba44470ddf6ca4fedcaab0a7006cd3df09e8f6467a8309a6cf448fbc15d6"
+    },
+    {
+      "arm": "combined_observed",
+      "seed": 8813,
+      "selected_epoch": 25,
+      "checkpoint_sha256": "9ece9998735e0599824868097215781fd94395af587612dfdfe0845ea4640e41"
+    },
+    {
+      "arm": "combined_observed",
+      "seed": 8814,
+      "selected_epoch": 16,
+      "checkpoint_sha256": "319a94ce958252881711d6ae8dc5c0fa9056c91da266fe51d2106ab9f696757e"
+    },
+    {
+      "arm": "combined_observed",
+      "seed": 8815,
+      "selected_epoch": 18,
+      "checkpoint_sha256": "93dc158d8b5b3fb6d3315cb1a71e5549a5598c9f2575f5769c77da5ffb25e106"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "strategy": "ranked50",
+  "seed": 8820,
+  "epoch": 50,
+  "best_epoch": 45,
+  "source_exact": 0.930119581464873,
+  "source_floor": 0.87050822122571,
+  "identified": 0.8418145956607495,
+  "best_identified": 0.8473372781065088,
+  "elapsed_seconds": 188.46157466701698
+}

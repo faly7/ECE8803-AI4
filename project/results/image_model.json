@@ -1,0 +1,665 @@
+{
+  "protocol": "protocol/IMAGE_MODEL.md",
+  "runs": {
+    "8811": {
+      "pooled": {
+        "four_exact": 0.6973886328725039,
+        "four_correct": 454,
+        "other_exact": 0.9255935688913816,
+        "scratch_recall": 0.8602150537634409,
+        "retained_misses_per_1000": 30.0,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.5280928514903719,
+          "annotated_pattern_recall": 0.40780796623582166,
+          "normal_flag_rate": 0.21244062429314634,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.29071803852889666,
+              "presence_recall": 0.2329246935201401
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.45161290322580644,
+              "presence_recall": 0.5161290322580645
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.506426735218509,
+              "presence_recall": 0.4987146529562982
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.6510067114093959,
+              "presence_recall": 0.448993288590604
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.5689981096408318,
+              "presence_recall": 0.32514177693761814
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 0.9523809523809523,
+              "presence_recall": 0.9523809523809523
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.01098901098901099,
+              "presence_recall": 0.016483516483516484
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.84251968503937,
+              "presence_recall": 0.889763779527559
+            }
+          }
+        },
+        "training_loss": [
+          0.3144063278221513,
+          0.08064710247683833,
+          0.04498124753537886,
+          0.03435118457719262,
+          0.028690635486606966,
+          0.024569155311227928,
+          0.02155492881431544,
+          0.020886490721528962,
+          0.02066897318665183,
+          0.01749354185646492
+        ],
+        "parameter_count": 31304
+      },
+      "spatial": {
+        "four_exact": 0.5253456221198156,
+        "four_correct": 342,
+        "other_exact": 0.9358758646475976,
+        "scratch_recall": 0.804915514592934,
+        "retained_misses_per_1000": 30.0,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.4476391453442363,
+          "annotated_pattern_recall": 0.3070429965708256,
+          "normal_flag_rate": 0.20162859081655735,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.02626970227670753,
+              "presence_recall": 0.01926444833625219
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.43010752688172044,
+              "presence_recall": 0.5161290322580645
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.6401028277634961,
+              "presence_recall": 0.5308483290488432
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.5563758389261745,
+              "presence_recall": 0.29194630872483224
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.33459357277882795,
+              "presence_recall": 0.21928166351606806
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 0.6666666666666666,
+              "presence_recall": 0.7142857142857143
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.0,
+              "presence_recall": 0.01098901098901099
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.9763779527559056,
+              "presence_recall": 0.9763779527559056
+            }
+          }
+        },
+        "training_loss": [
+          0.2909645995131616,
+          0.07935370362038205,
+          0.047455374117111815,
+          0.03610595888970557,
+          0.029816207424783442,
+          0.025351069564606022,
+          0.022305451779441047,
+          0.020905397008792896,
+          0.020270230984609932,
+          0.016568744150234335
+        ],
+        "parameter_count": 31304
+      },
+      "original": {
+        "four_exact": 0.3486943164362519,
+        "four_correct": 227,
+        "other_exact": 0.8541783510936624,
+        "scratch_recall": 0.45468509984639016,
+        "retained_misses_per_1000": 81.5,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.39171722500659456,
+          "annotated_pattern_recall": 0.2788182537589027,
+          "normal_flag_rate": 0.10870843700520244,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.5201401050788091,
+              "presence_recall": 0.44308231173380036
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.6774193548387096,
+              "presence_recall": 0.6344086021505376
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.45758354755784064,
+              "presence_recall": 0.38174807197943444
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.27248322147651005,
+              "presence_recall": 0.10805369127516778
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.45935727788279773,
+              "presence_recall": 0.3440453686200378
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 1.0
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.10989010989010989,
+              "presence_recall": 0.03296703296703297
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.6220472440944882,
+              "presence_recall": 0.6141732283464567
+            }
+          }
+        }
+      }
+    },
+    "8812": {
+      "pooled": {
+        "four_exact": 0.35944700460829493,
+        "four_correct": 234,
+        "other_exact": 0.8706300243036081,
+        "scratch_recall": 0.42857142857142855,
+        "retained_misses_per_1000": 98.83333333333333,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.4109733579530467,
+          "annotated_pattern_recall": 0.3532049591136903,
+          "normal_flag_rate": 0.21673829450350598,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.18038528896672504,
+              "presence_recall": 0.29772329246935203
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.3225806451612903,
+              "presence_recall": 0.3870967741935484
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.6658097686375322,
+              "presence_recall": 0.6516709511568124
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.48523489932885905,
+              "presence_recall": 0.3174496644295302
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.27032136105860116,
+              "presence_recall": 0.20793950850661624
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 0.8095238095238095,
+              "presence_recall": 0.9523809523809523
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.005494505494505495,
+              "presence_recall": 0.016483516483516484
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.18110236220472442,
+              "presence_recall": 0.15748031496062992
+            }
+          }
+        },
+        "training_loss": [
+          0.3027089445011799,
+          0.07884166948282567,
+          0.04516909183201632,
+          0.035603024019685924,
+          0.02937255887856507,
+          0.02556828796850195,
+          0.023629612441468027,
+          0.022032889082170836,
+          0.01941794485251707,
+          0.018003157828257503
+        ],
+        "parameter_count": 31304
+      },
+      "spatial": {
+        "four_exact": 0.5268817204301075,
+        "four_correct": 343,
+        "other_exact": 0.9295195363619368,
+        "scratch_recall": 0.7035330261136713,
+        "retained_misses_per_1000": 38.5,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.41493009759957794,
+          "annotated_pattern_recall": 0.3141651279345819,
+          "normal_flag_rate": 0.2362813843021941,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.07530647985989491,
+              "presence_recall": 0.047285464098073555
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.1827956989247312,
+              "presence_recall": 0.2903225806451613
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.15809768637532134,
+              "presence_recall": 0.015424164524421594
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.7953020134228188,
+              "presence_recall": 0.640268456375839
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.12098298676748583,
+              "presence_recall": 0.05860113421550094
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 1.0
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.0,
+              "presence_recall": 0.0
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.9448818897637795,
+              "presence_recall": 0.937007874015748
+            }
+          }
+        },
+        "training_loss": [
+          0.2817043168216169,
+          0.07157888800856306,
+          0.043187542831728244,
+          0.03300343341987036,
+          0.02831672200799729,
+          0.022987757761384973,
+          0.020735127676244473,
+          0.01921305623069163,
+          0.01785941177553712,
+          0.015637626588622288
+        ],
+        "parameter_count": 31304
+      },
+      "original": {
+        "four_exact": 0.4116743471582181,
+        "four_correct": 268,
+        "other_exact": 0.8532435969340063,
+        "scratch_recall": 0.5145929339477726,
+        "retained_misses_per_1000": 75.16666666666667,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.34634661039303616,
+          "annotated_pattern_recall": 0.29886573463466104,
+          "normal_flag_rate": 0.1123275277086632,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.5306479859894921,
+              "presence_recall": 0.46409807355516636
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.5268817204301075,
+              "presence_recall": 0.6451612903225806
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.5308483290488432,
+              "presence_recall": 0.46272493573264784
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.15503355704697985,
+              "presence_recall": 0.11677852348993288
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.39697542533081287,
+              "presence_recall": 0.33081285444234404
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 1.0
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.06593406593406594,
+              "presence_recall": 0.03296703296703297
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.5826771653543307,
+              "presence_recall": 0.5669291338582677
+            }
+          }
+        }
+      }
+    },
+    "8813": {
+      "pooled": {
+        "four_exact": 0.6052227342549923,
+        "four_correct": 394,
+        "other_exact": 0.9229762572443447,
+        "scratch_recall": 0.6789554531490015,
+        "retained_misses_per_1000": 39.666666666666664,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.4505407544183593,
+          "annotated_pattern_recall": 0.48562384595093644,
+          "normal_flag_rate": 0.4275050893463017,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.16112084063047286,
+              "presence_recall": 0.20140105078809106
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.5376344086021505,
+              "presence_recall": 0.5591397849462365
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.41516709511568123,
+              "presence_recall": 0.5
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.6046979865771812,
+              "presence_recall": 0.636241610738255
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.4064272211720227,
+              "presence_recall": 0.3988657844990548
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 1.0
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.005494505494505495,
+              "presence_recall": 0.0
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.8267716535433071,
+              "presence_recall": 0.8267716535433071
+            }
+          }
+        },
+        "training_loss": [
+          0.3304321093829994,
+          0.09842737585895954,
+          0.04590614662323526,
+          0.034757444765063275,
+          0.028808961479861513,
+          0.025468631115837106,
+          0.021881028854976364,
+          0.019611941939915313,
+          0.01853596033933806,
+          0.017430280123740545
+        ],
+        "parameter_count": 31304
+      },
+      "spatial": {
+        "four_exact": 0.6129032258064516,
+        "four_correct": 399,
+        "other_exact": 0.9351280613198729,
+        "scratch_recall": 0.9523809523809523,
+        "retained_misses_per_1000": 27.666666666666668,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.493801107887101,
+          "annotated_pattern_recall": 0.44420997098390924,
+          "normal_flag_rate": 0.30522506220312146,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.04903677758318739,
+              "presence_recall": 0.09457092819614711
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.25806451612903225,
+              "presence_recall": 0.4838709677419355
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.5089974293059126,
+              "presence_recall": 0.4717223650385604
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.7483221476510067,
+              "presence_recall": 0.6369127516778523
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.34215500945179583,
+              "presence_recall": 0.2665406427221172
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 0.8571428571428571
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.01098901098901099,
+              "presence_recall": 0.016483516483516484
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.8267716535433071,
+              "presence_recall": 0.84251968503937
+            }
+          }
+        },
+        "training_loss": [
+          0.30487308430468607,
+          0.10899812087132253,
+          0.05107069120337857,
+          0.037961944635894015,
+          0.0305287396849973,
+          0.026117934413426996,
+          0.024032357491317106,
+          0.021196275438425772,
+          0.018161839647121956,
+          0.017386472096495627
+        ],
+        "parameter_count": 31304
+      },
+      "original": {
+        "four_exact": 0.3870967741935484,
+        "four_correct": 252,
+        "other_exact": 0.8504393344550383,
+        "scratch_recall": 0.4823348694316436,
+        "retained_misses_per_1000": 81.33333333333333,
+        "external": {
+          "rows": 25896,
+          "defective": 3791,
+          "normal": 22105,
+          "top1_given_defect": 0.3740437879187549,
+          "annotated_pattern_recall": 0.3339488261672382,
+          "normal_flag_rate": 0.11997285681972404,
+          "per_pattern": {
+            "Center": {
+              "support": 571,
+              "top1_recall": 0.4991243432574431,
+              "presence_recall": 0.4063047285464098
+            },
+            "Donut": {
+              "support": 93,
+              "top1_recall": 0.5376344086021505,
+              "presence_recall": 0.6021505376344086
+            },
+            "Edge-Loc": {
+              "support": 778,
+              "top1_recall": 0.538560411311054,
+              "presence_recall": 0.4254498714652956
+            },
+            "Edge-Ring": {
+              "support": 1490,
+              "top1_recall": 0.23557046979865773,
+              "presence_recall": 0.2516778523489933
+            },
+            "Loc": {
+              "support": 529,
+              "top1_recall": 0.3818525519848771,
+              "presence_recall": 0.31190926275992437
+            },
+            "Near-full": {
+              "support": 21,
+              "top1_recall": 1.0,
+              "presence_recall": 1.0
+            },
+            "Scratch": {
+              "support": 182,
+              "top1_recall": 0.07142857142857142,
+              "presence_recall": 0.04395604395604396
+            },
+            "Random": {
+              "support": 127,
+              "top1_recall": 0.6062992125984252,
+              "presence_recall": 0.6141732283464567
+            }
+          }
+        }
+      }
+    }
+  },
+  "seeds": [
+    8811,
+    8812,
+    8813
+  ],
+  "epochs": 10,
+  "device": "cpu",
+  "torch": "2.8.0",
+  "training_maps": 15614,
+  "development_maps": 6000,
+  "external_maps": 25896,
+  "contrasts": {
+    "spatial_minus_forest": {
+      "four_exact": {
+        "pp": 17.255504352278546,
+        "ci": [
+          13.927291346646186,
+          20.43010752688172
+        ]
+      },
+      "other_exact_pp": 8.088739328223344,
+      "external_top1": {
+        "pp": 8.142090917084325,
+        "ci": [
+          2.6722729894066237,
+          13.18700781962986
+        ]
+      },
+      "external_normal_flags": {
+        "pp": 13.40420719294277,
+        "ci": [
+          11.500068063789639,
+          15.804128484009267
+        ]
+      },
+      "passes_predeclared_rule": false
+    },
+    "spatial_minus_pooled": {
+      "four_exact": {
+        "pp": 0.10240655401945688,
+        "ci": [
+          -2.560163850486431,
+          2.6625704045058876
+        ]
+      },
+      "other_exact_pp": 2.71078706300243,
+      "external_top1": {
+        "pp": -1.1078871010287523,
+        "ci": [
+          -3.2539268473057548,
+          0.9543951395215629
+        ]
+      },
+      "external_normal_flags": {
+        "pp": -3.78496569403604,
+        "ci": [
+          -4.265380204299637,
+          -3.300855279248323
+        ]
+      },
+      "passes_predeclared_rule": false
+    }
+  }
+}

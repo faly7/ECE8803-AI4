@@ -1,0 +1,210 @@
+{
+  "arm": "combined_observed",
+  "seed": 8820,
+  "configuration": {
+    "protocol_sha256": "40b1d2fe3d28b83349076c2ab81fb8fbb2986f95670d04b90d7a8e06c6f879ea",
+    "acceleration_protocol_sha256": "d653fb1fdef6c365c562eb4f8a9e608f1e4f3ff3cd3ce12b2182aaa88146b030",
+    "extension_protocol_sha256": "3553d60a1af49bfcbee93f2f5b1c1a76b8d3a7eea2e5168dbf0253bb9e3169fc",
+    "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+    "dataset_sha256": "8cfacd29b07de63912bb7a221d41adf0d463d07ce3fa93b702d3b0fc8405a516",
+    "training_code_sha256": "671584486f0caadf547d77fdf98d987f2c584deb622ec8b3dc1e667ffb594ef2",
+    "runner_sha256": "3eb5920376406ca0935612c5c4fe50e0235856e807453db3c4442c539d863761",
+    "network_sha256": "a4c012f3d15a3c69b57ce5ed548af0de398c760ba99e4b677c4bc211a45a3662",
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "threads": 3,
+    "training_device": "mps",
+    "evaluation_device": "cpu",
+    "hardware": "Apple M2 Pro, 16 GB"
+  },
+  "selected_epoch": 7,
+  "completed_epochs": 15,
+  "best_validation_loss": 0.08134298557043738,
+  "training_seconds": 33.91842441703193,
+  "target_unique_rows_seen": 58412,
+  "target_draws": 234210,
+  "source_rows": 15614,
+  "checkpoint_sha256": "19ad3549459b23426ce35718b2c5ca81ba2ead3e5c183ec69a6d015ed4ca57e4",
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.283404022396046,
+      "validation_loss": 0.1908985666184997,
+      "validation_components": [
+        0.2075770732087761,
+        0.07826725953333499,
+        0.28685136711338804
+      ],
+      "selected": true,
+      "elapsed_seconds": 2.208165167015977
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.1365917430150611,
+      "validation_loss": 0.15979188052563806,
+      "validation_components": [
+        0.13647064859512498,
+        0.09074201601615768,
+        0.2521629769656315
+      ],
+      "selected": true,
+      "elapsed_seconds": 4.5380164589732885
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.10266164880266443,
+      "validation_loss": 0.11487108600305508,
+      "validation_components": [
+        0.07503399291313817,
+        0.17477730794020127,
+        0.09480195715582583
+      ],
+      "selected": true,
+      "elapsed_seconds": 6.884226792026311
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.08523091846396802,
+      "validation_loss": 0.12333623193804617,
+      "validation_components": [
+        0.06609048685462664,
+        0.026635547654135137,
+        0.27728266130537677
+      ],
+      "selected": false,
+      "elapsed_seconds": 9.656585667049512
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.07319178164436645,
+      "validation_loss": 0.0990614231110337,
+      "validation_components": [
+        0.07065295578664105,
+        0.15689605038467855,
+        0.06963526316178151
+      ],
+      "selected": true,
+      "elapsed_seconds": 11.961752417031676
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.06707677079656449,
+      "validation_loss": 0.12145532176977936,
+      "validation_components": [
+        0.059465734783688114,
+        0.022122736133668768,
+        0.2827774943919812
+      ],
+      "selected": false,
+      "elapsed_seconds": 14.358000959036872
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.06561370450581969,
+      "validation_loss": 0.08134298557043738,
+      "validation_components": [
+        0.05510523754919591,
+        0.06822972939099373,
+        0.12069398977112253
+      ],
+      "selected": true,
+      "elapsed_seconds": 16.59221691696439
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.057373342982373926,
+      "validation_loss": 0.08554746561728777,
+      "validation_components": [
+        0.06528537423643653,
+        0.05720218569083812,
+        0.13415483692458866
+      ],
+      "selected": false,
+      "elapsed_seconds": 18.756526791956276
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.05556179747888247,
+      "validation_loss": 0.09795050609261376,
+      "validation_components": [
+        0.047672113524791636,
+        0.04190171534783789,
+        0.2042776894052118
+      ],
+      "selected": false,
+      "elapsed_seconds": 20.876494833966717
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.04676522504367947,
+      "validation_loss": 0.0926018940522952,
+      "validation_components": [
+        0.05042779833768872,
+        0.16565815744338758,
+        0.06171972637580932
+      ],
+      "selected": false,
+      "elapsed_seconds": 22.986341709038243
+    },
+    {
+      "epoch": 11,
+      "training_loss": 0.049522053985257025,
+      "validation_loss": 0.1373957439291276,
+      "validation_components": [
+        0.12286974889503288,
+        0.13638813624392115,
+        0.1529293466484288
+      ],
+      "selected": false,
+      "elapsed_seconds": 25.13557187502738
+    },
+    {
+      "epoch": 12,
+      "training_loss": 0.04581096864911327,
+      "validation_loss": 0.10767055418070427,
+      "validation_components": [
+        0.04898641925856404,
+        0.02522938200736989,
+        0.2487958612761789
+      ],
+      "selected": false,
+      "elapsed_seconds": 27.308862417005002
+    },
+    {
+      "epoch": 13,
+      "training_loss": 0.040386362366575855,
+      "validation_loss": 0.14695905769392872,
+      "validation_components": [
+        0.05039195025058516,
+        0.014554942973422594,
+        0.37593027985777844
+      ],
+      "selected": false,
+      "elapsed_seconds": 29.477217916981317
+    },
+    {
+      "epoch": 14,
+      "training_loss": 0.03899491622526759,
+      "validation_loss": 0.11161461899537956,
+      "validation_components": [
+        0.04257456408131461,
+        0.02151474891757248,
+        0.2707545439872516
+      ],
+      "selected": false,
+      "elapsed_seconds": 31.72822695900686
+    },
+    {
+      "epoch": 15,
+      "training_loss": 0.037491739889914846,
+      "validation_loss": 0.10816352100949518,
+      "validation_components": [
+        0.048569532353514515,
+        0.04045603564532591,
+        0.2354649950296451
+      ],
+      "selected": false,
+      "elapsed_seconds": 33.91842441703193
+    }
+  ]
+}
