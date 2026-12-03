@@ -13,11 +13,14 @@ The research follow-up examines a specific failure mechanism. On 651 previously 
 | Executed Jupyter walkthrough | [Wafer_Review.ipynb](Wafer_Review.ipynb) |
 | Frozen protocol and partitions | [PROTOCOL.md](protocol/PROTOCOL.md) |
 | Data origin, units, label order and exclusions | [DATA.md](DATA.md) |
+| Final submission paper, four pages in IEEE format | [Final paper](deliverables/Final_Paper.pdf) |
 | Written findings | [Report](deliverables/Report.pdf) |
 | Presentation with speaker notes | [Presentation](deliverables/Presentation.pptx) |
 | Gradio interface | [app.py](app.py) |
 | Reference results and predictions | [results](results/) |
 | Test suite | [tests](tests/) |
+
+For the final-paper requirement, submit `deliverables/Final_Paper.pdf`. It includes separate Problem Statement, Dataset, and Model sections, with results and references inside the four-page limit. `Report.pdf` retains the extended study and supplementary analysis.
 
 In the three-seed extension, the original independent forests averaged 38.2% complete recovery on the 651 four-pattern development maps. Resampling averaged 28.0% and composing training donors averaged 25.9%. The paired difference between composition and resampling was −2.10 percentage points (95% interval −4.30 to +0.05). The prespecified adoption criterion was not met. [Experiment design](protocol/COMPOSITION.md) · [Results](results/composition.json)
 

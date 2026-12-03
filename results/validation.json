@@ -287,7 +287,10 @@
     "results/yin_2025_segmentation.png": "6ec11eef5e6805ca248404aa6dca515047efc56633a30d8c81633af567b7c2da",
     "results/inspection_sequence.png": "a2fdf889894a920a03ff23277f7ad976d41389d7916c41546e07d73e66062055",
     "scripts/build_presentation.mjs": "930081f9bda515871a193f21b7e82696495a59ae9ae0a587d8ea5d43039bd1dc",
-    "wafer_review/talk_figures.py": "dff57a00492250d94a5d239df3ecafec7ecc92b5ddc87f2320a56b2c3fa3a1ff"
+    "wafer_review/talk_figures.py": "dff57a00492250d94a5d239df3ecafec7ecc92b5ddc87f2320a56b2c3fa3a1ff",
+    "deliverables/Final_Paper.pdf": "7619f1800e8eba352fa60940de996b1106cc6a699f0e281315a7fc8d53c50784",
+    "scripts/build_final_paper.py": "96703a6b7d6976f0814823aa2c327ee978a44b5653acc5ebed7b457b3eb8c4ee",
+    "README.md": "4135d452bd45f8b7388e032cb79e319f2d99cd0f3e26e2b394f0fff2c9ae1e0f"
   },
   "fresh_public_download_sha256_verified": true,
   "repository_integrity_check": "git fsck --full passed",
@@ -2390,5 +2393,73 @@
       "pixel comparison of all 40 slides against baseline",
       "git diff --check"
     ]
+  },
+  "final_paper": {
+    "path": "deliverables/Final_Paper.pdf",
+    "requirement": "Four-page paper in IEEE format with separate Problem Statement, Dataset, and Model sections.",
+    "baseline_commit": "a50ae7c89156d49cd4c6c297a5d329bb36d4a58e",
+    "pdf_checks": {
+      "pages": 4,
+      "references_within_page_limit": true,
+      "required_sections": [
+        "Problem Statement",
+        "Dataset",
+        "Model"
+      ],
+      "page_size_points": [
+        612,
+        792
+      ],
+      "format": "IEEEtran conference, 10pt, two columns",
+      "embedded_fonts": {
+        "/UUZYNM+TeXGyreTermesX-Regular": true,
+        "/BJJAYF+TeXGyreTermesX-BoldItalic": true,
+        "/XXMSCB+TeXGyreTermesX-Bold": true,
+        "/NPSLTD+TeXGyreTermesX-Italic": true,
+        "/ODOTRY+txsys": true,
+        "/YRYAUV+NewTXMI": true,
+        "/IEOFFE+NewTXMI7": true,
+        "/OGYQFN+txmiaX": true,
+        "/HUGVDM+NewTXMI5": true
+      },
+      "tex_warnings": [],
+      "pdf_sha256": "7619f1800e8eba352fa60940de996b1106cc6a699f0e281315a7fc8d53c50784",
+      "word_counts_by_page": [
+        773,
+        587,
+        837,
+        537
+      ]
+    },
+    "build": {
+      "pdf_sha256": "7619f1800e8eba352fa60940de996b1106cc6a699f0e281315a7fc8d53c50784",
+      "builder_sha256": "96703a6b7d6976f0814823aa2c327ee978a44b5653acc5ebed7b457b3eb8c4ee",
+      "evaluation_sha256": "cbd89289b6282fc80ef5f4e6453a5142a8c81e01874e54c734f7fc4e1ab42a21",
+      "split_sha256": "a0ca70742ffbc6831d38a91a78d890415c99eaf4db9c359d7a2f0f00e3dd51d6",
+      "format": "IEEEtran conference, US letter, 10pt, two columns",
+      "pages": 4,
+      "build_problems": [],
+      "figure_sources": {
+        "mixed_example_row": 7823,
+        "case_figure": "results/case_plate.png",
+        "results": "results/expanded_mps/evaluation.json"
+      }
+    },
+    "template_class": "/usr/local/texlive/2024/texmf-dist/tex/latex/ieeetran/IEEEtran.cls",
+    "template_sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "all_four_pages_rendered_and_visually_reviewed": true,
+    "all_tables_and_primary_results_cross_checked": true,
+    "original_report_presentation_notebook_models_and_predictions_unchanged": true,
+    "new_code_comments_added": 0,
+    "checks": [
+      "Two pdflatex passes using installed IEEEtran conference class, letterpaper, 10pt",
+      "Four-page limit checked in both TeX build and PDF reader, including references",
+      "Required headings, figure/table references and embedded-font checks",
+      "All four pages rendered and individually inspected",
+      "Independent recomputation of all seven method means and main effect sizes from saved JSON records",
+      "247 existing artifact fingerprints unchanged",
+      "git diff --check"
+    ],
+    "submission_status": "Ready locally; not uploaded."
   }
 }
