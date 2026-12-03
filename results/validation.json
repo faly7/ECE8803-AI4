@@ -290,7 +290,9 @@
     "wafer_review/talk_figures.py": "dff57a00492250d94a5d239df3ecafec7ecc92b5ddc87f2320a56b2c3fa3a1ff",
     "deliverables/Final_Paper.pdf": "7619f1800e8eba352fa60940de996b1106cc6a699f0e281315a7fc8d53c50784",
     "scripts/build_final_paper.py": "96703a6b7d6976f0814823aa2c327ee978a44b5653acc5ebed7b457b3eb8c4ee",
-    "README.md": "4135d452bd45f8b7388e032cb79e319f2d99cd0f3e26e2b394f0fff2c9ae1e0f"
+    "README.md": "81ef183e7b68c1f1acfed96a78835a68bb65e4078c4db29d30ec387984ad9bbe",
+    "scripts/build_consolidated_presentation.mjs": "646da1028925834b362888b71586a2568f0d6bd5591b476783648cc2d3f6ce8e",
+    "deliverables/Presentation_Consolidated.pptx": "e211c1a808c59d8a4514b463c27b815272c9d6418843bae82016db9d99dfe9e5"
   },
   "fresh_public_download_sha256_verified": true,
   "repository_integrity_check": "git fsck --full passed",
@@ -2461,5 +2463,267 @@
       "git diff --check"
     ],
     "submission_status": "Ready locally; not uploaded."
+  },
+  "consolidated_presentation": {
+    "slide_count": 15,
+    "original_slide_count": 40,
+    "original_deck_unchanged_sha256": "2e4dfdcf272b9314dcdedbdfa66a488bfbd1d338bbb7a8a617a15493a9609743",
+    "images_retained": 14,
+    "image_data_pixels_unchanged": true,
+    "all_notes_format_and_sources_checked": true,
+    "native_chart_values_match": [
+      78.2,
+      87.3
+    ],
+    "native_table_slides_checked": [
+      6,
+      9
+    ],
+    "shared_native_slide_number_fields": 1,
+    "peer_presentation_hashes_preserved": 15,
+    "pdf_and_models_untouched": true,
+    "native_powerpoint_check": "Unavailable: computer-use interface reported noWindowsAvailable. All final slides rendered and visually inspected.",
+    "path": "deliverables/Presentation_Consolidated.pptx",
+    "baseline_commit": "83aaa1f",
+    "outline": [
+      {
+        "slide": 1,
+        "title": "Recognizing mixed wafer defects",
+        "original_slides": [
+          1
+        ]
+      },
+      {
+        "slide": 2,
+        "title": "The inspection problem",
+        "original_slides": [
+          3,
+          4,
+          6,
+          12
+        ]
+      },
+      {
+        "slide": 3,
+        "title": "Data and annotation schemes",
+        "original_slides": [
+          5,
+          7,
+          32,
+          33
+        ]
+      },
+      {
+        "slide": 4,
+        "title": "Baselines and learned features",
+        "original_slides": [
+          8,
+          9,
+          10,
+          11,
+          21,
+          34
+        ]
+      },
+      {
+        "slide": 5,
+        "title": "Confidence failed on unfamiliar mixtures",
+        "original_slides": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "slide": 6,
+        "title": "Constructed mixtures did not improve recovery",
+        "original_slides": [
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "slide": 7,
+        "title": "Adaptation with source retention",
+        "original_slides": [
+          30,
+          33,
+          34
+        ]
+      },
+      {
+        "slide": 8,
+        "title": "Additional lots and adaptation improve transfer",
+        "original_slides": [
+          28,
+          29,
+          35
+        ]
+      },
+      {
+        "slide": 9,
+        "title": "Final ensembles on reserved lots",
+        "original_slides": [
+          36
+        ]
+      },
+      {
+        "slide": 10,
+        "title": "Alarm targets and review workload",
+        "original_slides": [
+          37
+        ]
+      },
+      {
+        "slide": 11,
+        "title": "What the CNN responds to",
+        "original_slides": [
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "slide": 12,
+        "title": "A controlled edit changes the Center decision",
+        "original_slides": [
+          24,
+          25
+        ]
+      },
+      {
+        "slide": 13,
+        "title": "Actual responses before and after adaptation",
+        "original_slides": [
+          26,
+          39
+        ]
+      },
+      {
+        "slide": 14,
+        "title": "Scratch remains the main weakness",
+        "original_slides": [
+          38
+        ]
+      },
+      {
+        "slide": 15,
+        "title": "Demo and conclusions",
+        "original_slides": [
+          40
+        ]
+      }
+    ],
+    "images": [
+      {
+        "slide": 1,
+        "file": "results/example-map.png"
+      },
+      {
+        "slide": 2,
+        "file": "results/inspection_sequence.png"
+      },
+      {
+        "slide": 3,
+        "file": "results/training_labels.png"
+      },
+      {
+        "slide": 4,
+        "file": "results/density_landscape.png"
+      },
+      {
+        "slide": 5,
+        "file": "results/case_plate.png"
+      },
+      {
+        "slide": 6,
+        "file": "results/donor_plate.png"
+      },
+      {
+        "slide": 7,
+        "file": "results/adaptation_curves.png"
+      },
+      {
+        "slide": 8,
+        "file": "results/expanded_performance.png"
+      },
+      {
+        "slide": 10,
+        "file": "results/alarm_tradeoff.png"
+      },
+      {
+        "slide": 11,
+        "file": "results/activation_plate.png"
+      },
+      {
+        "slide": 12,
+        "file": "results/input_intervention.png"
+      },
+      {
+        "slide": 13,
+        "file": "results/adapted_cases.png"
+      },
+      {
+        "slide": 14,
+        "file": "results/new_lot_confusion.png"
+      },
+      {
+        "slide": 15,
+        "file": "results/adapted_demo.png"
+      }
+    ],
+    "finalizer_sha256": "e211c1a808c59d8a4514b463c27b815272c9d6418843bae82016db9d99dfe9e5",
+    "layout_findings": 0,
+    "layout_warnings": 0,
+    "first_party_import_passed": true,
+    "all_15_slides_rendered_and_visually_inspected": true,
+    "existing_original_PPTX_source_and_full_deck_unchanged": true,
+    "peer_structure_references": [
+      {
+        "path": "/Users/fahdaly/Downloads/OneDrive_1_12-3-2026/AI4_Wafer_Map_Classification_WL_CL.pptx",
+        "slide_count": 13,
+        "visually_inspected_slides": [
+          2,
+          3,
+          6,
+          9,
+          10
+        ]
+      },
+      {
+        "path": "/Users/fahdaly/Downloads/OneDrive_1_12-3-2026/ECE8803 AI4Semiconductor - Kefalos and Rodriguez Final Presentation.pptx",
+        "slide_count": 9,
+        "visually_inspected_slides": [
+          2,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "path": "/Users/fahdaly/Downloads/OneDrive_1_12-3-2026/AI4Semi_ALD_Presentation.pptx",
+        "slide_count": 11,
+        "visually_inspected_slides": [
+          2,
+          3,
+          8,
+          9
+        ]
+      }
+    ],
+    "checks": [
+      "node --check scripts/build_consolidated_presentation.mjs",
+      "Finalizer package/layout/font/native-table/native-chart/embedded-workbook/first-party import checks",
+      "All 15 final slide renders visually reviewed",
+      "Both native tables and chart values checked against saved results",
+      "All 14 embedded image pixels match the original experiment images",
+      "All 15 notes sections, bold headings, native bullets and source paragraphs verified",
+      "15 peer presentation hashes preserved",
+      "All existing artifacts except the intentional README update preserve their validated hashes",
+      "git diff --check"
+    ]
   }
 }

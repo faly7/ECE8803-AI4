@@ -16,6 +16,7 @@ The research follow-up examines a specific failure mechanism. On 651 previously 
 | Final submission paper, four pages in IEEE format | [Final paper](deliverables/Final_Paper.pdf) |
 | Written findings | [Report](deliverables/Report.pdf) |
 | Presentation with speaker notes | [Presentation](deliverables/Presentation.pptx) |
+| Shorter presentation for comparison, 15 slides | [Consolidated presentation](deliverables/Presentation_Consolidated.pptx) |
 | Gradio interface | [app.py](app.py) |
 | Reference results and predictions | [results](results/) |
 | Test suite | [tests](tests/) |
