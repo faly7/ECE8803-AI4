@@ -78,6 +78,7 @@ def validate_map(values):
     return array.astype(np.uint8, copy=False)
 
 
+# One key per map regardless of rotation or reflection, used to find duplicates.
 def canonical_key(image):
     rotations = [np.rot90(image, k) for k in range(4)]
     return min(hashlib.sha256(view.tobytes()).digest()

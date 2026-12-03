@@ -27,6 +27,7 @@ def load_model():
     return joblib.load(path)
 
 
+# Accept a 52 x 52 CSV or NPY map without unpickling anything.
 def read_upload(path):
     path = Path(path)
     if path.stat().st_size > LIMIT:

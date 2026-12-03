@@ -82,6 +82,7 @@ def reconstruct_scalar(dtype,data):
     return np.frombuffer(data,dtype=dtype.numeric(),count=1)[0].item()
 
 
+# Rebuilds only plain arrays and frame records from the old pickle; any other class is rejected.
 class WaferDataUnpickler(pickle.Unpickler):
     permitted={
         ("pandas.core.frame","DataFrame"):LegacyRecord,

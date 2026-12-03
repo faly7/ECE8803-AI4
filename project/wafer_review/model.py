@@ -18,6 +18,8 @@ BINS = (
 )
 
 
+# 6 summary statistics, 8 radial, 8 angular and 16 grid bins make the 38 original features;
+# the 64 local 8 x 8 failure fractions bring the total to 102.
 def features(images):
     rows = []
     for image in images:

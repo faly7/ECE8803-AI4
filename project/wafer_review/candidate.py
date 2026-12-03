@@ -76,6 +76,7 @@ def load():
     return tuple(models),manifest
 
 
+# Average the ten models and flag the map when its top score is above the cutoff for the chosen alarm target.
 def predict(values,alarm_target=10):
     image=validate_map(values)
     models,manifest=load()

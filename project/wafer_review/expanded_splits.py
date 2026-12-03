@@ -8,11 +8,13 @@ from .data import ROOT, file_hash, load_study
 from .followup import LotGroups
 
 
+# Center sampling from 64 x 64 to the 52 x 52 model input.
 def resize_to_52(images):
     index=np.floor((np.arange(52)+.5)*64/52).astype(int)
     return images[:,index][:,:,index]
 
 
+# Hash of the pooled CNN input (tested and failed dies per 2 x 2 cell) over all 8 rotations and reflections.
 def input_key(image):
     counts=np.stack([(image>0).reshape(26,2,26,2).sum((1,3)),
                      (image==2).reshape(26,2,26,2).sum((1,3))]).astype(np.uint8)
@@ -58,6 +60,7 @@ def run():
         canonical.setdefault(input_key(images[i]),[]).append(int(i))
     conflicting=cross_source=redundant=0
     candidates=[]
+    # Maps with the same input link their lots, so one lot group never ends up in two partitions.
     for key,rows in canonical.items():
         for row in rows[1:]:
             linked.link(str(lots[rows[0]]),str(lots[row]))
@@ -71,7 +74,9 @@ def run():
         redundant+=len(rows)-1
     groups=np.asarray([linked.root(str(lot)) for lot in lots])
     old_groups={linked.root(str(lot)) for lot in known_lots}
+    # Leave out every lot group that touches the course subset used for homework.
     keep=np.asarray([i for i in candidates if groups[i] not in old_groups],dtype=int)
+    # Fold 0 is the new test set, fold 1 calibration; folds 2-4 are split again into train and validation.
     folds=assign_folds(keep,labels[keep],groups[keep],8850)
     test=keep[folds==0]
     calibration=keep[folds==1]

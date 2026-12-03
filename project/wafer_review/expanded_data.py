@@ -59,6 +59,8 @@ def label_text(value):
     return str(value)
 
 
+# Candidate 64 x 64 conversions. "course" matches the instructor's subset: transpose, then
+# max-pool when both sides are at least 64, otherwise take the first index of each bin.
 def resize(image,kind):
     if kind=="course":
         image=image.T
@@ -105,6 +107,7 @@ def prepare(raw_path,course_path):
     assert len(known["idx"])==25956
     np.testing.assert_array_equal(labels[known["idx"]],known["y"])
     np.testing.assert_array_equal(lots[known["idx"]],known["lot"])
+    # Keep only the rule that reproduces every course map exactly.
     candidates={key:0 for key in ("center","origin","endpoint","center_transpose","origin_transpose","endpoint_transpose","course")}
     for i,row in enumerate(known["idx"]):
         image=data["waferMap"][int(row)].values()

@@ -97,12 +97,14 @@ def external_metrics(p,truth,cutoff):
                           for j,name in enumerate(LABELS)})
 
 
+# Cutoff at order statistic ceil((1 - target)(n + 1)) of the normal calibration maps; flags use a strict ">".
 def calibrated_cutoff(p,truth,target=.1):
     values=np.sort(p[truth<0].max(1))
     rank=min(len(values),int(np.ceil((1-target)*(len(values)+1))))
     return float(values[rank-1])
 
 
+# Percentile bootstrap over linked lot groups, applied to seed-averaged paired differences.
 def paired_lot_interval(delta,eligible,groups):
     _,codes=np.unique(groups,return_inverse=True)
     count=np.bincount(codes,weights=eligible.astype(float))
@@ -313,6 +315,7 @@ def evaluate(study="expanded_mps"):
                              validation_cutoff=cutoff))
         validation_scores[arm]=dict(runs=rows,identified=float(np.mean([r["identified"] for r in rows])),
                                    source_exact=float(np.mean([r["source_exact"] for r in rows])))
+    # The candidate arm is chosen from validation data only, before any test prediction is made.
     minimum=validation_scores["baseline_10"]["source_exact"]-.02
     eligible=[arm for arm in arms if validation_scores[arm]["source_exact"]>=minimum]
     candidate=min(eligible,key=lambda arm:(-validation_scores[arm]["identified"],validation[arm],arms.index(arm)))
