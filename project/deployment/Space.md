@@ -2,15 +2,15 @@
 title: Wafer pattern review
 sdk: gradio
 sdk_version: 6.31.0
-python_version: "3.11"
+python_version: "3.12"
 app_file: app.py
 short_description: Mixed wafer patterns and selective review
 ---
 
 # Wafer pattern review
 
-Upload a 52 × 52 die map or select a held-out benchmark example. The adapted detector averages ten models trained on MixedWM38 and additional WM-811K lots. Choose a normal-alarm target of 1%, 5%, 10% or 20%. Separate calibration lots determine each cutoff. The original forest review rule remains available for comparison.
+Upload a 52 × 52 die map or pick a held-out example, then choose a 1, 5, 10 or 20% normal-alarm target. The detector averages ten models trained on MixedWM38 and WM-811K, and separate calibration lots set each cutoff. The original forest rule is kept for comparison.
 
-Fahd Aly · ECE 8803-AI4
+At the 10% target on 27,104 reserved WM-811K maps, it flagged and correctly named 87.3% of defective maps and flagged 9.8% of normal ones. These are benchmark results, not a guarantee for a new fab.
 
-MixedWM38 includes measured and generated examples. WM-811K supplies annotated production maps. On 27,104 reserved WM-811K representatives, the adapted ensemble flagged and correctly named 87.3% of 4,219 defective maps while flagging 9.8% of 22,885 normal maps at the nominal 10% target. These benchmark results do not establish performance in a new fab. [MixedWM38 release](https://github.com/Junliangwangdhu/WaferMap) · [WM-811K paper](https://doi.org/10.1109/TSM.2014.2364237)
+Fahd Aly · ECE 8803-AI4 · [Code and paper](https://github.com/faly7/ECE8803-AI4/tree/main/project)

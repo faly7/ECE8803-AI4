@@ -2,8 +2,9 @@
 
 Fahd Aly · Georgia Institute of Technology
 
-| Folder | Contents |
-|---|---|
-| [project](project/) | Semester project: recognizing mixed wafer defects and deciding which maps to send for review |
+**Semester project:** recognizing mixed wafer defects and deciding which maps to send for review. Everything is in [project/](project/).
 
-Each folder has its own README. The project README links the final paper, presentation, executed notebook and Gradio demo, and lists the steps to reproduce the results. The datasets are not stored here; the project README explains how to download and verify them.
+- [Final paper](project/deliverables/Final_Paper.pdf)
+- [Slides](project/deliverables/Presentation.pptx)
+- [Live demo](https://huggingface.co/spaces/FahdAly/wafer-pattern-review)
+- [Notebook](project/Wafer_Review.ipynb)
